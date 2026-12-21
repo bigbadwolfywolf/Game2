@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V64 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V66 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
 html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
@@ -77,6 +77,18 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
 #flappy-vicar-v10 .leaderboard tr.current-run{background:#e3f6e9}
 #flappy-vicar-v10 .leaderboard p{margin:6px 12px;text-align:center;font-size:12px}
 #flappy-vicar-v10 .leaderboard button{display:block;margin:8px auto 12px;background:#203047;color:white;border:0;border-radius:7px;padding:9px 14px;font:700 13px system-ui;cursor:pointer}
+#flappy-vicar-v10 .leaderboard .public-board{padding:8px 12px 12px;border-bottom:1px solid #c9d7e3}
+#flappy-vicar-v10 .public-board h3{margin:5px 0 8px;font-size:18px;text-align:center}
+#flappy-vicar-v10 .public-board .public-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+#flappy-vicar-v10 .public-board .public-tabs button{flex:1;margin:0;min-height:44px;background:#e5edf4;color:#203047}
+#flappy-vicar-v10 .public-board .public-tabs button[aria-pressed="true"]{background:#205e68;color:#fff}
+#flappy-vicar-v10 .public-board table th:nth-child(2),#flappy-vicar-v10 .public-board table td:nth-child(2){text-align:left;overflow-wrap:anywhere}
+#flappy-vicar-v10 .public-board .public-entry{background:#f0f6f6;border-radius:8px;padding:9px;margin:8px 0}
+#flappy-vicar-v10 .public-board .public-entry label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+#flappy-vicar-v10 .public-board .public-entry input{box-sizing:border-box;width:100%;border:1px solid #9fb8c3;border-radius:7px;min-height:44px;font:inherit;padding:7px 10px;background:white;color:#203047}
+#flappy-vicar-v10 .public-board .public-entry button{width:100%;margin:8px 0 4px;min-height:44px;background:#286b61}
+#flappy-vicar-v10 .public-board .public-entry p{text-align:left;margin:6px 0}
+#flappy-vicar-v10 .public-board [data-public-status],#flappy-vicar-v10 .public-board [data-public-message]{font-size:13px;line-height:1.35}
 #flappy-vicar-v10 .arena-help{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 12px;background:#203047;color:#fff;border-radius:8px;padding:8px;margin:5px auto;max-width:1000px;font-size:clamp(12px,1.4vw,15px);line-height:1.3}
 #flappy-vicar-v10 .arena-help[hidden]{display:none!important}
 #flappy-vicar-v10 .arena-help strong{color:#ffe39a}
@@ -104,7 +116,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   <div class="game-screen">
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V64…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V66…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
@@ -118,7 +130,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       <ul data-story-summary hidden></ul>
       <div class="quiz-options"></div>
       <p data-round-feedback role="status" aria-live="polite"></p>
-      <button type="button" data-action="round-next" hidden>Continue</button> <button type="button" data-action="bonus-levels" hidden>Play optional fantasy bonus levels</button>
+      <button type="button" data-action="share-score" hidden>🏆 Publish high score</button> <button type="button" data-action="round-next" hidden>Continue</button> <button type="button" data-action="bonus-levels" hidden>Play optional fantasy bonus levels</button>
     </div>
   </div>
   </div>
@@ -135,7 +147,27 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     <div class="test-actions"><button type="button" data-action="start-test">Load test level</button><button type="button" data-action="exit-test" hidden>Exit test mode</button></div>
   </details>
   <details class="leaderboard">
-    <summary>High scores · Personal best <span data-personal-best>0</span></summary>
+    <summary>🏆 High scores · Personal best <span data-personal-best>0</span></summary>
+    <section class="public-board" aria-label="Online leaderboard">
+      <h3>Global leaderboard</h3>
+      <div class="public-tabs" aria-label="Leaderboard period">
+        <button type="button" data-public-period="all" aria-pressed="true">All time</button>
+        <button type="button" data-public-period="week" aria-pressed="false">Last 7 days</button>
+        <button type="button" data-public-refresh>Refresh</button>
+      </div>
+      <p data-public-status role="status" aria-live="polite">Open the leaderboard to load online scores.</p>
+      <table aria-label="Top 20 online scores"><thead><tr><th>Rank</th><th>Nickname</th><th>Points</th><th>Level</th></tr></thead><tbody data-public-rows></tbody></table>
+      <form class="public-entry" data-public-form>
+        <label for="fv-public-name">Choose a player nickname</label>
+        <input id="fv-public-name" data-public-name type="text" maxlength="20" minlength="2" autocomplete="off" spellcheck="false" required placeholder="e.g. FlyingVicar" pattern="[A-Za-z0-9][A-Za-z0-9 _\-]{1,19}">
+        <p>Use a made-up name, not your real name or contact details. Your nickname and score will be publicly visible only when you choose to publish.</p>
+        <p data-public-current>Current run: 0 points</p>
+        <button type="submit" data-public-submit disabled>Publish my score</button>
+        <p data-public-message role="status" aria-live="polite"></p>
+      </form>
+      <button type="button" data-public-back>Return to game</button>
+    </section>
+    <p><strong>Private scores on this device</strong></p>
     <table aria-label="Top ten local game scores"><thead><tr><th>Rank</th><th>Points</th><th>Level</th><th>Result</th></tr></thead><tbody data-score-rows></tbody></table>
     <p>Top 10 runs on this browser. Scores save automatically; retrying a level does not create another entry.</p>
     <button type="button" data-action="new-run">Start new run from level 1</button>
@@ -163,7 +195,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V64: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V66: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -180,7 +212,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V64: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V66: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -431,6 +463,85 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   const roundPanel=root.querySelector('.round-panel'),roundTitle=root.querySelector('#round-title'),roundPrompt=root.querySelector('[data-round-prompt]'),roundFeedback=root.querySelector('[data-round-feedback]'),roundNext=root.querySelector('[data-action="round-next"]'),quizOptions=root.querySelector('.quiz-options');
   const scoreKey='flappy-vicar-high-scores-v61',scoreRows=root.querySelector('[data-score-rows]'),personalBestEl=root.querySelector('[data-personal-best]');
   let highScores=[],runId='',scoreDirty=true,scoreRefresh=0;
+  const publicEndpoint='https://blackbeltwhitehat.com/wp-json/flappy-vicar/v1/scores';
+  const leaderboard=root.querySelector('.leaderboard'),publicRows=root.querySelector('[data-public-rows]'),publicStatus=root.querySelector('[data-public-status]'),publicForm=root.querySelector('[data-public-form]'),publicName=root.querySelector('[data-public-name]'),publicSubmit=root.querySelector('[data-public-submit]'),publicMessage=root.querySelector('[data-public-message]'),publicCurrent=root.querySelector('[data-public-current]'),shareScore=root.querySelector('[data-action="share-score"]');
+  let publicPeriod='all',publicSequence=0,publicRunToken='',publicBusy=false,publicPublished=0;
+  function newPublicToken(){
+    try{return Array.from(window.crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');}catch(e){return '';}
+  }
+  function publicSnapshot(){
+    const prev=highScores.find(a=>a.id===runId);
+    return {points:Math.max(score,prev?.points||0),level:Math.max(level,prev?.level||1),completed:!!(mode==='finished'||prev?.finished)};
+  }
+  function syncPublicRun(){
+    const p=publicSnapshot(),eligible=!testRun&&!!publicRunToken&&p.points>0;
+    publicCurrent.textContent=testRun?'Testing mode: scores cannot be published.':'Best this run: '+points(p.points)+' points · Level '+p.level+(publicPublished?' · Published '+points(publicPublished):'');
+    publicSubmit.disabled=!eligible||publicBusy;
+  }
+  function clearPublicTable(){clearChildren(publicRows);}
+  function renderPublicTable(rows){
+    clearPublicTable();
+    rows.slice(0,20).forEach((r,i)=>{
+      if(!r||typeof r.nickname!=='string'||!Number.isInteger(r.points)||!Number.isInteger(r.level))return;
+      const tr=document.createElement('tr');
+      for(const v of [i+1,r.nickname.slice(0,20),points(r.points),r.level]){const td=document.createElement('td');td.textContent=String(v);tr.append(td);}
+      publicRows.append(tr);
+    });
+  }
+  async function publicRequest(url,opts={}){
+    const controller=typeof AbortController==='function'?new AbortController():null;
+    const timeout=controller?setTimeout(()=>controller.abort(),9000):null;
+    try{
+      const response=await fetch(url,{credentials:'omit',cache:'no-store',...opts,...(controller?{signal:controller.signal}:{})});
+      const data=await response.json();
+      if(!response.ok)throw Error(typeof data?.message==='string'?data.message:'Leaderboard temporarily unavailable.');
+      return data;
+    }finally{if(timeout!==null)clearTimeout(timeout);}
+  }
+  async function loadPublicScores(){
+    const seq=++publicSequence,period=publicPeriod;
+    publicStatus.textContent='Loading online scores…';clearPublicTable();
+    try{
+      const result=await publicRequest(publicEndpoint+'?period='+period);
+      if(seq!==publicSequence)return;
+      if(!Array.isArray(result.scores))throw Error('Invalid leaderboard response.');
+      renderPublicTable(result.scores);
+      publicStatus.textContent=result.scores.length?(period==='week'?'Top 20 · last 7 days':'Top 20 · all time'):'No scores yet. Be the first to publish!';
+    }catch(e){
+      if(seq!==publicSequence)return;
+      publicStatus.textContent='Online leaderboard unavailable. You can still play and save private scores on this device.';
+    }
+  }
+  async function publishPublicScore(){
+    if(testRun||publicBusy||!publicRunToken)return;
+    const snapshot=publicSnapshot(),nickname=publicName.value.trim(),token=publicRunToken;
+    if(snapshot.points<=0){publicMessage.textContent='Earn some points before publishing.';return;}
+    if(!/^[A-Za-z0-9][A-Za-z0-9 _-]{1,19}$/.test(nickname)){publicMessage.textContent='Choose a nickname with 2–20 letters, numbers, spaces, underscores or hyphens.';return;}
+    publicBusy=true;syncPublicRun();publicMessage.textContent='Publishing score…';
+    try{
+      const result=await publicRequest(publicEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...snapshot,nickname,run_token:token})});
+      if(result.saved!==true||!Number.isInteger(result.points))throw Error('Score not confirmed.');
+      if(token===publicRunToken&&!testRun){publicPublished=result.points;publicMessage.textContent='Score published! '+nickname+' · '+points(result.points)+' points.';}
+      await loadPublicScores();
+    }catch(e){
+      if(token===publicRunToken&&!testRun)publicMessage.textContent='Could not publish: '+(e?.message||'please try again')+'. Your private score is safe.';
+    }finally{publicBusy=false;syncPublicRun();}
+  }
+  function openPublicBoard(){
+    if(leaderboard.open)loadPublicScores();else leaderboard.open=true;syncPublicRun();leaderboard.scrollIntoView?.({block:'start',behavior:'smooth'});publicName.focus({preventScroll:true});
+  }
+  root.querySelectorAll('[data-public-period]').forEach(btn=>btn.addEventListener('click',()=>{
+    publicPeriod=btn.dataset.publicPeriod==='week'?'week':'all';
+    root.querySelectorAll('[data-public-period]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    loadPublicScores();
+  }));
+  root.querySelector('[data-public-refresh]').addEventListener('click',loadPublicScores);
+  root.querySelector('[data-public-back]').addEventListener('click',()=>{
+    leaderboard.open=false;c.scrollIntoView?.({block:'start',behavior:'smooth'});
+    if(!roundPanel.hidden)roundNext.focus({preventScroll:true});else c.focus({preventScroll:true});
+  });
+  publicForm.addEventListener('submit',e=>{e.preventDefault();publishPublicScore();});
+  shareScore.addEventListener('click',openPublicBoard);
   try{const stored=JSON.parse(window.localStorage.getItem(scoreKey)||'[]');if(Array.isArray(stored))highScores=stored.filter(a=>a&&typeof a.id==='string'&&Number.isFinite(a.points)&&a.points>=0&&Number.isInteger(a.level)&&a.level>=1&&a.level<=FINAL_LEVEL).slice(0,10);}catch(e){}
   function newRunId(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,11);}
   function renderHighScores(){
@@ -447,9 +558,9 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     const entry={id:runId,points:Math.max(score,old?.points||0),level:Math.max(Math.min(FINAL_LEVEL,level),old?.level||1),finished:!!(finished||old?.finished)};
     highScores=highScores.filter(a=>a.id!==runId).concat(entry).sort((a,b)=>b.points-a.points||Number(b.finished)-Number(a.finished)||b.level-a.level).slice(0,10);
     try{window.localStorage.setItem(scoreKey,JSON.stringify(highScores));}catch(e){}
-    renderHighScores();scoreDirty=false;
+    renderHighScores();scoreDirty=false;syncPublicRun();
   }
-  root.querySelector('.leaderboard').addEventListener('toggle',()=>{if(root.querySelector('.leaderboard').open){recordHighScore();if(mode==='play')pause();}});
+  leaderboard.addEventListener('toggle',()=>{if(leaderboard.open){recordHighScore();if(mode==='play')pause();syncPublicRun();loadPublicScores();}});
   window.addEventListener('pagehide',()=>recordHighScore(mode==='finished'));
   root.querySelector('[data-action="new-run"]').addEventListener('click',()=>{
     if(mode!=='ready'&&mode!=='finished'&&typeof window.confirm==='function'&&!window.confirm('Start a new run from level 1? Your best score and vehicle unlocks will be kept.'))return;
@@ -460,7 +571,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   function obstaclePoints(){obstaclesShot++;addPoints(100);}
   function pickupPoints(){pickupsCollected++;addPoints(150);}
   let quizDelay=0,quizAdvance=null;
-  function hideRound(){const bonus=root.querySelector('[data-action="bonus-levels"]');bonus.hidden=true;bonus.onclick=null;const summary=root.querySelector('[data-story-summary]');summary.hidden=true;clearChildren(summary);quizDelay=0;quizAdvance=null;root.classList.remove('round-open');roundPanel.hidden=true;clearChildren(quizOptions);roundFeedback.textContent='';roundNext.hidden=true;roundNext.onclick=null;}
+  function hideRound(){shareScore.hidden=true;const bonus=root.querySelector('[data-action="bonus-levels"]');bonus.hidden=true;bonus.onclick=null;const summary=root.querySelector('[data-story-summary]');summary.hidden=true;clearChildren(summary);quizDelay=0;quizAdvance=null;root.classList.remove('round-open');roundPanel.hidden=true;clearChildren(quizOptions);roundFeedback.textContent='';roundNext.hidden=true;roundNext.onclick=null;}
   const quizBank=[
     {q:'A church has 8 pews with 6 seats each. How many seats are there?',a:['42','48','54','56'],correct:1},
     {q:'Which spelling is correct?',a:['Congegation','Congregasion','Congregation','Congrigation'],correct:2},
@@ -774,8 +885,10 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     roundTitle.textContent=bibleDone?'Congratulations! Bible campaign complete!':final?'Fantasy bonus complete!':'Level '+level+' complete!';
     roundPrompt.textContent=(done?'Total score: '+points(score)+' points · ':'')+storyName(level)+' · '+storySummaries[level-1][0];
     const summary=root.querySelector('[data-story-summary]');summary.hidden=false;
+    if(level===16)roundPrompt.textContent+=' · Scroll down to read the full story.';
     for(const line of storySummaries[level-1].slice(1)){const li=document.createElement('li');li.textContent=line;summary.append(li);}
     roundFeedback.textContent=(bibleDone?'15 Western Bible story levels and 2 Ethiopian Orthodox story levels completed! The optional Lord of the Rings fantasy levels are NOT Bible related.':final?'Fantasy bonus adventure complete.':'Next: '+storyName(level+1))+' · '+points(levelScore)+' level points · Balance '+money(cash);
+    shareScore.hidden=!!testRun||score<=0;
     roundNext.hidden=false;roundNext.textContent=done?'Play again':'Next level';
     roundNext.onclick=()=>{if(done)newCampaign();else advanceLevel();c.focus({preventScroll:true});flap();};
     if(bibleDone){const bonus=root.querySelector('[data-action="bonus-levels"]');bonus.hidden=false;bonus.onclick=()=>{mode='won';advanceLevel();c.focus({preventScroll:true});flap();};soundEffect('bossWin');}
@@ -909,7 +1022,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     noahStartTier=level===2?modernTierFor(upgradeEarnings):null;
     vehicle=level===2&&testRun?.lockedVehicle==null?14:contextVehicle(testRun?.lockedVehicle??(fantasyEarnings!==null?fantasyTierFor(fantasyEarnings):modernTierFor(upgradeEarnings)));
     fight=null;goliath=null;storyAim=null;runCourse=null;eagleCourse=null;autoMissileCooldown=0;introRemaining=0;deathWait=0;shieldFlashTime=0;if(!keep)shieldCharges=0;
-    hideRound();if(!keep){runId=newRunId();renderHighScores();}
+    hideRound();if(!keep){runId=newRunId();publicRunToken=testRun?'':newPublicToken();publicPublished=0;publicMessage.textContent='';renderHighScores();}
     if(retry)recordHighScore();
     secretRoutes=[];activeSecret=null;shortcutTime=0;shortcutText='';tapTimes=[];stuntClock=0;stuntPending=0;stuntAnim=0;stuntKind='';stuntLock=0;jumpFlight=null;
     blockedTerrain=null;wallTime=0;wallSupport=null;horseRoofSupport=null;eagleDrops=[];eagleBursts=[];peckFlash=0;ramps=[];activeRamp=null;rampLock=0;loops=[];activeLoop=null;nitroTime=0;sidecarFlash=0;
@@ -923,7 +1036,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     loveCooldown=0;clearLove();autoLoveCooldown=1.5;guardianShots=[];bossPickups=[];lastTankTap=-1000;upgradeNoticeTime=0;weaponNoticeTime=0;
     levelScore=0;obstaclesShot=0;pickupsCollected=0;quizBonus=0;bibleBonus=0;safeguardingBonus=0;manipulationBonus=0;mathsBonus=0;consentBonus=0;onlineRespectBonus=0;quizKind='';turboFlash=0;
     if(!keep){for(const key of Object.keys(questionOrders))questionOrders[key]=[];score=0;firstPickupAppearance.clear();}
-    addPoints(0);
+    addPoints(0);syncPublicRun();
     boss=null;miniCooldown=0;miniIndex=0;if(!keep)miniTime=0;
     if(keep)holyWater+=waterFlights.length;else holyWater=0;waterFlights=[];waterCooldown=0;
     blessingTime=0;venomPhase=0;venomOffset=0;if(!keep)venomTime=0;
@@ -1124,8 +1237,15 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       for(const a of items){
         if(a.type==='station'){
           const i=sceneIndex++;
+          if(level===16){
+            if(i%2===0){a.type='officer';a.special='watcher';a.y=TOP+8;a.w=Math.min(a.w,116);a.h=108;a.fallSpeed=100+(i%3)*18;}
+            else{a.special='giant';a.h=Math.max(a.h,188);a.y=FLOOR-a.h;}
+            continue;
+          }
           if(i%3===0){a.type='officer';a.special=level===16?'watcher':'fallingRock';a.y=TOP+8;a.w=level===16?90:70;a.h=level===16?100:67;a.fallSpeed=level===16?105:145;}
           else if(i%3===1){a.special=level===16?'giant':'sinaiCrag';a.y=FLOOR-a.h;}
+        }else if(level===16&&(a.type==='officer'||a.type==='exmember')){
+          a.special='watcher';a.y=TOP+8;a.h=Math.max(a.h,90);a.fallSpeed=116;
         }else if(a.type==='dust'||a.type==='tithings'){a.special=level===16?'visionStar':'scroll';a.y=TOP+7;a.fallSpeed=64;}
       }
     }
@@ -2779,7 +2899,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     ['Paul’s Shipwreck','ocean','#3b7397','#d1e8e1','#567c8d','Everyone reaches the shore safely','Storm at sea','Wave|Wreck|Lookout|Reef|Floating Cargo|Squall|Lightning|Whirlpool|Sea Serpent','Shell|Hope|Supplies|Pearl|Coins|Scroll|Light|Rope|Water|Flowers','Where did Paul and the survivors land?','Malta|Rome|Athens|Jerusalem',0],
     ['The New Jerusalem','dawn','#7a91b8','#ffedb1','#639d84','A vision of hope and renewal','Final symbolic challenge','Stone|Cart|Shadow|Arch|Watch|Rubble|Darkness|Gate|Thorn','Star|Hope|Bread|Gem|Coins|Scroll|Light|Dove|Water|Flowers','Which book describes the New Jerusalem?','Revelation|Genesis|Exodus|Ruth',0]
 ,
-    ['Enoch and the Watchers','dawn','#323d70','#d9c8ef','#6e846f','Enoch records his visions','Symbolic vision challenge','Stone Arch|Rock|Watcher|Pillar|Shadow|Gust|Darkness|Gate|Thorns','Star|Hope|Scroll|Gem|Coins|Staff|Light|Dove|Water|Flowers','What is Enoch shown in the Book of Enoch?','Heavenly visions|A shipwreck|A Roman city|A chariot race',0],
+    ['Enoch and the Watchers','enoch','#101529','#3d354e','#303344','Enoch records his visions','Symbolic vision challenge','Stone Arch|Rock|Watcher|Pillar|Shadow|Gust|Darkness|Gate|Thorns','Star|Hope|Scroll|Gem|Coins|Staff|Light|Dove|Water|Flowers','What is Enoch shown in the Book of Enoch?','Heavenly visions|A shipwreck|A Roman city|A chariot race',0],
     ['Jubilees: Moses on Sinai','valley','#8e7890','#fff0bc','#a48662','Moses receives the revelation','Symbolic mountain challenge','Rock|Cart|Shadow|Pillar|Guard|Rubble|Darkness|Gate|Thorn','Scroll|Hope|Bread|Gem|Coins|Staff|Light|Dove|Water|Flowers','Where does Moses receive the revelation in Jubilees?','Mount Sinai|Bethlehem|Malta|Nineveh',0]
   ].map(([name,style,top,bottom,ground,ending,boss,ob,pick,q,a,correct])=>({name,style,sky:[top,bottom],ground,accent:'#ffe4ae',ending,boss,weapon:style==='flood'||style==='ocean'?'Storm surge':'Radiant bolt',obstacles:Object.fromEntries(['station','car','whistle','officer','exmember','bomber','devil','rightsTunnel','snake'].map((k,i)=>[k,ob.split('|')[i]])),pickups:Object.fromEntries(['dust','adults','family','boy','tithings','political','exorcism','bentOfficer','holyWater','minigun'].map((k,i)=>[k,[pick.split('|')[i]]])),quiz:{q,a:a.split('|'),correct}}));
   const travelNotes=[
@@ -2820,7 +2940,15 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     ['Acts 2','The disciples gather together.','They hear a sound like a rushing wind.','Tongues like fire appear and they speak in other languages.','Peter speaks to the crowd.'],
     ['Acts 27–28','Paul sails toward Rome.','A violent storm damages the ship.','Everyone reaches land safely on Malta.','The people of Malta show kindness.'],
     ['Revelation 21–22','John describes a new heaven and earth.','The vision includes the New Jerusalem.','God wipes away tears in the vision.','The story celebrates hope and renewal.'],
-    ['1 Enoch · Ethiopian Orthodox canon; not in most Western Bibles','Enoch receives visions of heavenly mysteries.','The Book of the Watchers describes heavenly beings called Watchers.','Enoch carries warnings about wrongdoing.','The arcade journey is a symbolic interpretation of these visions.'],
+    ['1 Enoch · Ethiopian Orthodox canon; not in most Western Bibles',
+      'Who was Enoch? Genesis 5:24 describes Enoch as someone who walked with God and was taken by God. 1 Enoch is an ancient Jewish collection of writings associated with him.',
+      'The descent (1 Enoch 6–7): heavenly beings called Watchers descend to Mount Hermon. Led by Shemihazah, they swear an oath together, take human wives and become the fathers of giants.',
+      'The giants (7–9): their great size and appetite bring destruction to the earth. Violence spreads, while the Watchers teach forbidden knowledge. The cries of those suffering reach heaven.',
+      'Divine judgement (9–11): loyal angels appeal to God. God commands them to restrain the rebellious Watchers, bring the giants’ violence to an end and prepare for the cleansing of the earth. Noah is warned of the coming flood.',
+      'Enoch’s mission (12–16): the Watchers ask Enoch to carry their petition for mercy. He receives a vision of heavenly judgement and learns that their request is refused.',
+      'The wider book: later visions explore heavenly journeys, judgement, justice and the order of creation. The story asks readers to reflect on the misuse of power, responsibility and the consequences of wrongdoing.',
+      'About the text: the Book of Watchers is the first section of 1 Enoch (chapters 1–36). It is preserved in full in Ethiopic and is part of the Ethiopian Orthodox canon, but not most Western Bibles.',
+      'Game note: the flying Watchers, giant battles and dark landscapes are imaginative arcade representations, not a claim that these events are established history.'],
     ['Jubilees 1 · Ethiopian Orthodox canon; not in most Western Bibles','The book presents a revelation to Moses on Mount Sinai.','It retells creation and the stories of the patriarchs.','It sets sacred history out in periods called jubilees.','The mountain adventure is a symbolic game interpretation.'],
     ['Fantasy chapter · not Bible related','The peaceful Shire introduces the journey.','Danger threatens the travellers’ home.','Courage and friendship help them continue.','The next stage leads towards Rivendell.'],
     ['Fantasy chapter · not Bible related','Rivendell offers refuge to the travellers.','Companions gather to face a shared challenge.','The journey requires trust and teamwork.','The final stage leads towards Mount Doom.'],
@@ -2854,6 +2982,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   }
   function bibleLandscape(t,still=false,ground=FLOOR){
     const th=bibleChapter(),st=th.style,scroll=still?0:d;
+    if(level===16){drawEnochLandscape(t,scroll,ground);return;}
     const sky=g.createLinearGradient(0,0,0,ground);sky.addColorStop(0,th.sky[0]);sky.addColorStop(1,th.sky[1]);rect(0,0,W,H,sky);
     const xpos=(i,spacing,parallax)=>((i*spacing-scroll*parallax)%(spacing*8)+spacing*8)%(spacing*8)-150;
     if(st==='night'){for(let i=0;i<40;i++)ellipse((i*137)%W,70+(i*43)%200,1.8,1.8,'#fff3cc');starArt(660,130,34,'#fff1ad');}
@@ -2892,6 +3021,35 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       for(let i=0;i<24;i++){const xx=xpos(i,77,.48);if(xx<-20||xx>W+20)continue;const yy=ground-5-(i%3)*3;ellipse(xx,yy,7+i%4,3,'rgba(61,56,48,.28)');if(i%3===0){g.strokeStyle=st==='garden'||st==='sermon'||st==='dawn'?'#557753':'#92744e';g.lineWidth=2;g.beginPath();g.moveTo(xx,yy);g.lineTo(xx-5,yy-9);g.moveTo(xx,yy);g.lineTo(xx+4,yy-14);g.stroke();}else if(i%4===0)ellipse(xx,yy-2,5,3,'#e1c4a0');}
     }
   }
+  function drawEnochLandscape(t,scroll,ground){
+    const sky=g.createLinearGradient(0,0,0,ground);sky.addColorStop(0,'#0b1021');sky.addColorStop(.55,'#27283e');sky.addColorStop(1,'#594254');rect(0,0,W,H,sky);
+    const xp=(i,span,speed)=>((i*span-scroll*speed)%(span*8)+span*8)%(span*8)-160;
+    for(let i=0;i<62;i++){let x=(i*137+27)%W,y=TOP+12+(i*43)%186;ellipse(x,y,1+i%3*.42,1+i%3*.42,i%5?'#8c9cb7':'#eadadd');}
+    ellipse(724,135,57,57,'rgba(145,157,195,.09)');ellipse(724,135,36,36,'#a7adbf');ellipse(739,127,33,33,'#22263b');
+    for(let i=0;i<7;i++){const x=xp(i,208,.08),peak=ground-228-i%3*44;poly([[x-90,ground],[x+37,peak],[x+70,peak+34],[x+190,ground]],'#34384f');poly([[x+37,peak],[x+70,peak+34],[x+94,peak+76],[x+48,peak+61],[x+20,peak+90]],'#64647a');}
+    for(let i=0;i<6;i++){const x=xp(i,246,.17);poly([[x-70,ground],[x+24,ground-139-i%3*26],[x+62,ground-101],[x+180,ground]],'#282b3c');}
+    for(let i=0;i<5;i++){const x=xp(i,280,.28);g.save();g.globalAlpha=.58;giantArt(x,ground-105,1.35, t+i*400,true);g.restore();}
+    for(let i=0;i<5;i++){const x=xp(i,320,.10);g.save();g.globalAlpha=.55;watcherArt(x,136+i%2*42,.65,t+i*310);g.restore();}
+    for(let i=0;i<8;i++){const x=xp(i,132,.48);poly([[x-26,ground],[x-6,ground-22-i%4*9],[x+20,ground-12],[x+33,ground]],'#39323c');}
+    rect(0,ground,W,H-ground,'#30303e');rect(0,ground,W,3,'#7d6873');
+    for(let i=0;i<9;i++){const x=xp(i,176,.23);ellipse(x,ground-18-i%3*10,98,11,'rgba(180,177,202,.065)');}
+  }
+  function giantArt(x,y,s,t,shadow=false){
+    g.save();g.translate(x,y);g.scale(s,s);
+    const sway=Math.sin(t/300)*3;
+    const edge=shadow?'#191d2c':'#594858',skin=shadow?'#262838':'#977364',light=shadow?'#303242':'#d1a28b';
+    rect(-24,45,19,49,edge);rect(7,45,19,49,edge);ellipse(-16,94,15,7,edge);ellipse(17,94,15,7,edge);
+    poly([[-22,-44],[22,-44],[36,-18],[26,49],[-26,49],[-36,-18]],edge);
+    poly([[-22,-40],[22,-40],[22,-7],[0,7],[-22,-7]],skin);
+    poly([[-26,-8],[26,-8],[23,37],[-23,37]],shadow?'#272735':'#625164');
+    rect(-26,31,52,7,shadow?'#313243':'#a58a6d');rect(-4,29,8,11,light);
+    for(const side of [-1,1]){g.save();g.translate(side*29,-24);g.rotate(side*sway*.035);ellipse(side*6,17,11,31,skin);ellipse(side*8,47,10,12,skin);g.restore();}
+    ellipse(0,-61,21,25,skin);poly([[-23,-64],[-18,-81],[1,-88],[22,-78],[24,-61],[13,-68],[-12,-68]],edge);
+    poly([[-17,-53],[-11,-42],[1,-36],[16,-45],[18,-54],[0,-48]],edge);
+    ellipse(-8,-62,4,3,shadow?'#b48b67':'#ffdb9c');ellipse(8,-62,4,3,shadow?'#b48b67':'#ffdb9c');
+    if(!shadow){rect(-7,-54,14,3,light);for(let i=0;i<3;i++)rect(-18+i*15,11,2,14,'#a18b94');}
+    g.restore();
+  }
   function watcherArt(x,y,s,t){
     g.save();g.translate(x,y);g.scale(s,s);const flap=Math.sin(t/110)*13;
     for(const side of [-1,1]){poly([[side*10,-12],[side*39,-29-flap],[side*55,-12-flap],[side*43,15],[side*14,22]],'#65728c');for(let i=0;i<4;i++)ellipse(side*(24+i*7),4-i*5-flap*.4,5,16,'#a1a8bc',side*.55);}
@@ -2902,7 +3060,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     g.save();
     if(a.special){
       if(a.special==='watcher'){watcherArt(cx,cy,Math.min(w/110,h/84),t);fantasyBadge('DESCENDING WATCHER',cx,yy-26,'#ffe3b0');}
-      else if(a.special==='giant'){ellipse(cx,yy+h*.18,w*.18,h*.16,'#a18070');poly([[cx-w*.25,yy+h*.32],[cx+w*.25,yy+h*.32],[x+w,yy+h*.72],[x,yy+h*.72]],'#544e68');rect(cx-w*.22,yy+h*.65,w*.18,h*.35,'#45404c');rect(cx+w*.04,yy+h*.65,w*.18,h*.35,'#45404c');ellipse(cx-w*.06,yy+h*.17,3,3,'#ffdda0');ellipse(cx+w*.06,yy+h*.17,3,3,'#ffdda0');fantasyBadge('GIANT',cx,yy-26,'#ffe3b0');}
+      else if(a.special==='giant'){giantArt(cx,cy,Math.min(w/94,h/190),t);fantasyBadge('NEPHILIM GIANT',cx,yy-26,'#ffe3b0');}
       else if(a.special==='fallingRock'||a.special==='sinaiCrag'){poly([[x,yy+h],[x+w*.1,yy+h*.22],[cx,yy],[x+w*.86,yy+h*.25],[x+w,yy+h]],'#786659');poly([[x+w*.1,yy+h*.22],[cx,yy],[x+w*.62,yy+h*.49]],'#b99e82');poly([[cx,yy+h*.5],[x+w*.68,yy+h*.58],[x+w*.55,yy+h]],'#544d4e');fantasyBadge(a.special==='fallingRock'?'FALLING ROCK':'SINAI CRAG',cx,yy-26,'#ffe3b0');}
       else{ellipse(cx,cy,23,23,'#267558');ellipse(cx,cy,18,18,'#f3d37e');if(a.special==='visionStar')starArt(cx,cy,13,'#fff6bb');else{rect(cx-11,cy-13,22,26,'#fff2cf');for(let i=0;i<4;i++)rect(cx-7,cy-8+i*5,14,2,'#ba915b');}}
       g.restore();return;
@@ -2951,7 +3109,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     ['The disciples gather','Tongues like fire','Peter speaks to the crowd'],
     ['Paul sets sail','A storm rises','Everyone reaches Malta'],
     ['A vision of renewal','The gates of the city','Hope for the future'],
-    ['Enoch receives a vision','The Watchers','Enoch records his message'],
+    ['Watchers descend on Mount Hermon','Giants bring destruction','Enoch carries the Watchers’ petition'],
     ['Moses climbs Sinai','A revelation of sacred history','Moses records the teaching']
   ];
   function edenTree(x,base,s=1){
@@ -3020,7 +3178,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(n===13){for(let i=0;i<5;i++){person(-110+i*55,0);starArt(-110+i*55,-90,12,'#ffc156');}}
     if(n===14){boat(0,-14);if(idx===2)for(let i=0;i<4;i++)person(-70+i*48,0);}
     if(n===15){for(let i=0;i<5;i++){rect(-120+i*55,-110,40,110,'#dfc173');starArt(-100+i*55,-125,16,'#fff5b4');}}
-    if(n===16){person(-65,0,'#e5d5a5');for(let i=0;i<5;i++)starArt(-120+i*60,-135-18*(i%2),18,'#fff2b5');if(idx>=1){for(let i=0;i<3;i++)watcherArt(-80+i*85,-150+Math.sin(t/350+i)*25,.65,t+i*300);ellipse(30,-100,85,40,'rgba(239,227,255,.20)');}}
+    if(n===16){if(idx===0){for(let i=0;i<3;i++)watcherArt(-100+i*90,-160+Math.sin(t/350+i)*25,.95,t+i*300);}else if(idx===1){giantArt(-90,-98,1.1,t);giantArt(65,-98,1.2,t+300);}else{person(-65,0,'#e5d5a5');watcherArt(75,-98,1,t);rect(-45,-67,28,18,'#e2cbaa');starArt(0,-170,25,'#fff2b5');}}
     if(n===17){poly([[-150,0],[-45,-180],[0,-230],[70,-135],[150,0]],'#907963');person(-1,-130,'#e0c397');if(idx>=1){rect(-30,-205,60,35,'#f6dfaa');for(let i=0;i<4;i++)rect(-22,-200+i*7,44,2,'#a3804a');}}
     if(n===11){if(idx===0)drawCrucifixionScene(0,0,t,1.32);else{tree(-110,0);tree(115,0);ellipse(0,-49,94,75,'#939485');ellipse(0,-34,40,47,'#424e45');ellipse(idx===2?72:0,-34,35,38,'#767d70');if(idx===2)starArt(0,-144,25,'#fff4c4');}}
     g.restore();
