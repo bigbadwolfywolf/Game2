@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V71 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V72 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
 html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
@@ -123,6 +123,20 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   #flappy-vicar-v10 .math-controls input{height:28px}
   #flappy-vicar-v10 [data-math-feedback]{font-size:11px}
 }
+#flappy-vicar-v10 .math-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(160px,1fr);touch-action:auto;padding:6px 9px}
+#flappy-vicar-v10 .math-step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:4px}
+#flappy-vicar-v10 .math-step button{font-size:22px;line-height:1;padding:0!important;min-height:44px;grid-column:auto}
+#flappy-vicar-v10 .math-step input{min-width:0}
+#flappy-vicar-v10 .math-loadout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:center;min-width:0}
+#flappy-vicar-v10 .math-loadout label{grid-column:1/-1}
+#flappy-vicar-v10 .math-loadout select{width:100%;min-width:0;min-height:44px;border-radius:6px;border:1px solid #f6d775;background:#fff8dd;color:#203047;font:600 14px system-ui;padding:4px}
+#flappy-vicar-v10 [data-math-help]{grid-column:1/-1;color:#bde8ef;font-size:12px;line-height:1.2}
+@container mathFrame (max-width:660px){
+#flappy-vicar-v10 .math-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
+#flappy-vicar-v10 .math-loadout{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto}
+#flappy-vicar-v10 .math-loadout label{display:none}
+#flappy-vicar-v10 .math-loadout button{grid-column:auto;min-width:100px}
+}
 </style></head><body style="margin:0;padding:6px;padding:6px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));background:#f0f4f8">
 <div id="flappy-vicar-v10" style="font-family:system-ui,sans-serif;text-align:center;color:#203047">
   <div class="play-frame">
@@ -135,14 +149,15 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   <div class="score-strip" aria-label="Score and upgrade progress"><span data-test-mode hidden>TEST MODE · Not saved</span><span>Level score <strong data-level-score>0</strong></span><span>Total points <strong data-total-score>0</strong></span><span class="vehicle-progress"><strong data-vehicle-name>On foot</strong> · <span data-next-upgrade>£12,500 to Car</span></span><span data-fire-rate></span><span data-shield-count hidden></span><span hidden data-baptism-count></span><span hidden data-turbo-count></span><span style="display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap"><span style="font-weight:800;color:#a9ffd0">✚ COLLECT</span><span style="font-weight:800;color:#ffc3e0">♥ LIFE</span><span style="font-weight:800;color:#ffb2a9">▲ AVOID</span></span></div>
   <div class="game-screen">
   <div class="math-controls" hidden aria-label="Maths challenge controls">
-    <label>Angle <strong data-math-angle-label>45°</strong><input data-math-angle type="range" min="15" max="75" step="1" value="45"></label>
-    <label>Power <strong data-math-power-label>70%</strong><input data-math-power type="range" min="20" max="100" step="1" value="70"></label>
-    <button data-math-launch type="button">Launch</button>
+    <div class="math-setting"><label for="math-angle-v72">Angle <strong data-math-angle-label>45°</strong></label><div class="math-step"><button type="button" data-math-adjust="angle:-1" aria-label="Decrease angle one degree">−</button><input id="math-angle-v72" data-math-angle type="range" min="15" max="75" step="1" value="45"><button type="button" data-math-adjust="angle:1" aria-label="Increase angle one degree">+</button></div></div>
+    <div class="math-setting"><label for="math-power-v72">Power <strong data-math-power-label>70%</strong></label><div class="math-step"><button type="button" data-math-adjust="power:-1" aria-label="Decrease power one percent">−</button><input id="math-power-v72" data-math-power type="range" min="20" max="100" step="1" value="70"><button type="button" data-math-adjust="power:1" aria-label="Increase power one percent">+</button></div></div>
+    <div class="math-loadout"><label for="math-kind-v72">Projectile</label><select id="math-kind-v72" data-math-kind><option value="signal">♫ Golden signal</option><option value="love">♥ Love bomb</option><option value="cluster">✿ Kindness cluster</option><option value="peace">☮ Peace star</option><option value="return">☮ Peace boomerang</option></select><button data-math-launch type="button">Launch</button></div>
+    <div data-math-help></div>
     <div data-math-feedback role="status" aria-live="polite"></div>
   </div>
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V71…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V72…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
@@ -198,7 +213,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     <p>Top 10 runs on this browser. Scores save automatically; retrying a level does not create another entry.</p>
     <button type="button" data-action="new-run">Start new run from level 1</button>
   </details>
-  <p class="rules" style="font-size:13px;margin:4px 0">Vehicle upgrades: every £12,500 of earnings; Gunship, Spitfire and Great Eagle last £25,000 each. Two new Bible-inspired mounts: Balaam’s Donkey and Caravan Camel. After the eagle, the custom vehicle rotation repeats with hip-hop, bigger wheels and automatic spears. No cash is spent on upgrades. Levels 1–17 and 20–21 follow Bible stories; levels 18–19 explore 1 Enoch and Jubilees, canonical in the Ethiopian Orthodox tradition but not in most Western Bibles. Optional levels 22–24 are Lord of the Rings fantasy and are not Bible related. Levels 20 and 21 feature original maths challenges: set angle and power, observe gravity and wind, and reach flags, side-on bullseyes and reflected-note targets. Unlimited retries, with hints after misses. The third vehicle upgrade at £37,500 is a hydraulic lowrider. Water vehicles are reserved for Noah, Jonah and Paul’s shipwreck; all other courses use land or flying vehicles. The vehicle rides, extra fighting moves and arcade hazards are fictional gameplay, not events described in the Bible. Level 3 is David vs Goliath: align the arrow, then tap quickly in the green zone for stronger combos. Level 12 is an easy eagle-only flight with wide gaps. Level 13 is a one-way jumping adventure with tunnels, walls, ramps and a skateboard at halfway. Tap in the air to perform tricks and land for bonus points. All regular platform stages feature extra routes. Complete the Bible campaign to celebrate and see your final score, then choose optional fantasy levels.</p>
+  <p class="rules" style="font-size:13px;margin:4px 0">Vehicle upgrades: every £12,500 of earnings; Gunship, Spitfire and Great Eagle last £25,000 each. Two new Bible-inspired mounts: Balaam’s Donkey and Caravan Camel. After the eagle, the custom vehicle rotation repeats with hip-hop, bigger wheels and automatic spears. No cash is spent on upgrades. Levels 1–17 and 20–21 follow Bible stories; levels 18–19 explore 1 Enoch and Jubilees, canonical in the Ethiopian Orthodox tradition but not in most Western Bibles. Optional levels 22–24 are Lord of the Rings fantasy and are not Bible related. Levels 20 and 21 feature original maths challenges: set angle and power, observe gravity and wind, and reach flags and enlarged bullseyes with five different projectiles, destructible scenery and falling debris. Four attempts per target; close shots earn money and points, and misses have no penalty. The third vehicle upgrade at £37,500 is a hydraulic lowrider. Water vehicles are reserved for Noah, Jonah and Paul’s shipwreck; all other courses use land or flying vehicles. The vehicle rides, extra fighting moves and arcade hazards are fictional gameplay, not events described in the Bible. Level 3 is David vs Goliath: align the arrow, then tap quickly in the green zone for stronger combos. Level 12 is an easy eagle-only flight with wide gaps. Level 13 is a one-way jumping adventure with tunnels, walls, ramps and a skateboard at halfway. Tap in the air to perform tricks and land for bonus points. All regular platform stages feature extra routes. Complete the Bible campaign to celebrate and see your final score, then choose optional fantasy levels.</p>
   <p class="rules" style="font-size:13px">Platform levels: jump through raised city tunnels, gather glow mushrooms and golden feathers, ride the skateboard from halfway through Pentecost and perform automatic ramp tricks. Speed runs include full loops and a three-burst jetpack unlocked halfway. Descending Watchers, giants and falling Sinai rocks are symbolic arcade challenges, not literal story events.</p>
   <p style="font-size:12px;margin:6px 0">Chapters 18–19: Ethiopian Orthodox Bible tradition (1 Enoch and Jubilees). These books are not in most Western Bibles. <a href="https://academic.oup.com/book/57955/chapter-abstract/475817665" target="_blank" rel="noopener">About these books (Oxford Academic)</a>.</p>
   <p class="desktop-instructions" style="font-size:14px;margin:12px 0 6px">SPACE / tap to flap or jump • Triple tap for an optional bike trick • Auto weapons • F: Love Bomb • P: pause</p>
@@ -221,7 +236,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V71: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V72: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -238,7 +253,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V71: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V72: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -1303,149 +1318,225 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     levelCheckpoint={level,cash,score,exorcism,holyWater,miniTime,venomTime,baptismCharges,turboCharges};
     syncButtons();
   }
-  // Original, deliberately scaled arcade physics. No real-world ballistics.
-  const MATH_X=90,MATH_Y=345,MATH_FLOOR=420,MATH_G=520;
-  function traceMath(angle,power,r){
-    const a=angle*Math.PI/180,v=power*5.8,pts=[{x:MATH_X,y:MATH_Y}],step=.025;
-    let x=MATH_X,y=MATH_Y,vx=v*Math.cos(a),vy=-v*Math.sin(a),bounces=0,bounceAt=-1,closest=Infinity;
-    const result=(hit=false,blocked=false)=>({pts,x,y,hit,blocked,bounces,bounceAt,closest});
-    for(let i=1;i<=240;i++){
-      let nx=x+vx*step+.5*r.wind*step*step,ny=y+vy*step+.5*MATH_G*step*step;
-      let nVX=vx+r.wind*step,nVY=vy+MATH_G*step;
-      if(r.reflector&&!bounces&&vx>0&&x<=r.reflector.x&&nx>=r.reflector.x){
-        const f=(r.reflector.x-x)/(nx-x),iy=y+(ny-y)*f;
-        if(iy>=r.reflector.top&&iy<=MATH_FLOOR){
-          nx=r.reflector.x-Math.abs(nx-r.reflector.x)*.82;nVX=-Math.abs(nVX)*.82;bounces++;bounceAt=pts.length;
-          pts.push({x:r.reflector.x,y:iy});
-        }
-      }
-      if(r.wall&&nx>=r.wall.x&&nx<=r.wall.x+r.wall.w&&ny>=r.wall.y){x=nx;y=ny;pts.push({x,y});return result(false,true);}
-      if(r.type==='board'&&Number.isFinite(r.targetY)){
-        closest=Math.min(closest,Math.hypot(nx-r.target,ny-r.targetY));
-        if((!r.ricochet&&nx>=x&&x<=r.target&&nx>=r.target)||(r.ricochet&&bounces>0&&nx<=x&&x>=r.target&&nx<=r.target)){
-          const f=(r.target-x)/(nx-x||1),iy=y+(ny-y)*f;
-          if(Math.abs(iy-r.targetY)<=r.radius){x=r.target;y=iy;pts.push({x,y});return result(true);}
-        }
-      }
-      if(ny>=MATH_FLOOR){const f=(MATH_FLOOR-y)/(ny-y);x=x+(nx-x)*f;y=MATH_FLOOR;pts.push({x,y});return result(r.type==='flag'&&Math.abs(x-r.target)<=r.radius);}
-      x=nx;y=ny;vx=nVX;vy=nVY;pts.push({x,y});
-      if(x>W+30||x<0||y<-180)return result();
+  // Arcade-only trajectories, with replayable impacts and rubble.
+  const MATH_X=90,MATH_Y=345,MATH_FLOOR=420,MATH_G=520,MATH_STEP=.025;
+  const MATH_ITEMS=[
+    {id:'signal',name:'Golden signal',icon:'♫',help:'Reliable arc; rebounds from walls.'},
+    {id:'love',name:'Love bomb',icon:'♥',help:'Large burst of hearts on impact.'},
+    {id:'cluster',name:'Kindness cluster',icon:'✿',help:'Splits into five smaller flowers.'},
+    {id:'peace',name:'Peace star (Ban the Bomb)',icon:'☮',help:'Spins and rebounds twice.'},
+    {id:'return',name:'Peace boomerang',icon:'☮',help:'Curves back towards you mid-flight.'}
+  ];
+  function traceMath(angle,power,r,kind='signal'){
+    const a=angle*Math.PI/180,v=power*5.8,pts=[{x:MATH_X,y:MATH_Y}],frames=[],events=[];
+    const obstacles=(r.obstacles||[r.reflector&&{...r.reflector,w:70,id:'reflector',reflect:true},r.wall&&{...r.wall,top:r.wall.y,id:'wall'}].filter(Boolean)).filter(o=>!o.broken);
+    const broken=new Set(),bodies=[{x:MATH_X,y:MATH_Y,vx:v*Math.cos(a),vy:-v*Math.sin(a),kind,age:0,bounces:0,main:true}];
+    let x=MATH_X,y=MATH_Y,bounces=0,bounceAt=-1,closest=Infinity,hit=false,hitBy='',blocked=false,hitX=x,hitY=y;
+    const hasTarget=Number.isFinite(r.target),ty=r.type==='flag'?MATH_FLOOR:r.targetY;
+    function targetAt(px,py,range=0,source=''){
+      if(!hasTarget||!Number.isFinite(ty))return;
+      const gap=r.type==='flag'?Math.hypot(px-r.target,(py-ty)*1.3):Math.hypot(px-r.target,py-ty);
+      closest=Math.min(closest,Math.max(0,gap-r.radius-range));
+      if(gap<=r.radius+range&&!hit){hit=true;hitBy=source;hitX=px;hitY=py;}
     }
-    return result();
+    function impact(px,py,radius,i,source,obstacle=null){
+      events.push({x:px,y:py,radius,step:i,source,id:obstacle?.id});
+      targetAt(px,py,radius*.7,source==='rubble'?'falling debris':'burst');
+      if(obstacle&&!broken.has(obstacle.id)){
+        broken.add(obstacle.id);blocked=true;
+        // Falling fragments can hit the target. Deterministic fan for matching preview and play.
+        for(let j=0;j<10;j++){
+          const offset=(j%5-2)*Math.min(12,obstacle.w/5);
+          bodies.push({x:clamp(obstacle.x+obstacle.w/2+offset,8,W-8),y:clamp(obstacle.top+12+Math.floor(j/5)*30,TOP+8,MATH_FLOOR-15),vx:(j-4.5)*37+(px<obstacle.x+obstacle.w/2?-35:35),vy:-95-(j%3)*42,age:0,kind:'rubble',bounces:0});
+        }
+      }
+    }
+    for(let i=1;i<=240;i++){
+      const count=bodies.length;
+      for(let j=0;j<count;j++){
+        const p=bodies[j];if(p.dead)continue;
+        p.age+=MATH_STEP;
+        if(p.kind==='return'&&p.age>.75&&p.vx> -220)p.vx-=720*MATH_STEP;
+        if(p.kind==='cluster'&&p.age>=.65&&!p.split){
+          p.split=true;p.dead=true;events.push({x:p.x,y:p.y,radius:30,step:i,source:'cluster'});
+          for(let k=-2;k<=2;k++)bodies.push({x:p.x,y:p.y,vx:p.vx*.70+k*65,vy:p.vy-35-Math.abs(k)*22,age:0,kind:'flower',bounces:0});
+          continue;
+        }
+        let nx=p.x+p.vx*MATH_STEP+.5*r.wind*MATH_STEP*MATH_STEP,ny=p.y+p.vy*MATH_STEP+.5*MATH_G*MATH_STEP*MATH_STEP;
+        p.vx+=r.wind*MATH_STEP;p.vy+=MATH_G*MATH_STEP;
+        if(p.kind!=='rubble'){
+          const ob=obstacles.find(o=>!broken.has(o.id)&&nx>=o.x&&nx<=o.x+o.w&&ny>=o.top&&ny<=MATH_FLOOR);
+          if(ob){
+            const side=p.x<ob.x?-1:p.x>ob.x+ob.w?1:0;
+            const bounce=(p.kind==='signal'||p.kind==='peace'||p.kind==='return')&&p.bounces<(p.kind==='peace'?2:1);
+            impact(nx,ny,p.kind==='love'?85:p.kind==='flower'?42:52,i,p.kind,ob);
+            if(bounce){
+              p.bounces++;if(p.main){bounces++;if(bounceAt<0)bounceAt=pts.length;}
+              if(side){nx=side<0?ob.x-2:ob.x+ob.w+2;p.vx=side*Math.abs(p.vx)*.82;}
+              else{ny=ob.top-2;p.vy=-Math.abs(p.vy)*.65;}
+            }else p.dead=true;
+          }
+        }
+        if(ny>=MATH_FLOOR){
+          const f=clamp((MATH_FLOOR-p.y)/(ny-p.y||1),0,1);nx=p.x+(nx-p.x)*f;ny=MATH_FLOOR;
+          targetAt(nx,ny,p.kind==='rubble'?8:0,p.kind==='rubble'?'falling debris':p.kind==='flower'?'cluster flower':'direct landing');
+          if(p.kind==='love'||p.kind==='flower'||p.kind==='cluster')impact(nx,ny,p.kind==='love'?85:42,i,p.kind);
+          p.dead=true;
+        }else if(r.type==='board'||p.kind==='rubble'){
+          targetAt(nx,ny,p.kind==='rubble'?8:0,p.kind==='rubble'?'falling debris':p.kind==='flower'?'cluster flower':'direct hit');
+        }
+        p.x=nx;p.y=ny;
+        if(p.main){x=nx;y=ny;pts.push({x,y});}
+        if(nx>W+40||nx<-40||ny<-220)p.dead=true;
+      }
+      frames.push(bodies.filter(p=>!p.dead).map(p=>({x:p.x,y:p.y,kind:p.kind,age:p.age,vx:p.vx,vy:p.vy})));
+      if(bodies.every(p=>p.dead))break;
+    }
+    return {pts,frames,events,broken:[...broken],x:hit?hitX:x,y:hit?hitY:y,hit,hitBy,blocked,bounces,bounceAt,closest:Number.isFinite(closest)?closest:999};
   }
   function prepareMathCourse(){
     const jericho=level===21;
     const solutions=jericho?[[40,68,0],[44,74,0],[52,80,0],[45,83,18],[50,88,-22],[38,92,25],[52,94,-30]]:[[40,68,0],[46,79,0],[52,89,-18],[42,96,24]];
     const rounds=solutions.map(([angle,power,wind],i)=>{
-      const r={angle,power,wind,type:i===0?'flag':'board',radius:i===0?38:Math.max(11,28-i*3),wall:null,reflector:null,ricochet:jericho&&i>=3};
-      const ideal=traceMath(angle,power,r);
-      if(i===0){r.target=ideal.x;return r;}
-      if(r.ricochet){
-        const maxX=Math.max(...ideal.pts.map(p=>p.x)),bx=Math.round(MATH_X+(maxX-MATH_X)*.62);
-        const entry=ideal.pts.find(p=>p.x>=bx);
-        r.reflector={x:bx,top:Math.max(80,Math.floor(entry.y-70)),kind:['Palace wall','Mountain cliff','Cedar tree','Stone tower'][i-3]};
-        const reflected=traceMath(angle,power,r);
-        const candidates=reflected.pts.slice(reflected.bounceAt+2).filter(p=>p.x<bx-55&&p.x>170&&p.y>105&&p.y<384);
-        const p=candidates[Math.floor(candidates.length*.63)]||reflected.pts[reflected.pts.length-3];
-        r.target=p.x;r.targetY=p.y;
+      const r={angle,power,wind,type:i===0?'flag':'board',radius:i===0?38:2*Math.max(11,28-i*3),obstacles:[],ricochet:jericho&&i>=3};
+      let ideal=traceMath(angle,power,r);
+      if(i===0)r.target=ideal.x;
+      else if(r.ricochet){
+        const maxX=Math.max(...ideal.pts.map(p=>p.x)),bx=Math.round(MATH_X+(maxX-MATH_X)*.68),entry=ideal.pts.find(p=>p.x>=bx);
+        r.obstacles.push({id:'reflector',x:bx,w:70,top:Math.max(95,Math.floor(entry.y-65)),kind:['Palace wall','Mountain cliff','Cedar tree','Stone tower'][i-3],reflect:true});
+        ideal=traceMath(angle,power,r);
+        const candidates=ideal.pts.slice(Math.max(0,ideal.bounceAt+3)).filter(p=>p.x<bx-75&&p.x>180&&p.y>140&&p.y<350);
+        const p=candidates[Math.floor(candidates.length*.65)]||ideal.pts[ideal.pts.length-4];
+        r.target=p.x;r.targetY=clamp(p.y,145,350);
       }else{
-        const arr=ideal.pts.filter(p=>p.x>330&&p.y>165&&p.y<355);
-        const p=arr[Math.floor(arr.length*.72)]||ideal.pts[ideal.pts.length-4];r.target=p.x;r.targetY=p.y;
-        if(i>=2){const x=265,w=40,near=ideal.pts.filter(p=>p.x>=x-10&&p.x<=x+w+10);if(near.length)r.wall={x,w,y:Math.min(400,Math.max(160,Math.max(...near.map(p=>p.y))+36))};}
+        const arr=ideal.pts.filter(p=>p.x>330&&p.y>165&&p.y<350);
+        const p=arr[Math.floor(arr.length*.72)]||ideal.pts[ideal.pts.length-4];r.target=p.x;r.targetY=clamp(p.y,145,350);
+        if(i>=2){const x=245,w=45,near=ideal.pts.filter(p=>p.x>=x-10&&p.x<=x+w+10);if(near.length)r.obstacles.push({x,w,top:Math.min(390,Math.max(175,Math.max(...near.map(p=>p.y))+45)),id:'hill',kind:'Mountain cliff'});}
+      }
+      // Leave a traversable route, with extra destructible scenery around it.
+      for(const [j,xx] of [185,515,720,812].entries()){
+        const w=j===2?76:54,top=[365,344,279,325][j]-(i%3)*10;
+        if(r.obstacles.some(o=>xx<o.x+o.w+18&&xx+w+18>o.x))continue;
+        if(Math.abs(xx+w/2-r.target)<r.radius+w/2+22)continue;
+        if(ideal.pts.some(p=>p.x>xx-12&&p.x<xx+w+12&&p.y>top-18))continue;
+        r.obstacles.push({id:'scenery'+j,x:xx,w,top,kind:j===0?'Mountain cliff':j===1?'Cedar tree':j===2?'Fortress':'Stone tower'});
       }
       return r;
     });
-    mathCourse={jericho,rounds,index:0,angle:40,power:60,attempts:0,flight:null,lastTrace:null,wait:0,hit:false,feedback:'TARGET: land inside the glowing ring beneath the flag. Adjust angle and power.'};
+    mathCourse={jericho,rounds,index:0,angle:40,power:60,kind:'signal',attempts:0,flight:null,lastTrace:null,wait:0,hit:false,hits:0,advance:false,feedback:'Land in the gold ring. Four attempts per target; close shots earn rewards.'};
     items=[];ramps=[];loops=[];tunnels=[];secretRoutes=[];shots=[];syncMathControls();
   }
   function syncMathControls(){
     const el=root.querySelector('.math-controls'),q=mathCourse;
     const hidden=!q||!['ready','intro','play','paused'].includes(mode);if(el.hidden!==hidden){el.hidden=hidden;root.classList.toggle('math-active',!hidden);root.querySelector('.game-screen').classList.toggle('math-active',!hidden);queueSizeGame();}
     if(el.hidden)return;
-    const a=root.querySelector('[data-math-angle]'),p=root.querySelector('[data-math-power]'),launch=root.querySelector('[data-math-launch]');
-    a.value=String(q.angle);p.value=String(q.power);
+    const a=root.querySelector('[data-math-angle]'),p=root.querySelector('[data-math-power]'),launch=root.querySelector('[data-math-launch]'),choice=root.querySelector('[data-math-kind]');
+    a.value=String(q.angle);p.value=String(q.power);choice.value=q.kind;
     root.querySelector('[data-math-angle-label]').textContent=q.angle+'°';
     root.querySelector('[data-math-power-label]').textContent=q.power+'%';
-    a.disabled=p.disabled=!!q.flight||q.wait>0||mode==='intro';
+    a.disabled=p.disabled=choice.disabled=!!q.flight||q.wait>0||mode==='intro';
+    for(const b of root.querySelectorAll('[data-math-adjust]'))b.disabled=a.disabled;
     launch.disabled=mode==='paused'?false:a.disabled;
-    launch.textContent=mode==='paused'?'Resume challenge':mode==='ready'?'Start challenge':mode==='intro'?'Get ready…':q.jericho?'Sound trumpet':'Send arrow';
-    const feedback=root.querySelector('[data-math-feedback]');const message=mode==='paused'?'Paused · adjust your settings, then resume.':q.feedback;if(feedback.textContent!==message)feedback.textContent=message;
+    launch.textContent=mode==='paused'?'Resume challenge':mode==='ready'?'Start challenge':mode==='intro'?'Get ready…':'Launch '+(MATH_ITEMS.find(a=>a.id===q.kind)?.icon||'');
+    const feedback=root.querySelector('[data-math-feedback]');const message=mode==='paused'?'Paused · resume to launch.':(q.feedback+' · '+Math.max(0,4-q.attempts)+' goes left');if(feedback.textContent!==message)feedback.textContent=message;
+    root.querySelector('[data-math-help]').textContent=MATH_ITEMS.find(a=>a.id===q.kind)?.help||'';
   }
   for(const [selector,key] of [['[data-math-angle]','angle'],['[data-math-power]','power']]){
     root.querySelector(selector).addEventListener('input',e=>{if(mathCourse&&!mathCourse.flight&&!mathCourse.wait){mathCourse[key]=Number(e.target.value);syncMathControls();}});
   }
+  for(const b of root.querySelectorAll('[data-math-adjust]'))b.addEventListener('click',()=>{
+    const q=mathCourse;if(!q||q.flight||q.wait||mode==='intro')return;
+    const [key,delta]=b.dataset.mathAdjust.split(':');q[key]=clamp(q[key]+Number(delta),key==='angle'?15:20,key==='angle'?75:100);syncMathControls();
+  });
+  root.querySelector('[data-math-kind]').addEventListener('change',e=>{const q=mathCourse;if(q&&!q.flight&&!q.wait&&MATH_ITEMS.some(a=>a.id===e.target.value)){q.kind=e.target.value;syncMathControls();}});
   root.querySelector('[data-math-launch]').addEventListener('click',()=>flap());
   function launchMath(){
-    const q=mathCourse;if(!q||q.flight||q.wait>0||mode!=='play')return;
+    const q=mathCourse;if(!q||q.flight||q.wait>0||mode!=='play'||q.attempts>=4)return;
     const r=q.rounds[q.index];q.attempts++;
-    q.flight={trace:traceMath(q.angle,q.power,r),age:0};q.lastTrace=null;q.hit=false;q.feedback='Watch the distance and curved path.';soundEffect('fire');syncButtons();
+    q.flight={trace:traceMath(q.angle,q.power,r,q.kind),age:0,eventIndex:0};q.lastTrace=null;q.hit=false;q.advance=false;q.feedback='Watch the path, bursts and falling debris.';soundEffect('fire');syncButtons();
   }
   function updateMathCourse(dt){
     const q=mathCourse;if(q.wait>0){
       q.wait=Math.max(0,q.wait-dt);
       if(q.wait===0){
-        if(q.hit){q.index++;if(q.index===q.rounds.length){mathCourse=null;awardCash(5000);showQuiz();return;}
-          q.attempts=0;q.lastTrace=null;q.hit=false;const next=q.rounds[q.index];q.feedback=next.ricochet?'BOUNCE REQUIRED: strike the blue surface, then hit the board from the right.':'SIDE-ON TARGET: hit the bullseye from the left.';}
+        if(q.advance){q.index++;if(q.index===q.rounds.length){mathCourse=null;awardCash(5000);showQuiz();return;}
+          q.attempts=0;q.lastTrace=null;q.hit=false;q.advance=false;const next=q.rounds[q.index];q.feedback=next.ricochet?'Try rebounding from the blue face, or hit the bullseye directly or with debris.':'Hit the bullseye from any direction, or use falling rubble.';}
         syncButtons();
       }return;
     }
     if(!q.flight)return;
-    const f=q.flight;f.age+=dt;
-    if(f.age<(f.trace.pts.length-1)*.025)return;
-    const r=q.rounds[q.index],tr=f.trace;q.lastTrace=tr;q.flight=null;
-    q.hit=tr.hit;
-    if(q.hit){const bonus=q.attempts===1?500:300;addPoints(bonus);awardCash(1000);q.feedback='Target reached! +'+bonus+' points'+(q.jericho?' · trumpet signal '+(q.index+1):' · signal delivered');soundEffect('pickup');q.wait=1.1;}
+    const f=q.flight,r=q.rounds[q.index];f.age+=dt;
+    while(f.eventIndex<f.trace.events.length&&f.trace.events[f.eventIndex].step*MATH_STEP<=f.age){
+      const event=f.trace.events[f.eventIndex++];if(event.id){const ob=r.obstacles.find(o=>o.id===event.id);if(ob)ob.broken=true;}soundEffect('loveCluster');
+    }
+    if(f.age<f.trace.frames.length*MATH_STEP+.55)return;
+    const tr=f.trace;q.lastTrace=tr;q.flight=null;q.hit=tr.hit;q.advance=tr.hit||q.attempts===4;
+    if(tr.hit){q.hits++;const bonus=q.attempts===1?500:300;addPoints(bonus);awardCash(1000);q.feedback='Target reached · '+tr.hitBy+'! +'+bonus+' points · +£1,000';soundEffect('pickup');q.wait=1.3;}
     else{
-      const diff=Math.max(1,Math.round(Math.abs(tr.x-r.target)/10));
-      q.feedback=tr.blocked?'Hit the hill. Try a higher arc.':r.ricochet&&!tr.bounces?'No bounce! Aim at the highlighted surface first.':r.type==='board'?'Missed the bullseye. Adjust the angle and power.':('Missed by '+diff+' units '+(tr.x<r.target?'short':'long')+'. Adjust and try again.');
-      if(q.attempts>=6)q.feedback+=' Hint: try '+r.angle+'° and '+r.power+'% power.';
-      else if(q.attempts>=3)q.feedback+=' Follow the previous trail. You have unlimited tries.';
-      soundEffect('hit');q.wait=.45;
+      const close=Math.max(0,1-tr.closest/145),bonus=Math.round(close*180/10)*10,cashBonus=bonus*5;
+      if(bonus){addPoints(bonus);awardCash(cashBonus);}
+      q.feedback=(bonus?'Close shot! +'+bonus+' points · +£'+cashBonus:'Miss · no penalty')+(q.advance?' · Next target!':q.attempts===3?' · Last go! Try the dotted guide.':tr.blocked?' · Scenery cleared; try another shot.':' · Adjust angle, power or projectile.');
+      soundEffect(bonus?'pickup':'hit');q.wait=q.advance?1.35:.65;
     }syncButtons();
+  }
+  function drawMathProjectile(p,t){
+    g.save();g.translate(p.x,p.y);
+    if(p.kind==='rubble'){g.rotate(p.age*7);rect(-7,-5,14,10,'#947454');rect(-6,-4,12,3,'#d9ae7b');}
+    else if(p.kind==='return'){g.rotate(p.age*9);poly([[-19,-6],[0,-15],[18,10],[5,7],[-2,-4],[-15,5]],'#49c5ab');text('☮',0,4,14,'#fff','center');}
+    else if(p.kind==='peace'){g.rotate(p.age*12);starArt(0,0,19,'#4e9fbd');ellipse(0,0,11,11,'#e5f6ef');text('☮',0,6,18,'#245b6c','center');}
+    else if(p.kind==='love')text('♥',0,10,35,'#e34273','center');
+    else if(p.kind==='cluster'||p.kind==='flower')text('✿',0,7,p.kind==='cluster'?30:22,'#eaa63a','center');
+    else text('♫',0,10,35,'#e78d35','center');
+    g.restore();
+  }
+  function drawMathObstacle(o){
+    const {x,w,top}=o,h=MATH_FLOOR-top;
+    if(o.broken){poly([[x,MATH_FLOOR],[x+w*.18,MATH_FLOOR-12],[x+w*.40,MATH_FLOOR-5],[x+w*.65,MATH_FLOOR-16],[x+w,MATH_FLOOR]],'#ab8965');return;}
+    if(o.kind==='Mountain cliff'){poly([[x,top],[x+w*.55,top-18],[x+w,top],[x+w,MATH_FLOOR],[x,MATH_FLOOR]],'#817d87');poly([[x,top],[x+w*.55,top-18],[x+w,top],[x+w*.5,top+18]],'#d4cabb');}
+    else if(o.kind==='Cedar tree'){rect(x+w*.35,top+28,w*.3,h-28,'#805636');for(let j=0;j<3;j++)ellipse(x+w*.5,top+10+j*18,w*.49,15,'#467b50');}
+    else{rect(x,top,w,h,'#a47c58');for(let yy=top+12;yy<MATH_FLOOR;yy+=17){rect(x,yy,w,2,'#dcb68a');for(let j=0;j<3;j++)rect(x+j*w/3+(yy%2)*7,yy,2,14,'#805f47');}for(let k=0;k<3;k++)rect(x+k*w/3,top-8,w/4,8,'#bb9270');if(h>70)rect(x+w*.37,top+28,w*.26,24,'#624e47');}
+    if(o.reflect){rect(x-3,top,6,h,'#58d8ed');text('↶ BOUNCE',x+w/2,Math.max(TOP+18,top-19),17,'#153b5a','center');}
   }
   function drawMathCourse(t){
     const q=mathCourse,r=q.rounds[q.index],sky=g.createLinearGradient(0,0,0,H);
-    sky.addColorStop(0,q.jericho?'#6789a8':'#78b6d2');sky.addColorStop(1,'#ffedbc');rect(0,0,W,H,sky);
-    ellipse(780,108,42,42,'#fff1c1');
-    for(let i=0;i<6;i++)poly([[i*185-90,MATH_FLOOR],[i*185+15,205+i%3*20],[i*185+120,MATH_FLOOR]],q.jericho?'#bea17e':'#8baa8c');
+    sky.addColorStop(0,q.jericho?'#6789a8':'#78b6d2');sky.addColorStop(1,'#ffedbc');rect(0,0,W,H,sky);ellipse(780,108,42,42,'#fff1c1');
+    for(let i=0;i<6;i++){const x=i*185-90;poly([[x,MATH_FLOOR],[x+105,180+i%3*20],[x+210,MATH_FLOOR]],q.jericho?'#bea17e':'#8baa8c');poly([[x+105,180+i%3*20],[x+150,268],[x+210,MATH_FLOOR]],q.jericho?'#a68b74':'#749678');}
+    for(let i=0;i<8;i++){const x=420+i*61,h=35+i%3*19;rect(x,405-h,52,h,'#bca282');rect(x,401-h,52,5,'#e3c9a3');rect(x+17,405-h+14,12,16,'#9e856b');}
     rect(0,MATH_FLOOR,W,H-MATH_FLOOR,q.jericho?'#a88252':'#73964d');
     for(let x=90;x<W;x+=100){rect(x,MATH_FLOOR-5,2,12,'#e7e7c7');text((x-90)/10,x,MATH_FLOOR+23,15,'#fff','center');}
-    for(let i=0;i<11;i++)rect(i*91+15,MATH_FLOOR+35+(i%3)*6,19,3,'#d7c88e');
-    if(q.jericho){for(let i=0;i<7;i++){const xx=560+i*46;const h=i<q.index?15:65;rect(xx,390-h,42,h,'#b18762');rect(xx,385-h,42,6,'#edc99b');}text('JERICHO',705,306,17,'#614e3a','center');}
-    if(r.wall){rect(r.wall.x,r.wall.y,r.wall.w,MATH_FLOOR-r.wall.y,'#896849');for(let yy=r.wall.y;yy<MATH_FLOOR;yy+=14)rect(r.wall.x+2,yy,r.wall.w-4,2,'#d6b38a');text('HILL',r.wall.x+r.wall.w/2,r.wall.y-9,15,'#674c38','center');}
-    if(r.reflector){
-      const o=r.reflector,x=o.x,top=o.top,hh=MATH_FLOOR-top;
-      if(o.kind==='Mountain cliff'){poly([[x,top],[x+35,top-35],[x+110,MATH_FLOOR],[x,MATH_FLOOR]],'#746e75');poly([[x,top],[x+35,top-35],[x+54,top+15]],'#e0d6c0');}
-      else if(o.kind==='Cedar tree'){rect(x,top,36,hh,'#805636');for(let j=0;j<4;j++)ellipse(x+25,top-13+j*18,42-j*5,19,'#467b50');}
-      else{rect(x,top,75,hh,'#9b795c');for(let yy=top+12;yy<MATH_FLOOR;yy+=19)rect(x,yy,75,2,'#dcb68a');for(let k=0;k<3;k++)rect(x+k*25,top-12,17,12,'#bb9270');}
-      rect(x-4,top,8,hh,'#58d8ed');text('↶ BOUNCE',x,Math.max(TOP+24,top-22),19,'#153b5a','center');text(o.kind,x+39,Math.min(MATH_FLOOR-14,top+30),14,'#fff','center');
-    }
+    for(const o of r.obstacles)drawMathObstacle(o);
     if(r.type==='flag'){
       ellipse(r.target,MATH_FLOOR-7,r.radius+9,12,'#f8d64c');ellipse(r.target,MATH_FLOOR-7,r.radius,8,'#e8a842');ellipse(r.target,MATH_FLOOR-7,13,5,'#fff9c7');
       rect(r.target-3,MATH_FLOOR-82,6,76,'#293e43');poly([[r.target+3,MATH_FLOOR-82],[r.target+49,MATH_FLOOR-65],[r.target+3,MATH_FLOOR-48]],'#e74944');
-      rect(r.target-102,MATH_FLOOR-125,204,30,'#253b4e');text('TARGET · LAND HERE',r.target,MATH_FLOOR-104,18,'#fff5bd','center');
-      text('↓',r.target,MATH_FLOOR-82,26,'#ffeb82','center');
-      text(Math.round((r.target-MATH_X)/10)+' units',r.target,MATH_FLOOR+48,18,'#fff','center');
+      rect(r.target-102,MATH_FLOOR-125,204,30,'#253b4e');text('TARGET · LAND HERE',r.target,MATH_FLOOR-104,18,'#fff5bd','center');text('↓',r.target,MATH_FLOOR-82,26,'#ffeb82','center');
     }else{
-      const x=r.target,y=r.targetY,dir=r.ricochet?1:-1;
-      g.save();g.translate(x,y);ellipse(0,0,r.radius+7,r.radius+7,'#173747');ellipse(0,0,r.radius+4,r.radius+4,'#fff8e1');ellipse(0,0,r.radius,r.radius,'#ca3c45');ellipse(0,0,r.radius*.65,r.radius*.65,'#f4deb1');ellipse(0,0,r.radius*.32,r.radius*.32,'#bd3b42');rect(-3,r.radius+7,6,MATH_FLOOR-y-r.radius-7,'#725b43');g.restore();
-      text(r.ricochet?'← HIT FROM RIGHT':'HIT FROM LEFT →',x,Math.max(TOP+16,y-r.radius-16),15,'#203747','center');
-      text('BULLSEYE',x,Math.max(TOP+33,y-r.radius-37),17,'#203747','center');
+      const x=r.target,y=r.targetY;rect(x-3,y+10,6,Math.max(0,MATH_FLOOR-y-10),'#725b43');
+      ellipse(x,y,r.radius+5,r.radius+5,'#173747');ellipse(x,y,r.radius,r.radius,'#ca3c45');ellipse(x,y,r.radius*.72,r.radius*.72,'#f7ecd7');ellipse(x,y,r.radius*.48,r.radius*.48,'#367fbc');ellipse(x,y,r.radius*.22,r.radius*.22,'#f8d24b');
+      text('BULLSEYE',x,Math.max(TOP+18,y-r.radius-12),18,'#203747','center');
     }
-    drawRobeFigure(58,MATH_FLOOR, .86,t);
+    drawRobeFigure(58,MATH_FLOOR,.86,t);
     if(q.jericho){poly([[76,336],[114,325],[116,350],[76,345]],'#e9ae42');ellipse(116,337,5,13,'#fff1a5');}
-    else{g.strokeStyle='#815739';g.lineWidth=5;g.beginPath();g.arc(77,MATH_Y,32,-1.05,1.05);g.stroke();rect(90,MATH_Y-23,2,46,'#f3d9ac');}
-    const arc=q.flight?.trace||traceMath(q.angle,q.power,r);
+    else{g.strokeStyle='#815739';g.lineWidth=5;g.beginPath();g.arc(77,MATH_Y,32,-1.05,1.05);g.stroke();}
+    const key=[q.index,q.angle,q.power,q.kind,r.obstacles.map(o=>o.broken?1:0).join('')].join(':');
+    if(!q.flight&&q.previewKey!==key){q.previewKey=key;q.previewTrace=traceMath(q.angle,q.power,r,q.kind);}
+    const arc=q.flight?.trace||q.previewTrace;
     if(q.lastTrace)for(let i=0;i<q.lastTrace.pts.length;i+=4){const p=q.lastTrace.pts[i];ellipse(p.x,p.y,2,2,'#b75d59');}
-    if(!q.flight)for(let i=0;i<(q.attempts>=5?arc.pts.length:r.ricochet?(arc.bounceAt>=0?Math.min(arc.bounceAt,Math.ceil(arc.pts.length*.55)):Math.ceil(arc.pts.length*.48)):q.index===0?arc.pts.length:Math.ceil(arc.pts.length*.62));i+=3){const p=arc.pts[i];if(p.y>TOP+5)ellipse(p.x,p.y,3,3,'#fff6bc');}
-    if(q.flight){const i=Math.min(arc.pts.length-1,Math.floor(q.flight.age/.025)),p=arc.pts[i];for(let j=0;j<i;j+=3){const pt=arc.pts[j];ellipse(pt.x,pt.y,2,2,'#fff3b7');}
-      if(q.jericho)text('♫',p.x,p.y,37,'#e78d35','center');else{const next=arc.pts[Math.min(i+1,arc.pts.length-1)];g.save();g.translate(p.x,p.y);g.rotate(Math.atan2(next.y-p.y,next.x-p.x));rect(-20,-2,32,4,'#71452c');poly([[15,0],[5,-5],[5,5]],'#fff0ba');g.restore();}}
+    if(!q.flight&&arc){const limit=q.attempts>=2||q.index===0?arc.pts.length:Math.ceil(arc.pts.length*.78);for(let i=0;i<limit;i+=3){const p=arc.pts[i];if(p.y>TOP+5)ellipse(p.x,p.y,3,3,'#fff6bc');}}
+    if(q.flight){
+      const step=Math.floor(q.flight.age/MATH_STEP),frame=arc.frames[Math.min(step,arc.frames.length-1)]||[];
+      for(const p of frame)drawMathProjectile(p,t);
+      for(const ev of arc.events){
+        const age=q.flight.age-ev.step*MATH_STEP;if(age<0||age>.8)continue;
+        const frac=age/.8,rr=ev.radius*(.3+frac);
+        g.save();g.globalAlpha=1-frac;ellipse(ev.x,ev.y,rr,rr*.75,'#ffd575');ellipse(ev.x,ev.y,rr*.65,rr*.5,'#fff2b2');for(let j=0;j<12;j++){const theta=j*Math.PI/6;const xx=ev.x+Math.cos(theta)*rr,yy=ev.y+Math.sin(theta)*rr*.75;text(j%2?'♥':'✦',xx,yy,18,'#df8250','center');}g.restore();
+      }
+    }
     if(q.lastTrace){const x=clamp(q.lastTrace.x,12,W-12);text(q.hit?'✓':'×',x,clamp(q.lastTrace.y-10,TOP+16,MATH_FLOOR-16),28,q.hit?'#165e47':'#b43833','center');}
-    const rad=q.angle*Math.PI/180;g.strokeStyle='#fff9c9';g.lineWidth=3;g.beginPath();g.moveTo(MATH_X,MATH_Y);g.lineTo(MATH_X+60*Math.cos(rad),MATH_Y-60*Math.sin(rad));g.stroke();text(q.angle+'°',MATH_X+62,MATH_Y+23,16,'#203747');
+    const rad=q.angle*Math.PI/180;g.strokeStyle='#fff9c9';g.lineWidth=3;g.beginPath();g.moveTo(MATH_X,MATH_Y);g.lineTo(MATH_X+60*Math.cos(rad),MATH_Y-60*Math.sin(rad));g.stroke();
     rect(0,0,W,TOP,'#203747');text(q.jericho?'JERICHO · TRUMPET MATHS':'JONATHAN · SECRET SIGNAL',450,25,24,'#ffe7a4','center');
-    text('Target '+(q.index+1)+'/'+q.rounds.length,18,49,19,'#fff');text('Angle '+q.angle+'°  ·  Power '+q.power+'%',450,49,19,'#fff','center');text(r.wind===0?'Wind: calm':('Wind '+(r.wind>0?'→':'←')+' '+Math.abs(r.wind)),W-18,49,17,'#fff','right');
-    rect(0,465,W,45,'#203747');text(q.hit?'SUCCESS!':r.ricochet?'BOUNCE OFF THE BLUE SURFACE · HIT THE BULLSEYE':r.type==='board'?'HIT THE BULLSEYE SIDE-ON · ADJUST ANGLE AND POWER':'LAND ON THE GOLD RING BELOW THE FLAG',450,492,21,'#fff3bd','center');
-    if(mode==='paused'){rect(300,TOP+10,300,35,'rgba(32,55,71,.90)');text('PAUSED · RESUME ABOVE',450,TOP+34,20,'#fff1bd','center');}else if(mode==='ready'){rect(0,TOP,W,401,'rgba(22,39,50,.67)');text('MATHS CHALLENGE',450,220,36,'#fff1bd','center');text('Choose an angle and power · unlimited attempts',450,261,21,'#fff','center');text('Press Start challenge above',450,296,19,'#fff','center');}
+    text('Target '+(q.index+1)+'/'+q.rounds.length,18,49,19,'#fff');text('Attempts '+q.attempts+'/4 · Hits '+q.hits,450,49,19,'#fff','center');text(r.wind===0?'Wind: calm':('Wind '+(r.wind>0?'→':'←')+' '+Math.abs(r.wind)),W-18,49,17,'#fff','right');
+    rect(0,465,W,45,'#203747');text(q.hit?'SUCCESS!':r.type==='board'?'HIT THE BULLSEYE · DIRECTLY, ON TOP OR WITH DEBRIS':'LAND ON THE GOLD RING BELOW THE FLAG',450,492,19,'#fff3bd','center');
+    if(mode==='paused'){rect(300,TOP+10,300,35,'rgba(32,55,71,.90)');text('PAUSED · RESUME ABOVE',450,TOP+34,20,'#fff1bd','center');}else if(mode==='ready'){rect(0,TOP,W,401,'rgba(22,39,50,.67)');text('MATHS CHALLENGE',450,220,36,'#fff1bd','center');text('Choose your projectile · four tries per target',450,261,21,'#fff','center');text('Close shots earn points · no penalty for misses',450,296,19,'#fff','center');}
   }
   // One-button original climbing and rhythm challenge, based on Exodus 19–20.
   const SINAI_COMMANDS=[
