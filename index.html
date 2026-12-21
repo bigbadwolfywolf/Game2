@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V68 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
-html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V69 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
 #flappy-vicar-v10 [data-action="fire"]{position:absolute;right:10px;bottom:10px;min-width:82px;min-height:56px;max-width:155px;border:2px solid rgba(255,255,255,.85);border-radius:14px;padding:9px 13px;background:rgba(125,52,45,.86);color:white;font:700 16px/1.1 system-ui,sans-serif;box-shadow:0 2px 7px #26334355;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer;overflow:hidden}
@@ -103,12 +103,26 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
 #flappy-vicar-v10 .test-actions button[hidden],#flappy-vicar-v10 .test-panel label[hidden],#flappy-vicar-v10 [data-test-mode][hidden]{display:none!important}
 #flappy-vicar-v10 .test-panel p{font-size:12px;margin:0 12px 10px;line-height:1.4}
 #flappy-vicar-v10 [data-test-mode]{color:#ffe4a3;font-weight:900}
-#flappy-vicar-v10 .math-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;max-width:1000px;margin:0 auto 6px;padding:8px;background:#203047;color:white;border-radius:8px;text-align:left}
+/* Maths controls belong to the game frame, not the page toolbar. Keep them pinned
+   at the top of the frame while its canvas is in view. */
+#flappy-vicar-v10 .game-screen.math-active{aspect-ratio:auto;background:#203747;border-radius:12px;line-height:normal;container:mathFrame / inline-size;scroll-margin-top:4px}
+#flappy-vicar-v10 .math-controls{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(115px,.75fr);align-items:center;gap:6px 14px;width:100%;margin:0;padding:10px 12px;background:#203047;color:#fff;border:2px solid #f6d775;border-radius:12px 12px 0 0;text-align:left;line-height:1.2;box-shadow:0 3px 9px #14203366;touch-action:none}
 #flappy-vicar-v10 .math-controls[hidden]{display:none!important}
-#flappy-vicar-v10 .math-controls label{flex:1 1 130px;min-width:100px;font-size:13px;font-weight:700}
-#flappy-vicar-v10 .math-controls input{display:block;width:100%;height:28px;accent-color:#ffdb78;touch-action:pan-y}
-#flappy-vicar-v10 .math-controls button{flex:1 1 100px;background:#f9d775;color:#203047;border:0;border-radius:6px;font-weight:800;min-height:44px}
-#flappy-vicar-v10 [data-math-feedback]{flex:1 1 100%;font-size:13px;color:#fff4cf}
+#flappy-vicar-v10 .math-controls label{min-width:0;font-size:14px;font-weight:700}
+#flappy-vicar-v10 .math-controls label strong{color:#ffe19a;font-size:16px;white-space:nowrap}
+#flappy-vicar-v10 .math-controls input{display:block;width:100%;height:32px;margin:1px 0 0;accent-color:#ffdb78;touch-action:none;cursor:pointer}
+#flappy-vicar-v10 .math-controls button{background:#f9d775;color:#203047;border:0;border-radius:7px;font-weight:800;min-height:44px;padding:6px 8px;line-height:1.15;touch-action:manipulation}
+#flappy-vicar-v10 .math-controls input:focus-visible,#flappy-vicar-v10 .math-controls button:focus-visible{outline:3px solid #fff1b4;outline-offset:2px}
+#flappy-vicar-v10 [data-math-feedback]{grid-column:1/-1;font-size:12px;color:#fff4cf;min-height:15px;line-height:1.25}
+#flappy-vicar-v10.math-active [data-action="flap"]{display:none!important}
+#flappy-vicar-v10 .game-screen.math-active canvas{border-radius:0 0 12px 12px!important}
+@container mathFrame (max-width:520px){
+  #flappy-vicar-v10 .math-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 9px;padding:6px 8px}
+  #flappy-vicar-v10 .math-controls button{grid-column:1/-1;min-height:44px}
+  #flappy-vicar-v10 .math-controls label{font-size:13px}
+  #flappy-vicar-v10 .math-controls input{height:28px}
+  #flappy-vicar-v10 [data-math-feedback]{font-size:11px}
+}
 </style></head><body style="margin:0;padding:6px;padding:6px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));background:#f0f4f8">
 <div id="flappy-vicar-v10" style="font-family:system-ui,sans-serif;text-align:center;color:#203047">
   <div class="play-frame">
@@ -119,16 +133,16 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     <button data-action="pause" type="button" style="background:#e5eaf1;color:#203047;border:0;border-radius:8px;padding:11px 22px;cursor:pointer;font:inherit">Pause</button>
   </div>
   <div class="score-strip" aria-label="Score and upgrade progress"><span data-test-mode hidden>TEST MODE · Not saved</span><span>Level score <strong data-level-score>0</strong></span><span>Total points <strong data-total-score>0</strong></span><span class="vehicle-progress"><strong data-vehicle-name>On foot</strong> · <span data-next-upgrade>£12,500 to Car</span></span><span data-fire-rate></span><span data-shield-count hidden></span><span hidden data-baptism-count></span><span hidden data-turbo-count></span><span style="display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap"><span style="font-weight:800;color:#a9ffd0">✚ COLLECT</span><span style="font-weight:800;color:#ffc3e0">♥ LIFE</span><span style="font-weight:800;color:#ffb2a9">▲ AVOID</span></span></div>
+  <div class="game-screen">
   <div class="math-controls" hidden aria-label="Maths challenge controls">
     <label>Angle <strong data-math-angle-label>45°</strong><input data-math-angle type="range" min="15" max="75" step="1" value="45"></label>
     <label>Power <strong data-math-power-label>70%</strong><input data-math-power type="range" min="20" max="100" step="1" value="70"></label>
     <button data-math-launch type="button">Launch</button>
     <div data-math-feedback role="status" aria-live="polite"></div>
   </div>
-  <div class="game-screen">
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V68…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V69…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
@@ -207,7 +221,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V68: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V69: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -224,7 +238,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V68: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V69: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -549,7 +563,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   }));
   root.querySelector('[data-public-refresh]').addEventListener('click',loadPublicScores);
   root.querySelector('[data-public-back]').addEventListener('click',()=>{
-    leaderboard.open=false;c.scrollIntoView?.({block:'start',behavior:'smooth'});
+    leaderboard.open=false;(mathCourse?gameScreen:c).scrollIntoView?.({block:'start',behavior:'smooth'});
     if(!roundPanel.hidden)roundNext.focus({preventScroll:true});else c.focus({preventScroll:true});
   });
   publicForm.addEventListener('submit',e=>{e.preventDefault();publishPublicScore();});
@@ -1312,16 +1326,16 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   }
   function syncMathControls(){
     const el=root.querySelector('.math-controls'),q=mathCourse;
-    const hidden=!q||!['ready','intro','play','paused'].includes(mode);if(el.hidden!==hidden){el.hidden=hidden;queueSizeGame();}
+    const hidden=!q||!['ready','intro','play','paused'].includes(mode);if(el.hidden!==hidden){el.hidden=hidden;root.classList.toggle('math-active',!hidden);root.querySelector('.game-screen').classList.toggle('math-active',!hidden);queueSizeGame();}
     if(el.hidden)return;
     const a=root.querySelector('[data-math-angle]'),p=root.querySelector('[data-math-power]'),launch=root.querySelector('[data-math-launch]');
     a.value=String(q.angle);p.value=String(q.power);
     root.querySelector('[data-math-angle-label]').textContent=q.angle+'°';
     root.querySelector('[data-math-power-label]').textContent=q.power+'%';
-    a.disabled=p.disabled=!!q.flight||q.wait>0||mode==='intro'||mode==='paused';
-    launch.disabled=a.disabled;
-    launch.textContent=mode==='ready'?'Start challenge':q.jericho?'Sound trumpet':'Send arrow';
-    root.querySelector('[data-math-feedback]').textContent=q.feedback;
+    a.disabled=p.disabled=!!q.flight||q.wait>0||mode==='intro';
+    launch.disabled=mode==='paused'?false:a.disabled;
+    launch.textContent=mode==='paused'?'Resume challenge':mode==='ready'?'Start challenge':mode==='intro'?'Get ready…':q.jericho?'Sound trumpet':'Send arrow';
+    const feedback=root.querySelector('[data-math-feedback]');const message=mode==='paused'?'Paused · adjust your settings, then resume.':q.feedback;if(feedback.textContent!==message)feedback.textContent=message;
   }
   for(const [selector,key] of [['[data-math-angle]','angle'],['[data-math-power]','power']]){
     root.querySelector(selector).addEventListener('input',e=>{if(mathCourse&&!mathCourse.flight&&!mathCourse.wait){mathCourse[key]=Number(e.target.value);syncMathControls();}});
@@ -1382,7 +1396,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     rect(0,0,W,TOP,'#203747');text(q.jericho?'JERICHO · TRUMPET MATHS':'JONATHAN · SECRET SIGNAL',450,25,24,'#ffe7a4','center');
     text('Target '+(q.index+1)+'/'+q.rounds.length,18,49,19,'#fff');text('Angle '+q.angle+'°  ·  Power '+q.power+'%',450,49,19,'#fff','center');text(r.wind===0?'Wind: calm':('Wind '+(r.wind>0?'→':'←')+' '+Math.abs(r.wind)),W-18,49,17,'#fff','right');
     rect(0,465,W,45,'#203747');text(q.hit?'SUCCESS!':q.jericho?'Guide the symbolic musical note to the flag':'Send an arrow to the signal flag',450,492,21,'#fff3bd','center');
-    if(mode==='paused'||mode==='ready'){rect(0,TOP,W,401,'rgba(22,39,50,.67)');text(mode==='paused'?'PAUSED':'MATHS CHALLENGE',450,220,36,'#fff1bd','center');text('Choose an angle and power · unlimited attempts',450,261,21,'#fff','center');text('Press Start to begin',450,296,19,'#fff','center');}
+    if(mode==='paused'){rect(300,TOP+10,300,35,'rgba(32,55,71,.90)');text('PAUSED · RESUME ABOVE',450,TOP+34,20,'#fff1bd','center');}else if(mode==='ready'){rect(0,TOP,W,401,'rgba(22,39,50,.67)');text('MATHS CHALLENGE',450,220,36,'#fff1bd','center');text('Choose an angle and power · unlimited attempts',450,261,21,'#fff','center');text('Press Start challenge above',450,296,19,'#fff','center');}
   }
   function prepareEagleCourse(){
     eagleCourse={y:255,v:0,dist:0,passed:0,grace:0,gates:Array.from({length:12},(_,i)=>({x:650+i*455,center:265+Math.sin(i*1.6)*58,used:false,hit:false}))};items=[];ramps=[];loops=[];goal=650+12*455;
@@ -5979,7 +5993,8 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     const viewportHeight=window.visualViewport?.height||window.innerHeight||document.documentElement.clientHeight||H+120;
     const top=playFrame.getBoundingClientRect().top;
     const screenTop=gameScreen.getBoundingClientRect().top;
-    const overhead=Math.max(0,screenTop-top)+18;
+    const panel=root.querySelector('.math-controls');const controlsHeight=panel.hidden?0:panel.offsetHeight;
+    const overhead=Math.max(0,screenTop-top)+controlsHeight+18;
     const cssWidth=calculatePlayWidth(availableWidth,viewportHeight,overhead);
     if(cssWidth<=0)return;
     root.style.setProperty('--play-width',cssWidth+'px');
@@ -5999,7 +6014,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   if(window.visualViewport)window.visualViewport.addEventListener('resize',queueSizeGame,{passive:true});
   if(typeof ResizeObserver!=='undefined'){
     const watcher=new ResizeObserver(queueSizeGame);
-    watcher.observe(playFrame);watcher.observe(toolbar);watcher.observe(scoreStrip);
+    watcher.observe(playFrame);watcher.observe(toolbar);watcher.observe(scoreStrip);watcher.observe(root.querySelector('.math-controls'));
   }
   // Test runs are deliberately isolated from persistent unlocks and leaderboard records.
   const testPanel=root.querySelector('.test-panel'),testLevelEl=root.querySelector('[data-test-level]'),testVehicleEl=root.querySelector('[data-test-vehicle]'),testStageEl=root.querySelector('[data-test-stage]'),testStageLabel=root.querySelector('[data-test-stage-label]');
@@ -6038,7 +6053,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.querySelector('[data-action="start-test"]').addEventListener('click',()=>{
     if(!testRun&&mode!=='ready'&&mode!=='finished'&&typeof window.confirm==='function'&&!window.confirm('Open a separate test run? Your normal unlocks and high scores are kept, but exiting test mode starts a new normal run.'))return;
     if(loadTestLevel(Number(testLevelEl.value),Number(testVehicleEl.value),testStageEl.value)){
-      testPanel.open=false;c.focus({preventScroll:true});c.scrollIntoView?.({block:'nearest'});
+      testPanel.open=false;c.focus({preventScroll:true});(mathCourse?gameScreen:c).scrollIntoView?.({block:mathCourse?'start':'nearest'});
     }
   });
   root.querySelector('[data-action="exit-test"]').addEventListener('click',()=>{
