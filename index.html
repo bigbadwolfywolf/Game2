@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V74 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V75 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
 html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
@@ -161,7 +161,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   </div>
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V74…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V75…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
@@ -240,7 +240,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V74: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V75: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -257,7 +257,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V74: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V75: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -1774,6 +1774,10 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
         for(const off of [0,52,104])q.objects.push({kind:'token',x:x+off,y:385});
         for(const ledge of [first,second,last])for(const off of [27,80,127])q.objects.push({kind:'token',x:ledge.x+off,y:ledge.y-32});
         q.objects.push({kind:'anger',name:['Anger','Greed','Pride','Envy','Hatred'][k%5],x:x+325,w:44,h:47,phase:k});
+        // The upper routes now have their own patrolling enemies; alternating sections have a falling foe.
+        if(k%2===0)addRunnerFoe(q,k+1,first);
+        else addRunnerFoe(q,k+2,null,x+510);
+        if(k%4===2)addRunnerFoe(q,k+3,second);
         if(k%3===0)q.objects.push({kind:'mushroom',x:x+120,y:385});
         if(k%3===1)q.objects.push({kind:'invStar',x:x+120,y:385});
         if(k%3===2)q.objects.push({kind:'shield',x:x+415,y:second.y-35});
@@ -1805,6 +1809,10 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
           q.platforms.push({x:tr.x+tr.w+15,w:162,y:342});
         }
         q.objects.push({kind:'anger',name:['Anger','Pride','Greed','Envy','Hatred'][k%5],x:x+155,w:44,h:47,phase:k});
+        const ledge=q.platforms[q.platforms.length-1];
+        if(k%2===0)addRunnerFoe(q,k+1,ledge);
+        else addRunnerFoe(q,k+2,variant===2?ledge:null,variant===0?x+455:variant===1?x+315:ledge.x+ledge.w/2);
+        if(k%4===2)addRunnerFoe(q,k+3,null,x+440);
         q.objects.push({kind:['mushroom','invStar','power','shield','life'][k%5],x:x+650,y:runnerGround(x+650)-34});
       }
       return;
@@ -1971,7 +1979,28 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     q.trick=.56;q.trickAward=true;q.trickStyle=(q.trickStyle+1)%3;q.notice=['BOARD GRAB','AIR SPIN','KICKFLIP'][q.trickStyle]+'! LAND SAFELY';q.noticeTime=1.3;soundEffect('pickup');
   }
   const runnerEnemy=a=>a.kind==='anger'||a.kind==='devil';
-  const runnerEnemyX=(q,a)=>a.x+(a.kind==='anger'?Math.sin(q.clock*2.2+(a.phase||0))*19:0);
+  function addRunnerFoe(q,index,ledge,dropX){
+    const dropping=Number.isFinite(dropX),x=dropping?dropX:ledge.x+ledge.w/2;
+    q.objects.push({kind:'anger',name:['Anger','Greed','Pride','Envy','Hatred'][index%5],x,w:44,h:47,phase:index,
+      ledge,drop:dropping,dropAge:null});
+  }
+  const runnerEnemyX=(q,a)=>a.x+(a.kind==='anger'&&(!a.drop||a.dropAge>=1.2)?Math.sin(q.clock*2.2+(a.phase||0))*19:0);
+  const runnerEnemyLanding=(a,x)=>a.ledge?a.ledge.y:runnerGround(x);
+  function runnerEnemyBase(a,x,age=a.dropAge){
+    const landing=runnerEnemyLanding(a,x);
+    if(!a.drop||age>=1.2)return landing;
+    const u=clamp(((age??0)-.4)/.8,0,1);
+    return 132+(landing-132)*u*u;
+  }
+  function updateRunnerFoes(q,wx,dt){
+    for(const a of q.objects){
+      if(!a.drop||a.used)continue;
+      if(a.dropAge===null){
+        // Start with enough lead time even while the player has a speed star.
+        if(a.x-wx<Math.max(350,q.speed*1.2+100)&&a.x>=wx-40)a.dropAge=0;
+      }else a.dropAge=Math.min(1.2,a.dropAge+dt);
+    }
+  }
   const runnerScale=q=>q.mushroom>0?1.45:1;
   function runnerHurt(q){
     if(q.star>0)return 0;
@@ -2013,6 +2042,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     q.boost=Math.max(0,q.boost-dt);q.power=Math.max(0,q.power-dt);const target=((q.cfg.plagues?310:q.cfg.exodus?300:q.cfg.classic?(q.skate?280:235):395+(level-4)*6)+(q.boost>0?180:0))*(q.star>0?1.6:1);
     q.speed+=(target-q.speed)*Math.min(1,dt*4);d+=q.speed*dt;
     const wx=d+PX,ground=runnerGround(wx);
+    updateRunnerFoes(q,wx,dt);
     if(q.cfg.plagues){plagueProgress(q);if(q.rescuePause>0)return;}
     if(q.cfg.sermon){for(const lesson of q.lessons){if(!lesson.shown&&wx>=lesson.x-130){lesson.shown=true;addPoints(75);q.notice='JESUS TEACHES · '+lesson.teaching;q.noticeTime=3;}}}
     if(q.cfg.classic&&!q.cfg.sermon&&!q.skate&&d>=q.skateAt){q.skate=true;q.notice='SKATEBOARD UNLOCKED! TAP IN THE AIR FOR TRICKS';q.noticeTime=3.5;soundEffect('buy');}
@@ -2048,12 +2078,14 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       if(['token','shield','power','life','mushroom','wing','invStar'].includes(a.kind)){if(Math.abs(wx-a.x)<38*runnerScale(q)&&a.y>=q.foot-80*runnerScale(q)-16&&a.y<=q.foot+14)runnerPickup(q,a);continue;}
       if(a.kind==='giftBlock'){if(Math.abs(wx-a.x)<35&&q.vy<0&&prevFoot-75*runnerScale(q)>=a.y+14&&q.foot-75*runnerScale(q)<=a.y+14){a.used=true;q.vy=160;addPoints(150);awardCash(1250);q.notice='BONUS BLOCK! +£1,250';q.noticeTime=1.5;soundEffect('pickup');}continue;}
       if(a.kind==='spring'||a.kind==='boost'){if(q.grounded&&Math.abs(wx-a.x)<38){a.used=true;if(a.kind==='spring'){q.vy=-790;q.grounded=false;q.notice='SPRING JUMP!';}else{q.boost=2.4;q.notice='SPEED BOOST!';}q.noticeTime=1.4;soundEffect('buy');}continue;}
-      if(runnerEnemy(a)){
-        const head=runnerGround(ax)-a.h,near=Math.abs(wx-ax)<(a.w/2+21*runnerScale(q));
-        if(near&&q.star>0&&q.foot>=head&&q.foot-80*runnerScale(q)<=runnerGround(ax)){runnerLove(q,a,ax,head);continue;}
-        if(near&&q.foot>prevFoot&&prevFoot<=head+10&&q.foot>=head){q.foot=head;q.vy=-430;q.grounded=false;runnerLove(q,a,ax,head);continue;}
+      const isFoe=runnerEnemy(a),base=isFoe?runnerEnemyBase(a,ax):runnerGround(ax);
+      if(isFoe){
+        if(a.drop&&(a.dropAge===null||a.dropAge<.4))continue;
+        const head=base-a.h,previousHead=runnerEnemyBase(a,ax,Math.max(0,(a.dropAge??0)-dt))-a.h,near=Math.abs(wx-ax)<(a.w/2+21*runnerScale(q));
+        if(near&&q.star>0&&q.foot>=head&&q.foot-80*runnerScale(q)<=base){runnerLove(q,a,ax,head);continue;}
+        if(near&&q.foot>prevFoot&&prevFoot<=previousHead+10&&q.foot>=head){q.foot=head;q.vy=-430;q.grounded=false;runnerLove(q,a,ax,head);continue;}
       }
-      if(Math.abs(wx-ax)<36*runnerScale(q)&&q.foot>runnerGround(ax)-a.h+5&&q.foot-80*runnerScale(q)<runnerGround(ax)&&shield<=0&&q.grace<=0&&q.power<=0&&q.star<=0){a.used=true;q.grace=1.3;const big=q.mushroom>0,lost=runnerHurt(q);q.notice=lost?'WATCH THE OBSTACLES · −1 LIFE':big?'GROWTH LOST · Vicar safe':'SHIELD SAVED A LIFE';q.noticeTime=1.5;q.vy=-220;q.grounded=false;soundEffect('hit');if(!lives){mode='lost';syncButtons();return;}}
+      if(Math.abs(wx-ax)<36*runnerScale(q)&&q.foot>base-a.h+5&&q.foot-80*runnerScale(q)<base&&shield<=0&&q.grace<=0&&q.power<=0&&q.star<=0){a.used=true;q.grace=1.3;const big=q.mushroom>0,lost=runnerHurt(q);q.notice=lost?'WATCH THE OBSTACLES · −1 LIFE':big?'GROWTH LOST · Vicar safe':'SHIELD SAVED A LIFE';q.noticeTime=1.5;q.vy=-220;q.grounded=false;soundEffect('hit');if(!lives){mode='lost';syncButtons();return;}}
     }
     if(d>=goal){
       if(q.cfg.plagues){if(!q.rescued){plagueRescue(q);}q.delivered=true;addPoints(500);awardCash(2500);runCourse=null;y=clamp(245,TOP+topExtent(),FLOOR-bottomExtent());v=0;beginBoss();message('CHILD SAFE · PHARAOH CHALLENGE');return;}
@@ -2150,7 +2182,16 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
         poly([[x+23,215],[x+5,240],[x-2,215]],'#fff9e6');text('JESUS TEACHES',x,172,14,'#396d55','center');text(lesson.teaching,x,198,Math.min(22,475/lesson.teaching.length),'#253a48','center');
       }
     }
-    for(const a of q.objects){if(a.used)continue;const ax=runnerEnemy(a)?runnerEnemyX(q,a):a.x,x=ax-d;if(x<-60||x>W+60)continue;const yy=runnerGround(ax);
+    for(const a of q.objects){if(a.used)continue;const ax=runnerEnemy(a)?runnerEnemyX(q,a):a.x,x=ax-d;if(x<-60||x>W+60)continue;
+      if(a.drop&&a.dropAge===null)continue;
+      const yy=runnerEnemy(a)?runnerEnemyBase(a,ax):runnerGround(ax);
+      if(a.drop&&a.dropAge<1.2){
+        const warningY=runnerEnemyLanding(a,ax)-12;
+        g.save();g.globalAlpha=.7+.25*Math.sin(t/100);ellipse(x,warningY+9,26,6,'#9e3548');
+        text('▼',x,warningY,20,'#cd3148','center');
+        if(a.dropAge<.4){rect(x-34,80,68,24,'#8d3345');text('LOOK UP!',x,97,13,'#fff2d1','center');g.restore();continue;}
+        g.restore();
+      }
       if(a.kind==='token')drawRunnerToken(x,a.y,q.cfg.kind,t);
       else if(a.kind==='shield')drawShieldArt(x, a.y,.55);
       else if(a.kind==='giftBlock'){rect(x-19,a.y-18,38,38,'#b27b42');rect(x-16,a.y-15,32,32,'#f1cc71');text('✦',x,a.y+8,26,'#76522d','center');}
@@ -3721,7 +3762,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(st==='sermon'){
       for(let i=0;i<7;i++){const xx=xpos(i,220,.18);ellipse(xx+90,ground+24,155,116,'#85ae79');ellipse(xx+78,ground+32,120,87,'#6c9a68');}
       for(let i=0;i<22;i++){const xx=xpos(i,66,.36);rect(xx,ground-13,2,13,'#477d54');ellipse(xx,ground-14,4,4,i%2?'#f8e5a0':'#eab1c3');}
-      const lake=ground-58;rect(0,lake,W,15,'rgba(108,180,202,.5)');if(still)drawSermonHill(720,ground,t,.55);
+      const lake=ground-58;rect(0,lake,W,15,'rgba(108,180,202,.5)'); // The main story ending draws the only occupied hillside.
     }
     if(st==='garden'){for(let i=0;i<8;i++){const xx=xpos(i,173,.27);ellipse(xx+40,ground-8,52,9,'#80c7cb');ellipse(xx+16,ground-14,8,5,'#f1d78e');}}
     if(st==='flood'){for(let i=0;i<5;i++){const xx=xpos(i,290,.16);poly([[xx,ground-40],[xx+55,ground-40],[xx+40,ground-24],[xx+12,ground-24]],'#9a7450');}}
