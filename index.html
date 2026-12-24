@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V90 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V94 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
 html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
@@ -141,6 +141,24 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
 #flappy-vicar-v10 .math-controls.darts-active .math-setting,#flappy-vicar-v10 .math-controls.darts-active .math-loadout label,#flappy-vicar-v10 .math-controls.darts-active .math-loadout select{display:none!important}
 #flappy-vicar-v10 .math-controls.darts-active .math-loadout{grid-column:1/-1;grid-template-columns:1fr}
 #flappy-vicar-v10 .math-controls.darts-active [data-math-launch]{width:100%;grid-column:1/-1}
+/* V91: prominent action for the first trajectory shot; no rapid flashing. */
+#flappy-vicar-v10 .math-controls [data-math-launch]{
+  background:#296950;color:#fff;border:3px solid #fff0a6;border-radius:9px;
+  min-height:48px;box-shadow:0 0 0 1px #193d31;font-weight:900;cursor:pointer
+}
+#flappy-vicar-v10 .math-controls [data-math-launch]:disabled{opacity:.65;cursor:default;animation:none}
+#flappy-vicar-v10 .math-controls [data-math-launch]:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#flappy-vicar-v10 .math-controls [data-math-launch].first-launch91:not(:disabled){
+  animation:launchCue91 3.2s ease-in-out infinite
+}
+@keyframes launchCue91{
+  0%,30%,100%{border-color:#fff0a6;box-shadow:0 0 0 1px #193d31}
+  14%{border-color:#fff;box-shadow:0 0 0 4px #ffdb78,0 0 12px 4px #ffd76b88}
+}
+@media(prefers-reduced-motion:reduce){
+  #flappy-vicar-v10 .math-controls [data-math-launch].first-launch91:not(:disabled){animation:none;box-shadow:0 0 0 3px #ffdb78}
+}
+
 /* V90: keep a taller playfield and room for long educational panels on phones. */
 @media(max-width:600px) and (orientation:portrait){
   #flappy-vicar-v10.touch-mode .main-controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px!important}
@@ -160,15 +178,53 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
 #flappy-vicar-v10 .game-title-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 auto 7px;max-width:1600px;text-align:left}
 #flappy-vicar-v10 .game-title-bar [data-questions-toggle]{margin-left:auto}
 #flappy-vicar-v10 .game-title-bar h2{flex:1;min-width:0;margin:0!important;font-size:clamp(15px,2vw,25px)}
-#flappy-vicar-v10 [data-questions-toggle]{flex:0 0 auto;white-space:nowrap;background:#356960;color:#fff;border:2px solid #275e49;border-radius:9px;font:700 13px/1.2 system-ui,sans-serif;padding:7px 10px;min-height:44px;cursor:pointer;touch-action:manipulation}
-#flappy-vicar-v10 [data-questions-toggle][aria-pressed="false"]{background:#536477;border-color:#435367}
+/* V92: accessible two-position switch, matching the same setting in the header and quiz. */
+#flappy-vicar-v10 [data-questions-toggle]{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:transparent;color:#203047;border:0;border-radius:10px;font:800 13px/1.05 system-ui,sans-serif;padding:4px!important;min-height:44px;cursor:pointer;touch-action:manipulation}
+#flappy-vicar-v10 [data-questions-toggle] .questions-track{display:block;position:relative;flex:none;width:76px;height:34px;border-radius:20px;background:#dce5df;border:2px solid #8ea99b;transition:background .2s,border-color .2s}
+#flappy-vicar-v10 [data-questions-toggle] .questions-track::after{content:"";position:absolute;left:42px;top:3px;width:24px;height:24px;border-radius:50%;background:#25833f;box-shadow:0 1px 3px #132e3540;transition:transform .2s,background .2s}
+#flappy-vicar-v10 [data-questions-toggle] .questions-track::before{content:"ON";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#244d36;font-size:12px;font-weight:900;letter-spacing:.5px}
+#flappy-vicar-v10 [data-questions-toggle][aria-checked="false"] .questions-track{background:#e5e9ee;border-color:#a0aab5}
+#flappy-vicar-v10 [data-questions-toggle][aria-checked="false"] .questions-track::after{transform:translateX(-39px);background:#657486}
+#flappy-vicar-v10 [data-questions-toggle][aria-checked="false"] .questions-track::before{content:"OFF";left:auto;right:8px;color:#455365}
+#flappy-vicar-v10 [data-questions-toggle]:focus-visible{outline:3px solid #376c98;outline-offset:2px}
+@media(max-width:420px){#flappy-vicar-v10 [data-questions-toggle]{flex-direction:column;gap:3px;justify-content:center;font-size:11px!important}}
+@media(prefers-reduced-motion:reduce){#flappy-vicar-v10 [data-questions-toggle] .questions-track,#flappy-vicar-v10 [data-questions-toggle] .questions-track::after{transition:none}}
 #flappy-vicar-v10 .question-dialog-toolbar{display:flex;justify-content:flex-end;margin-bottom:5px}
 #flappy-vicar-v10 .question-dialog-toolbar[hidden]{display:none}
 @media(max-height:540px) and (orientation:landscape){#flappy-vicar-v10 .game-title-bar{margin-bottom:4px}#flappy-vicar-v10 .game-title-bar [data-questions-toggle]{min-height:36px}}
+
+/* V93: note selection remains a choice, green Launch remains the action. */
+#flappy-vicar-v10 .math-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(360px,1.75fr)}
+#flappy-vicar-v10 .math-loadout{grid-template-columns:minmax(0,1fr) minmax(108px,.44fr);gap:8px}
+#flappy-vicar-v10 .math-note-panel{min-width:0;padding:6px 8px;border:2px solid #edbc49;border-radius:9px;background:#344354;box-shadow:0 0 8px #edbc4944}
+#flappy-vicar-v10 .math-note-heading{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:4px}
+#flappy-vicar-v10 .math-note-panel label{display:block!important;color:#ffe39a;font:900 13px/1.15 system-ui,sans-serif}
+#flappy-vicar-v10 .math-note-panel select{display:block;width:100%;min-width:0;min-height:44px;appearance:auto;background:#fff8dd;color:#203047;border:1px solid #d7a946;border-radius:6px;font:800 15px system-ui,sans-serif;padding:6px;cursor:pointer}
+#flappy-vicar-v10 .math-note-panel select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#flappy-vicar-v10 [data-math-note-caption]{margin-top:4px;color:#f6e6bc;font:600 11px/1.2 system-ui,sans-serif;white-space:normal}
+#flappy-vicar-v10 [data-math-try]{flex:none;padding:3px 5px;border-radius:5px;background:#f5cc60;color:#263447;font:900 10px/1.2 system-ui,sans-serif;animation:noteCue93 2.4s ease-in-out infinite}
+#flappy-vicar-v10 [data-math-try][hidden],#flappy-vicar-v10 [data-math-help][hidden]{display:none!important}
+@keyframes noteCue93{0%,35%,100%{transform:translateY(0)}15%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){#flappy-vicar-v10 [data-math-try]{animation:none}}
+#flappy-vicar-v10 .math-controls .math-loadout [data-math-launch]{grid-column:auto;min-width:0;min-height:54px;width:100%;align-self:center}
+@container mathFrame (max-width:1000px){
+  #flappy-vicar-v10 .math-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #flappy-vicar-v10 .math-loadout{grid-column:1/-1}
+}
+@container mathFrame (max-width:460px){
+  #flappy-vicar-v10 .math-controls .math-loadout{grid-template-columns:minmax(0,1fr);gap:5px}
+  #flappy-vicar-v10 .math-controls .math-loadout [data-math-launch]{min-height:48px}
+}
+@container mathFrame (max-width:310px){
+  #flappy-vicar-v10 .math-step{grid-template-columns:34px minmax(0,1fr) 34px;gap:2px}
+}
+#flappy-vicar-v10 .math-controls.darts-active{grid-template-columns:minmax(0,1fr)}
+#flappy-vicar-v10 .math-controls.darts-active .math-note-panel{display:none!important}
+#flappy-vicar-v10 .math-controls.darts-active .math-loadout{grid-template-columns:1fr}
 </style></head><body style="margin:0;padding:6px;padding:6px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));background:#f0f4f8">
 <div id="flappy-vicar-v10" style="font-family:system-ui,sans-serif;text-align:center;color:#203047">
   <div class="play-frame">
-  <div class="game-title-bar"><h2>Flappy Vicar: The Road to Salvation</h2><button data-questions-toggle type="button" aria-pressed="true">Questions: On</button></div>
+  <div class="game-title-bar"><h2>Flappy Vicar: The Road to Salvation</h2><button data-questions-toggle type="button" role="switch" aria-label="Questions" aria-checked="true"><span>Questions</span><span class="questions-track" aria-hidden="true"></span></button></div>
   <div class="main-controls" aria-label="Game controls">
     <button data-action="flap" type="button">FLAP ↑</button>
     <button data-action="start" type="button" style="background:#203047;color:white;border:0;border-radius:8px;padding:11px 22px;cursor:pointer;font:inherit">Start / restart level</button>
@@ -179,13 +235,13 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   <div class="math-controls" hidden aria-label="Maths challenge controls">
     <div class="math-setting"><label for="math-angle-v72">Angle <strong data-math-angle-label>45°</strong></label><div class="math-step"><button type="button" data-math-adjust="angle:-1" aria-label="Decrease angle one degree">−</button><input id="math-angle-v72" data-math-angle type="range" min="15" max="75" step="1" value="45"><button type="button" data-math-adjust="angle:1" aria-label="Increase angle one degree">+</button></div></div>
     <div class="math-setting"><label for="math-power-v72">Power <strong data-math-power-label>70%</strong></label><div class="math-step"><button type="button" data-math-adjust="power:-1" aria-label="Decrease power one percent">−</button><input id="math-power-v72" data-math-power type="range" min="20" max="100" step="1" value="70"><button type="button" data-math-adjust="power:1" aria-label="Increase power one percent">+</button></div></div>
-    <div class="math-loadout"><label for="math-kind-v72">Projectile</label><select id="math-kind-v72" data-math-kind><option value="signal">♫ Golden signal</option><option value="love">♥ Love bomb</option><option value="cluster">✿ Kindness cluster</option><option value="peace">☮ Peace star</option><option value="return">☮ Peace boomerang</option></select><button data-math-launch type="button">Launch</button></div>
-    <div data-math-help></div>
+    <div class="math-loadout"><div class="math-note-panel"><div class="math-note-heading"><label for="math-kind-v72">♪ CHOOSE YOUR NOTE</label><span data-math-try hidden aria-hidden="true">TRY ME ↓</span></div><select id="math-kind-v72" data-math-kind><option value="signal">♫ Golden signal</option><option value="love">♥ Love bomb</option><option value="cluster">✿ Kindness cluster</option><option value="peace">☮ Peace star</option><option value="return">☮ Peace boomerang</option></select><div data-math-note-caption></div></div><button data-math-launch type="button">Launch</button></div>
+    <div data-math-help hidden></div>
     <div data-math-feedback role="status" aria-live="polite"></div>
   </div>
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V90…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V94…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
@@ -194,7 +250,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   </div>
   <div class="round-panel" hidden role="dialog" aria-modal="true" aria-labelledby="round-title">
     <div class="round-card">
-      <div class="question-dialog-toolbar" hidden><button data-questions-toggle type="button" aria-pressed="true">Questions: On</button></div>
+      <div class="question-dialog-toolbar" hidden><button data-questions-toggle type="button" role="switch" aria-label="Questions" aria-checked="true"><span>Questions</span><span class="questions-track" aria-hidden="true"></span></button></div>
       <h3 id="round-title"></h3>
       <p data-round-prompt></p>
       <ul data-story-summary hidden></ul>
@@ -243,11 +299,11 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     <p>Top 10 runs on this browser. Scores save automatically; retrying a level does not create another entry.</p>
     <button type="button" data-action="new-run">Start new run from level 1</button>
   </details>
-  <p class="rules" style="font-size:13px;margin:4px 0">Tap to skip an intro. Three optional maths power-up questions appear during gameplay. Use Questions: On/Off above the screen to turn quiz questions off or back on. Story summaries and interactive challenges remain. Vehicle upgrades: every £12,500 of earnings; Gunship, Spitfire and Great Eagle last £25,000 each. Two new Bible-inspired mounts: Balaam’s Donkey and Caravan Camel. After the eagle, the custom vehicle rotation repeats with hip-hop, bigger wheels and automatic spears. No cash is spent on upgrades. Levels 1–28 follow the Western Bible, ordered by biblical book and Gospel narrative. Level 29 is a review quiz with 20 Bible and 4 healthy-relationship questions. Levels 30–31 explore 1 Enoch and Jubilees, canonical in the Ethiopian Orthodox tradition but not in most Western Bibles. Optional levels 32–34 are fantasy bonus adventures and are not Bible related. Jonathan’s Secret Signal and the Battle of Jericho feature original maths challenges: set angle and power, observe gravity and wind, and reach distant flags with five different projectiles and symbol-coated falling debris, then practise trumpet signals at Jericho or arrow signals with Jonathan using two timed aiming taps. These target challenges are invented, not events in the Bible. These challenges are fictional arcade games. Four attempts per target; close shots earn money and points, and misses have no penalty. The third vehicle upgrade at £37,500 is a hydraulic lowrider. Water vehicle upgrades are reserved for Noah, Jonah and Paul’s shipwreck; the new calming-the-storm story uses its own fishing boat; all other courses use land or flying vehicles. The vehicle rides, companion love weapons and shields, extra fighting moves and arcade hazards are fictional gameplay, not events described in the Bible. Every stage begins with three maths power-ups: a one-hit halo, three love bazooka shots, and £10,000 plus 2,000 points. Rewards carry to eligible action stages. The Nazareth workshop is a fictional carpentry activity inspired by Mark 6:3; use hand tools to make a stool, door and yoke. The Walking on Water chapter uses a 12-step balance challenge inspired by Matthew 14. The Bethlehem Star Run is an original fast olive-grove course; double tap to queue a downhill roll. High ledges offer optional £10,000 treasure chests. The Noah, Jonah and Paul water levels include fictional arcade interludes: automatic high water slides and waterfalls, fishing and speedboat rides. Noah’s Ark launches love hearts, peace symbols, smiling missiles and forgiveness torpedoes. Escape runs and reaction tests are fictional challenges inspired by the stories; the historical narrative does not contain these minigames. David vs Goliath: align the arrow, then tap quickly in the green zone for stronger combos. The Ascension is an eagle-only flight. Another level follows Elijah through a raven, a fiery chariot and a whirlwind. Both flights automatically fire love, peace and joy at symbolic flying foes; dodge red enemy shots and stone gates. Pentecost is a one-way jumping adventure with tunnels, walls, ramps and a skateboard at halfway. Tap in the air to perform tricks and land for bonus points. All regular platform stages feature extra routes. Complete the Western Bible quiz, then explore the Ethiopian stories and choose optional fantasy levels. Older leaderboard scores keep their original level numbers.</p>
+  <p class="rules" style="font-size:13px;margin:4px 0">Tap to skip an intro. One optional random maths power-up question appears during gameplay per level. Use Questions: On/Off above the screen to turn quiz questions off or back on. Story summaries and interactive challenges remain. Vehicle upgrades: every £12,500 of earnings; Gunship, Spitfire and Great Eagle last £25,000 each. Two new Bible-inspired mounts: Balaam’s Donkey and Caravan Camel. After the eagle, the custom vehicle rotation repeats with hip-hop, bigger wheels and automatic spears. No cash is spent on upgrades. Levels 1–28 follow the Western Bible, ordered by biblical book and Gospel narrative. Level 29 is a review quiz with 20 Bible and 4 healthy-relationship questions. Levels 30–31 explore 1 Enoch and Jubilees, canonical in the Ethiopian Orthodox tradition but not in most Western Bibles. Optional levels 32–34 are fantasy bonus adventures and are not Bible related. Jonathan’s Secret Signal and the Battle of Jericho feature original maths challenges: set angle and power, observe gravity and wind, and reach distant flags with five different projectiles and symbol-coated falling debris, then practise trumpet signals at Jericho or arrow signals with Jonathan using two timed aiming taps. These target challenges are invented, not events in the Bible. These challenges are fictional arcade games. Four attempts per target; close shots earn money and points, and misses have no penalty. The third vehicle upgrade at £37,500 is a hydraulic lowrider. Water vehicle upgrades are reserved for Noah, Jonah and Paul’s shipwreck; the new calming-the-storm story uses its own fishing boat; all other courses use land or flying vehicles. The vehicle rides, companion love weapons and shields, extra fighting moves and arcade hazards are fictional gameplay, not events described in the Bible. Each stage offers one maths power-up question, with a rotating reward: a one-hit halo, three love bazooka shots, or £10,000 plus 2,000 points. Rewards carry to eligible action stages. The Nazareth workshop is a fictional carpentry activity inspired by Mark 6:3; use hand tools to make a stool, door and yoke. The Walking on Water chapter uses a 12-step balance challenge inspired by Matthew 14. The Bethlehem Star Run is an original fast olive-grove course; double tap to queue a downhill roll. High ledges offer optional £10,000 treasure chests. The Noah, Jonah and Paul water levels include fictional arcade interludes: automatic high water slides and waterfalls, fishing and speedboat rides. Noah’s Ark launches love hearts, peace symbols, smiling missiles and forgiveness torpedoes. Escape runs and reaction tests are fictional challenges inspired by the stories; the historical narrative does not contain these minigames. David vs Goliath: align the arrow, then tap quickly in the green zone for stronger combos. The Ascension is an eagle-only flight. Another level follows Elijah through a raven, a fiery chariot and a whirlwind. Both flights automatically fire love, peace and joy at symbolic flying foes; dodge red enemy shots and stone gates. Pentecost is a one-way jumping adventure with tunnels, walls, ramps and a skateboard at halfway. Tap in the air to perform tricks and land for bonus points. All regular platform stages feature extra routes. Complete the Western Bible quiz, then explore the Ethiopian stories and choose optional fantasy levels. Older leaderboard scores keep their original level numbers.</p>
   <p class="rules" style="font-size:13px">Platform levels: jump through raised city tunnels, gather growth mushrooms and golden feathers, defeat symbolic Anger and other negative feelings with love, and collect 10-second invincibility stars, ride the skateboard from halfway through Pentecost and perform automatic ramp tricks. Speed runs include full loops and a three-burst jetpack unlocked halfway. Descending Watchers, giants and falling Sinai rocks are symbolic arcade challenges, not literal story events.</p>
   <p style="font-size:12px;margin:6px 0">Chapters 18–19: Ethiopian Orthodox Bible tradition (1 Enoch and Jubilees). These books are not in most Western Bibles. <a href="https://academic.oup.com/book/57955/chapter-abstract/475817665" target="_blank" rel="noopener">About these books (Oxford Academic)</a>.</p>
-  <p class="desktop-instructions" style="font-size:14px;margin:12px 0 6px">SPACE / tap to flap or jump • Triple tap for an optional bike trick • Auto weapons • F: Love Bomb • P: pause</p>
-  <p class="mobile-instructions" style="font-size:14px;font-weight:600;margin:8px 0">Tap to fly or fight · Triple tap for bike tricks · Arena combos: 1–4 quick taps · Green + and ♥ are collectibles</p>
+  <p class="desktop-instructions" style="font-size:14px;margin:12px 0 6px">SPACE / tap to flap or jump • Double tap for vehicle tricks • Auto weapons • F: Love Bomb • P: pause</p>
+  <p class="mobile-instructions" style="font-size:14px;font-weight:600;margin:8px 0">Tap to fly or fight · Double tap for vehicle tricks · Arena combos: 1–4 quick taps · Green + and ♥ are collectibles</p>
   <p class="rules" style="font-size:13px;margin:0">Moses Part 1 is a ten-plague rescue run: tap to jump over hazards, collect the child automatically halfway, and carry him to a safe shelter. Moses Part 1 includes the burning bush (Exodus 3). Moses Part 2 always starts on foot with two companions, pursued by Pharaoh. Jump on symbolic enemies, run across platforms, pass through covered tunnels and tap rapidly to climb three steep hills. A fictional car collects all three halfway, firing cartoon Love Missiles backwards at Pharaoh and his soldiers and making craters that slow the chase. The sea opens before the arcade boss. Moses Part 3 climbs Sinai and learns all ten commandments through timed beats. Six Gospel journeys use one-button movement, extra platforms and hazards, and story checkpoints with timing, quick-tap and choice challenges. Tap to jump and collect story tokens; at checkpoints follow the on-screen task. Missed challenge taps can be retried without losing a life. Selected levels are fast one-button platform runs: collect staff tokens in Moses, stars in the Nativity, flames in Pentecost, or bread in the optional Shire bonus. Jump over obstacles, use springs and speed pads, and reach the token target. Your vehicle returns after the platform challenge. Story pickups: green + markers are bonuses; a heart adds a life (max 5). Gold and supplies award £4,000–£10,000. Purifying Water gives £10,000 and clears six non-immune obstacles. Water flasks clear the next obstacle, power surges grant five seconds of rapid fire, and light tokens grant two guided strikes. Red triangles mark danger. Shielded watchers block weapons; dodge them. Dark pits and blazing hazards cause instant death on contact. Sealed gates drain cash and one life. Stone and rainbow passages must be flown through or over/under. Secret routes and tunnels skip up to two seconds of the course. Automatically respawn a short distance before the collision with all five lives. Collect shields to absorb one lost life each. Samson uses one to four taps. In the symbolic temptation challenge, time three heart throws at the Tempter’s chest, with narrower targets and a faster arrow each round. David uses the arrow and follow-up combo challenge. Story timing challenges use a single tap when the arrow aligns. In David’s fictional follow-up, aim at Goliath, then tap only in the green zone for stronger attacks. Beat each story boss (the Sermon on the Mount is a coin-collecting hillside platform course with Jesus teaching and symbolic love challenges), answer exactly two questions: one about the story and one rotating maths, safeguarding, manipulation, consent or healthy relationships question, then watch the animated ending and read four story facts. The test menu lets you try any stage and compatible vehicle without changing normal progress.</p>
   <details style="font-size:12px;margin:10px auto;max-width:720px;text-align:left;color:#364e59">
     <summary style="cursor:pointer;text-align:center">Safeguarding and awareness resources (Wales / UK)</summary>
@@ -266,7 +322,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V90: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V94: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -283,7 +339,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V90: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V94: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -301,7 +357,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   try{questionsEnabled89=localStorage.getItem('flappy-vicar-questions-v89')!=='off';}catch(_){}
   const questionToggles89=[...root.querySelectorAll('[data-questions-toggle]')],questionToolbar89=root.querySelector('.question-dialog-toolbar');
   function syncQuestions89(){
-    for(const btn of questionToggles89){const label='Questions: '+(questionsEnabled89?'On':'Off');if(btn.textContent!==label){btn.textContent=label;btn.setAttribute('aria-pressed',String(questionsEnabled89));}}
+    for(const btn of questionToggles89){const checked=String(questionsEnabled89);if(btn.getAttribute('aria-checked')!==checked)btn.setAttribute('aria-checked',checked);}
     questionToolbar89.hidden=mode!=='quiz';
   }
   function skipStoryQuestions89(){hideRound();quizKind='';mode='blessing';blessingTime=0;syncButtons();c.focus({preventScroll:true});}
@@ -356,6 +412,57 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   let tunnels=[],activeTunnel=null;
   const vehicleNames=['On foot','Car','Gun car','Monster truck','','Mega tank','Gunship','Spitfire','Motorbike','Hovercraft','Flying Saucer','Monster Motorbike','Harley','Monster Harley','Noah’s Ark','Ark · Love Fleet','Ark · Peace Fleet','Ark · Rapid Love Cannon','Pharaoh’s Battle Chariot','Solomon’s Royal Chariot','Elijah’s Chariot of Fire','Jonah’s Great Fish','Ezekiel’s Heavenly Wheel','Great Eagle of Exodus','Balaam’s Donkey','Caravan Camel','Hydraulic Lowrider'];
   const fantasyVehicles=['On foot','Eagle','Giant Eagle','Horse','','Armoured Warhorse','Royal Warhorse','Wizard Chariot','Winged Steed','Great Eagle','Royal Eagle','Celestial Eagle'];
+  // V94: signature handling and weapons, layered on the existing upgrade tiers.
+  // speed, tap impulse, weapon kind/name, cooldown factor, projectile speed, trick, damage
+  const rideProfiles94={
+    0:[1,340,null,null,1,1,'',1],
+    1:[1.13,320,'cross','Hope Cross',.94,1,'',1],
+    2:[1.18,345,'bible','Bible Cannon',.87,1.04,'',1.08],
+    3:[1.10,390,'spike','Courage Spikes',1.12,.91,'HOP',1.20],
+    5:[1.06,305,'rocket','Love Rockets',1.23,.88,'',1.30],
+    6:[1.20,350,'rocket','Peace Rockets',.96,1.13,'',1.12],
+    7:[1.31,370,'lightning','Lightning of Hope',.85,1.12,'BARREL ROLL',1.04],
+    8:[1.24,380,'cross','Cross Bolts',.88,1.05,'BIKE',.94],
+    9:[1.22,360,'plasma','Mercy Pulse',.96,1.04,'',1.02],
+    10:[1.26,400,'shard','Starlight Shards',.85,1.13,'SPIN',1],
+    11:[1.19,410,'spike','Peace Spikes',1.02,.97,'BIKE',1.15],
+    12:[1.28,375,'spear','Courage Lances',.91,1.05,'BIKE',1.08],
+    13:[1.17,395,'rocket','Joy Rockets',1.08,.97,'BIKE',1.2],
+    14:[1.05,350,null,null,1.12,1,'',1],
+    15:[1.10,370,null,null,1.04,1,'',1],
+    16:[1.15,390,null,null,.97,1,'',1],
+    17:[1.20,405,null,null,.90,1,'',1],
+    18:[1.15,475,null,null,1.03,1,'',1],
+    19:[1.22,495,null,null,.96,1,'',1],
+    20:[1.28,520,null,null,.88,1,'',1],
+    21:[1.16,380,null,null,1.01,1,'',1],
+    22:[1.25,410,null,null,.91,1,'SPIN',1],
+    23:[1.30,395,null,null,.87,1,'WING ROLL',1],
+    24:[1.08,365,'cross','Kindness Cross',1.05,.9,'',1],
+    25:[1.16,385,'spear','Peace Lances',1.10,.95,'',1.06],
+    26:[1.19,365,'plasma','Love Pulse',.90,1,'HYDRAULIC HOP',1.08]
+  };
+  const fantasyProfiles94={
+    1:[1.20,380,'shard','Golden Feathers',.92,1.04,'WING ROLL',1],
+    2:[1.25,395,'spike','Eagle Quills',1.06,1.05,'WING ROLL',1.15],
+    3:[1.13,650,'spear','Kindness Arrows',1,.94,'',1],
+    5:[1.15,680,'cross','Royal Cross Bolts',1.08,.95,'',1.2],
+    6:[1.23,700,'spear','Royal Lances',.96,1,'',1.18],
+    7:[1.21,390,'lightning','Wizard Light',.88,1.1,'',1.1],
+    8:[1.24,405,'plasma','Winged Light',.94,1.05,'WING ROLL',1.05],
+    9:[1.27,390,'shard','Radiant Feathers',.90,1.08,'WING ROLL',1.1],
+    10:[1.29,400,'cross','Royal Rays',.86,1.10,'WING ROLL',1.09],
+    11:[1.31,410,'lightning','Celestial Light',.83,1.15,'WING ROLL',1.12]
+  };
+  const rescueBoat94=[1.34,400,null,null,.88,1,'',1];
+  function rideProfile94(){
+    return speedBoat&&waterRide()?rescueBoat94:(fantasyMountMode()&&fantasyProfiles94[vehicle]||rideProfiles94[vehicle]||rideProfiles94[0]);
+  }
+  function rideWeapon94(){
+    const p=weaponPower(),r=rideProfile94();
+    return r[2]?{...p,kind:r[2],name:r[3],damage:Math.max(1,p.damage*r[7]),bossDamage:Math.max(1,Math.round(p.bossDamage*r[7]))}:p;
+  }
+  function mathReward94(){return (Math.max(1,levelNumber())-1)%warmupRewards86.length;}
   const oldFleet=[0,1,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23];
   const fleetIds=[0,1,2,26,...oldFleet.slice(3,-1),24,25,23];
   const fantasyLadder=oldFleet.map((id,i)=>[id,i*12500]);
@@ -411,7 +518,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     ['Ultimate Starfire','lightning',6,'#fff4b3']
   ];
   const weaponTier=()=>Math.min(weaponTiers.length-1,Math.floor(upgradeEarnings/10000));
-  const fireInterval=()=>pirateArk()?.36+.012*(level-1):1.20+.075*(level-1)+.062*vehicleRank()+.012*weaponTier();
+  const fireInterval=()=>(pirateArk()?.36+.012*(level-1):1.20+.075*(level-1)+.062*vehicleRank()+.012*weaponTier())*rideProfile94()[4];
   const miniInterval=()=>.28+.012*(level-1)+.010*vehicleRank();
   const chariotWeapons=[
     ['Chariot arsenal','spear','#f2d391'],['Bronze spikes','spike','#f4c086'],['Twin javelins','spear','#fff0a4'],
@@ -541,7 +648,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     const next=level===5&&runCourse?.cfg.exodus?(runCourse.car?1:0):level===2&&noahStartTier!==null?14:contextVehicle(preferred);
     if(weaponTier()>oldWeapon||(chariotActive()&&chariotTier()>oldChariot)){weaponNoticeTime=3.2;soundEffect('buy');}
     if((next!==vehicle||oldRotation!==rotationFor(upgradeEarnings))&&testRun?.lockedVehicle==null&&!runCourse?.cfg.exodus&&!runCourse?.cfg.gospel){
-      vehicle=next;ramStreak=0;carArmor=vehicle===1||vehicle===2||vehicle===26?2:0;
+      vehicle=next;tapTimes=[];stuntAnim=0;stuntPending=0;stuntLock=0;ramStreak=0;carArmor=vehicle===1||vehicle===2||vehicle===26?2:0;
       missiles=vehicle>=7&&!biblicalRide()&&!lowriderActive()?3:0;autoMissileCooldown=0;horseRoofSupport=null;activeRamp=null;
       shield=Math.max(shield,.85);
       y=clamp(y,TOP+topExtent(),FLOOR-bottomExtent());
@@ -1031,11 +1138,11 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     return {q:'A church choir has '+a+' rows of '+b+' singers. How many singers?',a:options.map(String),correct:options.indexOf(answer)};
   }
   const warmupRewards86=['Protective halo · blocks one hit','Love bazooka · three automatic shots','£10,000 + 2,000 points'];
-  // Random topic bag: all three reward slots can use any maths topic.
+  // Random topic bag: each level’s reward can use any maths topic.
   let mathsTopics87=[],mathsLast87=-1;
   function warmupQuestion86(i){
     const pick=(a,b)=>Math.floor(rnd(a,b+1));
-    if(i===0||!mathsTopics87.length){mathsTopics87=shuffled(Array.from({length:12},(_,j)=>j));if(mathsTopics87[0]===mathsLast87)mathsTopics87.push(mathsTopics87.shift());}
+    if(!mathsTopics87.length){mathsTopics87=shuffled(Array.from({length:12},(_,j)=>j));if(mathsTopics87[0]===mathsLast87)mathsTopics87.push(mathsTopics87.shift());}
     const kind=mathsTopics87.shift();mathsLast87=kind;
     let q,answer,why,unit='',wrong=[];
     const a=pick(3,15),b=pick(2,9),n=pick(4,12);
@@ -1074,7 +1181,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   }
   function beginMathInterlude89(i,resume=null){
     mathResume89=resume;hideRound();mode='quiz';quizKind='mathInterlude';endFire();roundPanel.hidden=false;root.classList.add('round-open');
-    roundTitle.textContent='Maths power-up '+(i+1)+'/3';const q=warmupQuestion86(i);roundPrompt.textContent=q.q;roundFeedback.textContent='Get it right: '+warmupRewards86[i];let answered=false;
+    roundTitle.textContent='Maths power-up · bonus challenge';const q=warmupQuestion86(i);roundPrompt.textContent=q.q;roundFeedback.textContent='Get it right: '+warmupRewards86[i];let answered=false;
     q.a.forEach((answer,n)=>{const btn=document.createElement('button');btn.type='button';btn.textContent=answer;btn.addEventListener('click',()=>{
       if(answered||quizKind!=='mathInterlude'||!questionsEnabled89)return;answered=true;const correct=n===q.correct;
       [...quizOptions.children].forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.classList.add('correct');else if(j===n)b.classList.add('incorrect');});
@@ -1099,15 +1206,17 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     return d/Math.max(1,goal);
   }
   function maybeMathInterlude89(dt){
-    mathPlayTime89+=dt;if(mathSlot89>=3)return false;
+    mathPlayTime89+=dt;if(mathSlot89>=1)return false;
+    if(mathCourse&&(mathCourse.finale||mathCourse.flight||mathCourse.wait>0||mathCourse.dart&&mathCourse.dart.phase!=='x'))return false;
+    if(waterTrack)return false;
     // Avoid stopping halfway through a tool strike or reaction signal.
     if(runCourse?.workshop&&['materials','work','strike','result'].includes(runCourse.workshop.phase))return false;
     if(specialCourse?.kind==='reaction'&&specialCourse.phase==='signal')return false;
     if(goliath&&['instructions','countdown','mash','strike'].includes(goliath.phase))return false;
-    const progress=mathsProgress89(),threshold=[.15,.42,.70][mathSlot89],limit=runCourse?.workshop?Infinity:[14,34,58][mathSlot89];
+    const progress=mathsProgress89(),threshold=.22,limit=runCourse?.workshop?Infinity:14;
     if((progress<threshold&&mathPlayTime89<limit)||mathPlayTime89-mathLastQuestion89<3)return false;
-    const i=mathSlot89++;if(!questionsEnabled89)return false;
-    beginMathInterlude89(i);return true;
+    mathSlot89++;if(!questionsEnabled89)return false;
+    beginMathInterlude89(mathReward94());return true;
   }
   function showQuiz(){
     if(!questionsEnabled89){skipStoryQuestions89();return;}
@@ -1134,7 +1243,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   }
   function showFinalQuestion(){
     if(!questionsEnabled89){finishFinalQuiz(true);return;}
-    if(mathSlot89<3&&finalQuiz.index>=[6,12,18][mathSlot89]){beginMathInterlude89(mathSlot89++,showFinalQuestion);return;}
+    if(mathSlot89<1&&finalQuiz.index>=12){mathSlot89++;beginMathInterlude89(mathReward94(),showFinalQuestion);return;}
     hideRound();mode='quiz';quizKind='final';endFire();roundPanel.hidden=false;root.classList.add('round-open');
     const f=finalQuiz,q=f.questions[f.index];
     if(!q){finishFinalQuiz();return;}
@@ -1202,9 +1311,11 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   const lifePickup=a=>['dust','adults','family','political','exorcism','bentOfficer','teachingCloud'].includes(a.type);
   const groundedBike=()=>bikeActive()&&(y+bottomExtent()>=FLOOR-2||!!activeRamp||wallSupport?.face==='top')&&v>=-5;
   function stuntTap(){
-    if(!bikeActive()||boss||activeLoop||activeSecret)return;
-    tapTimes=tapTimes.filter(t=>stuntClock-t<=.52);tapTimes.push(stuntClock);
-    if(tapTimes.length>=3&&stuntLock<=0){tapTimes=[];stuntLock=2.2;
+    const trick=rideProfile94()[6];
+    if(!trick||boss||activeLoop||activeSecret||waterRide())return;
+    tapTimes=tapTimes.filter(t=>stuntClock-t<=.32);tapTimes.push(stuntClock);
+    if(tapTimes.length>=2&&stuntLock<=0){tapTimes=[];stuntLock=2.2;
+      if(!bikeActive()){stuntKind=trick;stuntAnim=.65;message(trick+'!');burst(PX,y,'#ffe095');return;}
       if(jumpFlight&&y+bottomExtent()<FLOOR-95&&y-topExtent()>TOP+15){jumpFlight.trick=true;stuntKind='flip';stuntAnim=.48;message('AIR FLIP! Land to score');}
       else{stuntPending=3;message('WHEELIE READY · land to perform');}
     }
@@ -1274,7 +1385,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
 
   const speed=242;
   const levelSpeed=()=>speed*(1+.12*(level-1));
-  const currentSpeed=()=>levelSpeed()*(vehicle?1.2:1)*(bikeActive()&&nitroTime>0?1.35:1)*(speedBoat?1.22:1);
+  const currentSpeed=()=>levelSpeed()*rideProfile94()[0]*(bikeActive()&&nitroTime>0?1.35:1);
   function message(t){notice=t;noticeTime=1.7;}
   let blessingTime=0,introRemaining=0,deathWait=0,shieldCharges=0,shieldFlashTime=0;
   const sermonActive=()=>level===12;
@@ -1636,6 +1747,21 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     mathCourse={jericho,rounds,index:0,angle:40,power:75,kind:'signal',attempts:0,flight:null,lastTrace:null,wait:0,hit:false,hits:0,advance:false,dart:null,feedback:'Aim for the distant flag or send note-covered rubble onto it. Four attempts.'};
     items=[];ramps=[];loops=[];tunnels=[];secretRoutes=[];shots=[];syncMathControls();
   }
+  const noteCaptions93={
+    signal:'Shatters into notes • blue-face bounce',
+    love:'Large heart burst on impact',
+    cluster:'Splits into five smaller flowers',
+    peace:'Spins • rebounds twice',
+    return:'Curves back towards you mid-flight'
+  };
+  let noteChoiceSeen93=false;
+  try{noteChoiceSeen93=sessionStorage.getItem('flappy-note-choice-v93')==='seen';}catch(_){}
+  function dismissNoteCue93(){
+    noteChoiceSeen93=true;
+    try{sessionStorage.setItem('flappy-note-choice-v93','seen');}catch(_){}
+    root.querySelector('[data-math-try]').hidden=true;
+  }
+  function mathAttemptLimit93(q){return q.rounds[q.index]?.type==='darts'?2:4;}
   function syncMathControls(){
     const el=root.querySelector('.math-controls'),q=mathCourse;
     const hidden=!q||!['ready','intro','play','paused'].includes(mode);if(el.hidden!==hidden){el.hidden=hidden;root.classList.toggle('math-active',!hidden);root.querySelector('.game-screen').classList.toggle('math-active',!hidden);queueSizeGame();}
@@ -1645,33 +1771,52 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     a.value=String(q.angle);p.value=String(q.power);choice.value=q.kind;
     root.querySelector('[data-math-angle-label]').textContent=q.angle+'°';
     root.querySelector('[data-math-power-label]').textContent=q.power+'%';
-    a.disabled=p.disabled=choice.disabled=!!q.flight||q.wait>0||mode==='intro';
+    a.disabled=p.disabled=choice.disabled=!!q.finale||!!q.flight||q.wait>0||mode==='intro';
     for(const b of root.querySelectorAll('[data-math-adjust]'))b.disabled=a.disabled;
     launch.disabled=mode==='paused'?false:a.disabled||(darts&&q.dart?.phase==='flight');
-    launch.textContent=mode==='paused'?'Resume challenge':mode==='ready'?'Start challenge':mode==='intro'?'Get ready…':darts?(q.dart?.phase==='flight'?'Dart in flight…':q.dart?.phase==='result'?'Result':q.dart?.phase==='y'?'Lock vertical aim / throw':'Lock horizontal aim'):'Launch '+(MATH_ITEMS.find(a=>a.id===q.kind)?.icon||'');
-    const feedback=root.querySelector('[data-math-feedback]');const message=mode==='paused'?'Paused · resume to launch.':(q.feedback+' · '+Math.max(0,4-q.attempts)+' goes left');if(feedback.textContent!==message)feedback.textContent=message;
-    root.querySelector('[data-math-help]').textContent=darts?'Tap twice: lock left–right, then up–down. Aim for the bullseye.':MATH_ITEMS.find(a=>a.id===q.kind)?.help||'';
+    // The cue is armed only for the first shot of a fresh challenge, including a restart.
+    launch.classList.toggle('first-launch91',!launch.disabled&&!darts&&q.index===0&&q.attempts===0&&(mode==='ready'||mode==='play'));
+
+    launch.textContent=mode==='paused'?'Resume challenge':q.finale?'Celebration…':mode==='ready'?'Start challenge':mode==='intro'?'Get ready…':darts?(q.dart?.phase==='flight'?'Dart in flight…':q.dart?.phase==='result'?'Result':q.dart?.phase==='y'?'Lock vertical aim / throw':'Lock horizontal aim'):'Launch '+(MATH_ITEMS.find(a=>a.id===q.kind)?.icon||'');
+    const feedback=root.querySelector('[data-math-feedback]');const message=mode==='paused'?'Paused · resume to launch.':q.finale?'Challenge complete!':(q.feedback+' · '+Math.max(0,mathAttemptLimit93(q)-q.attempts)+' goes left');if(feedback.textContent!==message)feedback.textContent=message;
+    const help=root.querySelector('[data-math-help]');
+    help.hidden=!darts;help.textContent=darts?'Two throws: lock left–right, then up–down. Aim for the bullseye.':'';
+    root.querySelector('[data-math-note-caption]').textContent=noteCaptions93[q.kind]||'';
+    const canChoose=Array.from(choice.options).filter(o=>!o.disabled&&!o.hidden).length>1;
+    root.querySelector('[data-math-try]').hidden=darts||!!q.finale||noteChoiceSeen93||!canChoose||choice.disabled;
   }
   for(const [selector,key] of [['[data-math-angle]','angle'],['[data-math-power]','power']]){
-    root.querySelector(selector).addEventListener('input',e=>{if(mathCourse&&!mathCourse.flight&&!mathCourse.wait){mathCourse[key]=Number(e.target.value);syncMathControls();}});
+    root.querySelector(selector).addEventListener('input',e=>{if(mathCourse&&!mathCourse.finale&&!mathCourse.flight&&!mathCourse.wait){mathCourse[key]=Number(e.target.value);syncMathControls();}});
   }
   for(const b of root.querySelectorAll('[data-math-adjust]'))b.addEventListener('click',()=>{
-    const q=mathCourse;if(!q||q.flight||q.wait||mode==='intro')return;
+    const q=mathCourse;if(!q||q.finale||q.flight||q.wait||mode==='intro')return;
     const [key,delta]=b.dataset.mathAdjust.split(':');q[key]=clamp(q[key]+Number(delta),key==='angle'?15:20,key==='angle'?75:100);syncMathControls();
   });
-  root.querySelector('[data-math-kind]').addEventListener('change',e=>{const q=mathCourse;if(q&&!q.flight&&!q.wait&&MATH_ITEMS.some(a=>a.id===e.target.value)){q.kind=e.target.value;syncMathControls();}});
+  const mathNoteSelect93=root.querySelector('[data-math-kind]');
+  mathNoteSelect93.addEventListener('pointerdown',()=>{if(!mathNoteSelect93.disabled)dismissNoteCue93();});
+  mathNoteSelect93.addEventListener('keydown',e=>{if(['Enter',' ','ArrowDown','ArrowUp','F4','Home','End'].includes(e.key))dismissNoteCue93();});
+  mathNoteSelect93.addEventListener('change',e=>{dismissNoteCue93();const q=mathCourse;if(q&&!q.finale&&!q.flight&&!q.wait&&MATH_ITEMS.some(a=>a.id===e.target.value)){q.kind=e.target.value;syncMathControls();}});
   root.querySelector('[data-math-launch]').addEventListener('click',()=>flap());
   function launchMath(){
-    const q=mathCourse;if(!q||q.flight||q.wait>0||mode!=='play'||q.attempts>=4)return;
+    const q=mathCourse;if(!q||q.finale||q.flight||q.wait>0||mode!=='play'||q.attempts>=mathAttemptLimit93(q))return;
     const r=q.rounds[q.index];if(r.type==='darts'){tapDarts(q);return;}q.attempts++;
-    q.flight={trace:traceMath(q.angle,q.power,r,q.kind),age:0,eventIndex:0};q.lastTrace=null;q.hit=false;q.advance=false;q.feedback='Watch the path, bursts and falling debris.';soundEffect('fire');syncButtons();
+    q.flight={trace:traceMath(q.angle,q.power,r,q.kind),age:0,eventIndex:0,angle:q.angle,power:q.power};q.lastTrace=null;q.lastShot93=null;q.hit=false;q.advance=false;q.feedback='Watch the path, bursts and falling debris.';soundEffect('fire');syncButtons();
   }
   function updateMathCourse(dt){
-    const q=mathCourse;if(q.wait>0){
+    const q=mathCourse;
+    if(q.finale){
+      q.finale.age+=dt;
+      if(q.finale.age>=3.6){mathCourse=null;awardCash(5000);showQuiz();}
+      return;
+    }
+    if(q.wait>0){
       q.wait=Math.max(0,q.wait-dt);
       if(q.wait===0){
-        if(q.advance){q.index++;if(q.index===q.rounds.length){mathCourse=null;awardCash(5000);showQuiz();return;}
-          q.attempts=0;q.lastTrace=null;q.hit=false;q.advance=false;const next=q.rounds[q.index];q.dart=next.type==='darts'?newDarts():null;q.feedback=next.type==='darts'?'Signal practice: lock horizontal aim, then vertical aim.':'Aim for the distant flag. Direct hits or falling debris count.';}
+        if(q.advance){q.index++;if(q.index===q.rounds.length){
+          if(q.jericho){q.finale={age:0};q.lastTrace=null;q.lastShot93=null;syncButtons();return;}
+          mathCourse=null;awardCash(5000);showQuiz();return;
+        }
+          q.attempts=0;q.lastTrace=null;q.lastShot93=null;q.hit=false;q.advance=false;const next=q.rounds[q.index];q.dart=next.type==='darts'?newDarts():null;q.feedback=next.type==='darts'?'Signal practice: lock horizontal aim, then vertical aim.':'Aim for the distant flag. Direct hits or falling debris count.';}
         if(!q.advance&&q.rounds[q.index]?.type==='darts'&&q.dart?.phase==='result'){
           const marks=q.dart.marks;q.dart=newDarts();q.dart.marks=marks;q.hit=false;
         }
@@ -1685,7 +1830,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       const event=f.trace.events[f.eventIndex++];if(event.id){const ob=r.obstacles.find(o=>o.id===event.id);if(ob)ob.broken=true;}soundEffect('loveCluster');
     }
     if(f.age<f.trace.frames.length*MATH_STEP+.55)return;
-    const tr=f.trace;q.lastTrace=tr;q.flight=null;q.hit=tr.hit;q.advance=tr.hit||q.attempts===4;
+    const tr=f.trace;q.lastTrace=tr;q.lastShot93={angle:f.angle,power:f.power};q.flight=null;q.hit=tr.hit;q.advance=tr.hit||q.attempts===4;
     if(tr.hit){q.hits++;const bonus=q.attempts===1?500:300;addPoints(bonus);awardCash(1000);q.feedback='Target reached · '+tr.hitBy+'! +'+bonus+' points · +£1,000';soundEffect('pickup');q.wait=1.3;}
     else{
       const close=Math.max(0,1-tr.closest/145),bonus=Math.round(close*180/10)*10,cashBonus=bonus*5;
@@ -1712,8 +1857,74 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     else{rect(x,top,w,h,'#a47c58');for(let yy=top+12;yy<MATH_FLOOR;yy+=17){rect(x,yy,w,2,'#dcb68a');for(let j=0;j<3;j++)rect(x+j*w/3+(yy%2)*7,yy,2,14,'#805f47');}for(let k=0;k<3;k++)rect(x+k*w/3,top-8,w/4,8,'#bb9270');if(h>70)rect(x+w*.37,top+28,w*.26,24,'#624e47');}
     if(o.reflect){rect(x-3,top,6,h,'#58d8ed');text('↶ BOUNCE',x+w/2,Math.max(TOP+18,top-19),17,'#153b5a','center');}
   }
+  function mathLabelSize93(min=30){
+    // Logical game coordinates; sizeGame() already scales the backing store for DPR.
+    return Math.max(min,Math.min(46,15*W/(c.clientWidth||W)));
+  }
+  function drawMathAngle93(q,t){
+    const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const target=q.flight?0:1;
+    if(q.angleAlpha93==null)q.angleAlpha93=1;
+    const dt=q.angleTime93==null?16:clamp(t-q.angleTime93,0,60);
+    q.angleTime93=t;
+    q.angleAlpha93=reduced?target:clamp(q.angleAlpha93+Math.sign(target-q.angleAlpha93)*Math.min(Math.abs(target-q.angleAlpha93),dt/180),0,1);
+    if(q.angleAlpha93<=.01)return;
+    const a=q.angle*Math.PI/180,r=48,x=MATH_X,y=MATH_Y;
+    g.save();g.globalAlpha=q.angleAlpha93;
+    // Angle zero is to the right. Negative canvas angles point upwards.
+    g.lineWidth=2.5;g.strokeStyle='#fff1b0';g.setLineDash([6,5]);
+    g.beginPath();g.moveTo(x,y);g.lineTo(x+118,y);g.stroke();g.setLineDash([]);
+    g.fillStyle='rgba(255,213,95,.25)';g.beginPath();g.moveTo(x,y);
+    g.arc(x,y,r,-a,0);g.closePath();g.fill();
+    g.strokeStyle='#ffe08a';g.lineWidth=3;g.beginPath();g.arc(x,y,r,-a,0);g.stroke();
+    const label=q.angle+'°',size=mathLabelSize93(36),lx=x+75,ly=y+43;
+    g.font='bold '+size+'px system-ui,sans-serif';
+    const tw=Math.ceil(g.measureText(label).width)+18;
+    rect(lx-tw/2,ly-size,tw,size+9,'#203747');
+    text(label,lx,ly-4,size,'#fff2b8','center');g.restore();
+  }
+  function drawLastMathShot93(q){
+    if(!q.lastTrace||!q.lastShot93||q.flight)return;
+    g.save();g.beginPath();g.rect(0,TOP,W,MATH_FLOOR-TOP);g.clip();
+    g.strokeStyle='rgba(65,72,79,.48)';g.lineWidth=2.5;g.setLineDash([5,7]);g.beginPath();
+    q.lastTrace.pts.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.stroke();g.setLineDash([]);
+    g.restore();
+    const label='Last: '+q.lastShot93.angle+'° at '+q.lastShot93.power+'%',size=mathLabelSize93(25);
+    g.save();g.font='bold '+size+'px system-ui,sans-serif';const w=g.measureText(label).width+20;
+    rect(12,TOP+10,w,size+13,'rgba(32,55,71,.88)');text(label,22,TOP+10+size,size,'#e2e5e8');g.restore();
+  }
+  function drawImpactDetail93(ev,age){
+    // Cosmetic sparks and a shockwave only; never read by traceMath or collisions.
+    const p=clamp(age/.8,0,1),radius=ev.radius*(.5+p*1.1);
+    g.save();g.globalAlpha=(1-p)*.72;g.strokeStyle='#fff1b0';g.lineWidth=3;
+    g.beginPath();g.ellipse(ev.x,ev.y,radius,radius*.65,0,0,Math.PI*2);g.stroke();
+    if(ev.id)for(let i=0;i<12;i++){
+      const a=i*2.39996,dx=Math.cos(a)*radius*p,dy=Math.sin(a)*radius*p+38*p*p;
+      g.save();g.translate(ev.x+dx,ev.y+dy);g.rotate(a+p*3);
+      rect(-4,-3,8,6,i%2?'#9b7458':'#dfbb87');g.restore();
+    }g.restore();
+  }
+  function drawJerichoFinale93(q){
+    const age=q.finale.age,reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const a=reduced?3.6:age;
+    const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#738da6');sky.addColorStop(1,'#f9dca6');rect(0,0,W,H,sky);
+    ellipse(782,112,48,48,'#ffefbc');rect(0,420,W,90,'#a88252');
+    // A staged illustration of the biblical walls falling, not a new physics round.
+    for(let col=0;col<12;col++)for(let row=0;row<5;row++){
+      const delay=.20+col*.085+(4-row)*.08,u=clamp((a-delay)/1.55,0,1),xx=142+col*52+(row%2)*9,yy=217+row*36;
+      const dx=((col%3)-1)*40*u,fall=Math.min(419-yy,280*u*u);
+      g.save();g.translate(xx+dx,yy+fall);g.rotate((col%2?1:-1)*u*.8);
+      rect(-25,-16,50,32,'#b68c65');rect(-22,-14,44,5,'#dfbd94');g.restore();
+    }
+    g.save();g.globalAlpha=Math.max(0,1-a/3.6)*.5;
+    for(let i=0;i<18;i++)ellipse(148+i*34,412-20*Math.sin(i+a*2),28+12*Math.sin(i),9+a*6,'#f1d7ae');g.restore();
+    for(let i=0;i<12;i++){const x=94+i*64,y=175-25*Math.sin(i+a*3);text('♫',x,y,28,'#fff2af','center');}
+    rect(0,0,W,84,'#203747');text('JERICHO · THE WALLS FALL',450,35,32,'#ffe7a4','center');text('Joshua 6 · Biblical story finale',450,67,22,'#fff','center');
+    rect(100,445,700,47,'#203747');text('CHALLENGE COMPLETE · '+q.hits+' TARGETS HIT',450,475,24,'#fff2b8','center');
+    if(mode==='paused')text('PAUSED',450,116,24,'#fff','center');
+  }
   function drawMathCourse(t){
-    const q=mathCourse,r=q.rounds[q.index];if(r.type==='darts'){drawDarts(q,t);return;}const sky=g.createLinearGradient(0,0,0,H);
+    const q=mathCourse;if(q.finale){drawJerichoFinale93(q);return;}const r=q.rounds[q.index];if(r.type==='darts'){drawDarts(q,t);return;}const sky=g.createLinearGradient(0,0,0,H);
     sky.addColorStop(0,q.jericho?'#6789a8':'#78b6d2');sky.addColorStop(1,'#ffedbc');rect(0,0,W,H,sky);ellipse(780,108,42,42,'#fff1c1');
     for(let i=0;i<6;i++){const x=i*185-90;poly([[x,MATH_FLOOR],[x+105,180+i%3*20],[x+210,MATH_FLOOR]],q.jericho?'#bea17e':'#8baa8c');poly([[x+105,180+i%3*20],[x+150,268],[x+210,MATH_FLOOR]],q.jericho?'#a68b74':'#749678');}
     for(let i=0;i<8;i++){const x=420+i*61,h=35+i%3*19;rect(x,405-h,52,h,'#bca282');rect(x,401-h,52,5,'#e3c9a3');rect(x+17,405-h+14,12,16,'#9e856b');}
@@ -1725,13 +1936,14 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       rect(r.target-3,MATH_FLOOR-82,6,76,'#293e43');poly([[r.target+3,MATH_FLOOR-82],[r.target+49,MATH_FLOOR-65],[r.target+3,MATH_FLOOR-48]],'#e74944');
       rect(r.target-99,TOP+22,198,30,'#253b4e');text('TARGET · LAND HERE',r.target,TOP+43,18,'#fff5bd','center');g.strokeStyle='#ffe18a';g.lineWidth=2;g.setLineDash([5,6]);g.beginPath();g.moveTo(r.target,TOP+54);g.lineTo(r.target,MATH_FLOOR-88);g.stroke();g.setLineDash([]);text('↓',r.target,MATH_FLOOR-87,26,'#ffeb82','center');
     }
-    drawRobeFigure(58,MATH_FLOOR,.86,t);
-    if(q.jericho){poly([[76,336],[114,325],[116,350],[76,345]],'#e9ae42');ellipse(116,337,5,13,'#fff1a5');}
+    drawRobeFigure(q.jericho?38:58,MATH_FLOOR,.86,t);
+    if(q.jericho){poly([[52,340],[MATH_X,333],[MATH_X,357],[52,349]],'#e9ae42');ellipse(MATH_X,MATH_Y,5,12,'#fff1a5');}
     else{g.strokeStyle='#815739';g.lineWidth=5;g.beginPath();g.arc(77,MATH_Y,32,-1.05,1.05);g.stroke();}
     const key=[q.index,q.angle,q.power,q.kind,r.obstacles.map(o=>o.broken?1:0).join('')].join(':');
     if(!q.flight&&q.previewKey!==key){q.previewKey=key;q.previewTrace=traceMath(q.angle,q.power,r,q.kind);}
     const arc=q.flight?.trace||q.previewTrace;
-    if(q.lastTrace)for(let i=0;i<q.lastTrace.pts.length;i+=4){const p=q.lastTrace.pts[i];ellipse(p.x,p.y,2,2,'#b75d59');}
+    drawLastMathShot93(q);
+    drawMathAngle93(q,t);
     if(!q.flight&&arc){const limit=q.attempts>=2||q.index===0?arc.pts.length:Math.ceil(arc.pts.length*.78);for(let i=0;i<limit;i+=3){const p=arc.pts[i];if(p.y>TOP+5)ellipse(p.x,p.y,3,3,'#fff6bc');}}
     if(q.flight){
       const step=Math.floor(q.flight.age/MATH_STEP),frame=arc.frames[Math.min(step,arc.frames.length-1)]||[];
@@ -1739,14 +1951,14 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       for(const ev of arc.events){
         const age=q.flight.age-ev.step*MATH_STEP;if(age<0||age>.8)continue;
         const frac=age/.8,rr=ev.radius*(.3+frac);
+        drawImpactDetail93(ev,age);
         g.save();g.globalAlpha=1-frac;ellipse(ev.x,ev.y,rr,rr*.75,'#ffd575');ellipse(ev.x,ev.y,rr*.65,rr*.5,'#fff2b2');for(let j=0;j<12;j++){const theta=j*Math.PI/6;const xx=ev.x+Math.cos(theta)*rr,yy=ev.y+Math.sin(theta)*rr*.75;text(ev.source==='signal'?'♫':j%2?'♥':'✦',xx,yy,18,'#df8250','center');}g.restore();
       }
     }
     if(q.lastTrace){const x=clamp(q.lastTrace.x,12,W-12);text(q.hit?'✓':'×',x,clamp(q.lastTrace.y-10,TOP+16,MATH_FLOOR-16),28,q.hit?'#165e47':'#b43833','center');}
-    const rad=q.angle*Math.PI/180;g.strokeStyle='#fff9c9';g.lineWidth=3;g.beginPath();g.moveTo(MATH_X,MATH_Y);g.lineTo(MATH_X+60*Math.cos(rad),MATH_Y-60*Math.sin(rad));g.stroke();
     rect(0,0,W,TOP,'#203747');text(q.jericho?'JERICHO · TRUMPET MATHS':'JONATHAN · SECRET SIGNAL',450,25,24,'#ffe7a4','center');
     text('Target '+(q.index+1)+'/'+q.rounds.length,18,49,19,'#fff');text('Attempts '+q.attempts+'/4 · Hits '+q.hits,450,49,19,'#fff','center');text(r.wind===0?'Wind: calm':('Wind '+(r.wind>0?'→':'←')+' '+Math.abs(r.wind)),W-18,49,17,'#fff','right');
-    rect(0,465,W,45,'#203747');text(q.hit?'SUCCESS!':'LAND ON THE GOLD RING · DEBRIS HITS COUNT TOO',450,492,19,'#fff3bd','center');
+    rect(0,465,W,45,'#203747');text(q.hit?(q.lastTrace?.hitBy?.includes('debris')?'TRICK SHOT! · DEBRIS HIT THE TARGET':q.lastTrace?.bounces?'RICOCHET SHOT!':'SUCCESS!'):'LAND ON THE GOLD RING · DEBRIS HITS COUNT TOO',450,492,19,'#fff3bd','center');
     if(mode==='paused'){rect(300,TOP+10,300,35,'rgba(32,55,71,.90)');text('PAUSED · RESUME ABOVE',450,TOP+34,20,'#fff1bd','center');}else if(mode==='ready'){rect(0,TOP,W,401,'rgba(22,39,50,.67)');text('MATHS CHALLENGE',450,220,36,'#fff1bd','center');text('Choose your projectile · four tries per target',450,261,21,'#fff','center');text('Close shots earn points · no penalty for misses',450,296,19,'#fff','center');}
   }
   const DART_X=450,DART_Y=224,DART_R=118;
@@ -1757,7 +1969,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(z.phase==='y')z.y=DART_Y+138*Math.sin(z.clock*(s+.36));
   }
   function tapDarts(q){
-    const z=q.dart;if(q.wait||z.phase==='flight'||z.phase==='result'||q.attempts>=4)return;
+    const z=q.dart;if(q.wait||z.phase==='flight'||z.phase==='result'||q.attempts>=mathAttemptLimit93(q))return;
     if(z.phase==='x'){
       z.lockedX=z.x;z.phase='y';z.clock=.24;dartsPosition(q);
       q.feedback='Horizontal aim locked. Tap to stop the vertical crosshair.';soundEffect('pickup');syncButtons();return;
@@ -1776,7 +1988,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     z.points=bull?500:distance<=DART_R?Math.max(20,Math.round((1-distance/DART_R)*450/10)*10):0;
     z.cash=z.points*5;z.bull=bull;z.phase='result';z.marks.push({x:z.lockedX,y:z.y});
     if(z.points){addPoints(z.points);awardCash(z.cash);}
-    q.hit=bull;if(bull)q.hits++;q.advance=bull||q.attempts>=4;
+    q.hit=bull;if(bull)q.hits++;q.advance=bull||q.attempts>=mathAttemptLimit93(q);
     q.feedback=(bull?'BULLSEYE!':z.points?'Good signal!':'Outside the board · no penalty')+(z.points?' +'+z.points+' points · +£'+z.cash:'')+(q.advance?' · Next challenge!':' · Aim again.');
     soundEffect(bull?'buy':z.points?'pickup':'hit');q.wait=bull?2.4:1.2;syncButtons();
   }
@@ -1825,7 +2037,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       }
       rect(18,100,250,78,'#273746');text(z.bull?'BULLSEYE!':z.points?'GOOD SIGNAL!':'TRY AGAIN',143,127,20,'#ffe5a5','center');text('+'+z.points+' points · +£'+z.cash,143,157,18,'#fff','center');
     }
-    rect(0,0,W,TOP,'#203747');text(q.jericho?'JERICHO · TRUMPET SIGNAL PRACTICE':'JONATHAN · ARROW SIGNAL PRACTICE',450,25,24,'#ffe7a4','center');text('Round '+(q.index+1)+'/'+q.rounds.length,18,49,17,'#fff');text('Fictional signal practice',450,49,15,'#fff','center');text('Tries '+q.attempts+'/4',W-18,49,17,'#fff','right');
+    rect(0,0,W,TOP,'#203747');text(q.jericho?'JERICHO · TRUMPET SIGNAL PRACTICE':'JONATHAN · ARROW SIGNAL PRACTICE',450,25,24,'#ffe7a4','center');text('Round '+(q.index+1)+'/'+q.rounds.length,18,49,17,'#fff');text('Fictional signal practice',450,49,15,'#fff','center');text('Tries '+q.attempts+'/2',W-18,49,17,'#fff','right');
     rect(0,486,W,24,'#203747');text(z.phase==='x'?'TAP TO LOCK LEFT–RIGHT AIM':z.phase==='y'?'TAP TO LOCK UP–DOWN AIM AND THROW':z.phase==='flight'?'WATCH THE SIGNAL':'CLOSER TO THE BULL = MORE POINTS',450,503,16,'#fff4b4','center');
     if(mode==='paused')text('PAUSED',450,78,20,'#fff','center');
   }
@@ -2950,13 +3162,17 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     else if(q.companion&&!q.car&&!exodusTunnelAt(q,d+PX-59))text('Aaron',PX-59,runnerGround(d+PX-59)-78,13,'#3a453b','center');
     for(const p of q.friendShots||[]){const u=clamp(p.age/.42,0,1),xx=runnerEnemyX(q,p.target),yy=runnerEnemyBase(p.target,xx)-22;positiveArt('heart',p.fromX+(xx-p.fromX)*u-d,p.fromY+(yy-p.fromY)*u,p.bazooka?1.8:.85);}
   }
-  function waterBalance85(b){return .5+.44*Math.sin(b.elapsed*(1.7+b.step*.11));}
-  function balanceWindow85(b){return Math.max(.12,.25-b.step*.01)+Math.min(.09,b.misses*.025);}
+  // V92: faster balance timing, smaller safe zone, and stronger waves every third step.
+  // Keep target centres inside the marker sweep and widen the window gently after misses.
+  function waterWave92(b){return b.step%3===2;}
+  function waterBalance85(b){const speed=(2.04+b.step*.132)*(waterWave92(b)?1.08:1);return .5+.44*Math.sin(b.elapsed*speed);}
+  function balanceCentre92(b){return .5+.16*Math.sin((b.step+1)*1.81);}
+  function balanceWindow85(b){return Math.max(.105,.215-b.step*.009)*(waterWave92(b)?.94:1)+Math.min(.09,b.misses*.025);}
   function tapWaterWalk85(q){
     const b=q.balance;if(b.wait>0)return;
-    const marker=waterBalance85(b),centre=.5+.14*Math.sin((b.step+1)*1.81),half=balanceWindow85(b)/2;
+    const marker=waterBalance85(b),centre=balanceCentre92(b),half=balanceWindow85(b)/2;
     if(Math.abs(marker-centre)<=half){
-      b.step++;q.collected=b.step;d=b.step;b.perfect+=Math.abs(marker-centre)<.035?1:0;b.misses=0;b.wait=.48;b.flash=.48;b.feedback=b.step%3===0?'Steady through the wave!':'Balanced step!';addPoints(350);awardCash(750);soundEffect('waterSplash');
+      b.step++;q.collected=b.step;d=b.step;b.perfect+=Math.abs(marker-centre)<Math.min(.028,half*.45)?1:0;b.misses=0;b.wait=.48;b.flash=.48;b.feedback=b.step%3===0?'Steady through the wave!':'Balanced step!';addPoints(350);awardCash(750);soundEffect('waterSplash');
       if(b.step===12){runCourse=null;addPoints(b.perfect*100);awardCash(2500);showQuiz();}
     }else{b.misses++;b.wait=.85;b.flash=-.85;b.feedback='Peter begins to sink. Jesus reaches out — try again!';soundEffect('waterSplash');}
     syncButtons();
@@ -2970,10 +3186,10 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     drawRobeFigure(755,326,1.03,t);text('JESUS',755,225,17,'#fff5bb','center');
     g.save();g.translate(px,base+(b.flash<0?18:0));g.rotate((waterBalance85(b)-.5)*.7);drawMosesTraveller(0,0,t,1.1,false,false,'#b18d70');g.restore();text('PETER',px,base-105,16,'#fff5bb','center');
     rect(0,0,W,70,'#203747');text('JESUS WALKS ON WATER · MATTHEW 14',450,28,26,'#fff0b5','center');text('BALANCED STEPS '+b.step+'/12 · PERFECT '+b.perfect,450,54,18,'#fff','center');
-    rect(120,367,660,103,'#203747');text(b.step%3===2?'WAVE COMING · REACT IN GREEN':'KEEP YOUR BALANCE · TAP IN GREEN',450,391,19,'#fff1bb','center');
-    const x=166,w=568,centre=.5+.14*Math.sin((b.step+1)*1.81),width=balanceWindow85(b);rect(x,404,w,23,'#788d9e');rect(x+(centre-width/2)*w,404,width*w,23,'#51c68c');rect(x+waterBalance85(b)*w-4,398,8,35,'#fff6d8');
+    rect(120,367,660,103,'#203747');text(waterWave92(b)?'STRONG WAVE · REACT QUICKLY IN GREEN':'KEEP YOUR BALANCE · TAP IN GREEN',450,391,19,'#fff1bb','center');
+    const x=166,w=568,centre=balanceCentre92(b),width=balanceWindow85(b);rect(x,404,w,23,'#788d9e');rect(x+(centre-width/2)*w,404,width*w,23,'#51c68c');rect(x+waterBalance85(b)*w-4,398,8,35,'#fff6d8');
     text(b.feedback,450,454,Math.min(17,850/b.feedback.length*1.5),'#fff','center');
-    if(mode!=='play'){rect(0,70,W,H-70,'rgba(22,36,51,.7)');text(mode==='paused'?'PAUSED':'JESUS WALKS ON WATER',450,218,35,'#fff0bd','center');text('Tap / Space when the marker reaches green',450,258,22,'#fff','center');text('12 steps · mistakes cost no lives or points',450,291,18,'#fff','center');}
+    if(mode!=='play'){rect(0,70,W,H-70,'rgba(22,36,51,.7)');text(mode==='paused'?'PAUSED':'JESUS WALKS ON WATER',450,218,35,'#fff0bd','center');text('Tap / Space when the marker reaches green',450,258,22,'#fff','center');text('12 steps · stronger waves · no lives or points lost on mistakes',450,291,18,'#fff','center');}
   }
   function updateRunCourse(dt){
     const q=runCourse;if(!q)return;if(q.cfg.workshop){updateWorkshop88(q,dt);return;}if(q.cfg.waterWalk){const b=q.balance;b.wait=Math.max(0,b.wait-dt);b.flash=b.flash>0?Math.max(0,b.flash-dt):Math.min(0,b.flash+dt);if(b.wait<=0)b.elapsed+=dt;return;}q.clock+=dt;q.noticeTime=Math.max(0,q.noticeTime-dt);q.grace=Math.max(0,q.grace-dt);shield=Math.max(0,shield-dt);
@@ -3521,11 +3737,12 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(nextUpgradeEl.textContent!==(sinaiCourse?(sinaiCourse.phase==='climb'?sinaiCourse.height+'/'+(sinaiCourse.ledges.length-1)+' ledges':sinaiCourse.note+'/10 commandments'):mathCourse?mathCourse.index+'/'+mathCourse.rounds.length+' targets':eagleCourse?eagleCourse.passed+'/'+eagleCourse.gates.length+' gates':runCourse?(runCourse.cfg.plagues?(runCourse.rescued?'Child safe with you':'Rescue child at halfway'):runCourse.collected+'/'+runCourse.need+' '+runCourse.cfg.plural):storyAim?'WAIT FOR GREEN':goliath?(goliath.phase==='mash'?'TAP IN GREEN':'AIM / COMBO'):fight?'TAP COMBOS':testRun?.lockedVehicle!=null?'TEST VEHICLE LOCKED':next))nextUpgradeEl.textContent=sinaiCourse?(sinaiCourse.phase==='climb'?sinaiCourse.height+'/'+(sinaiCourse.ledges.length-1)+' ledges':sinaiCourse.note+'/10 commandments'):mathCourse?mathCourse.index+'/'+mathCourse.rounds.length+' targets':eagleCourse?eagleCourse.passed+'/'+eagleCourse.gates.length+' gates':runCourse?(runCourse.cfg.plagues?(runCourse.rescued?'Child safe with you':'Rescue child at halfway'):runCourse.collected+'/'+runCourse.need+' '+runCourse.cfg.plural):storyAim?'WAIT FOR GREEN':goliath?(goliath.phase==='mash'?'TAP IN GREEN':'AIM / COMBO'):fight?'TAP COMBOS':testRun?.lockedVehicle!=null?'TEST VEHICLE LOCKED':next;
     const shieldEl=root.querySelector('[data-shield-count]');shieldEl.textContent='Shields: '+shieldCharges;shieldEl.hidden=shieldCharges<=0;
     const rateEl=root.querySelector('[data-fire-rate]'),bathEl=root.querySelector('[data-baptism-count]');
-    const power=weaponPower(),cw=chariotWeapon();rateEl.hidden=!!sinaiCourse||!!mathCourse||!!runCourse||!!fight||!!goliath||!!storyAim||sermonActive();
+    const power=rideWeapon94(),cw=chariotWeapon();rateEl.hidden=!!sinaiCourse||!!mathCourse||!!runCourse||!!fight||!!goliath||!!storyAim||sermonActive();
     const nextWeapon=power.tier<weaponTiers.length-1?' · '+money((power.tier+1)*10000-upgradeEarnings)+' to next weapon':' · MAX';
     const nextChariot=cw.tier<chariotWeapons.length-1?' · '+money(Math.max(0,250000+(cw.tier+1)*2500-localEarnings(upgradeEarnings)))+' to next weapon':' · MAX ARSENAL';
     rateEl.textContent=speedBoat&&waterRide()?'LOVE · PEACE · SMILES · FORGIVENESS':eagleCourse?'AUTO FIRE · '+flightArsenal(eagleCourse).name:(arkActive()?'LOVE · PEACE · SMILES · FORGIVENESS'+' / '+fireInterval().toFixed(1)+'s':chariotActive()?(vehicle===18?'SPEARS':vehicle===19?'ROYAL BOLTS':'DIVINE FIRE')+(cw.tier?' + '+cw.name.toUpperCase():'')+nextChariot:finalRide()?rideWeaponName()+' / '+fireInterval().toFixed(1)+'s':power.name+(canFire()?' · '+power.barrels+' shot'+(power.barrels===1?'':'s')+'/'+fireInterval().toFixed(1)+'s':' · unlock at £10k')+nextWeapon)+(customRide()?' · SPEAR LAUNCHER':'')+(miniTime>0?' · + MINIGUN '+Math.ceil(miniTime)+'s':'');
 
+    if(!rateEl.hidden&&!eagleCourse){const r=rideProfile94();rateEl.textContent+=' · '+Math.round(r[0]*100)+'% pace'+(r[6]&&!waterRide()?' · 2 taps: '+(r[6]==='BIKE'?'stunt':r[6].toLowerCase()):'');}
     bathEl.hidden=baptismCharges<=0;bathEl.textContent='♥ Baptism clears: '+baptismCharges;const turboEl=root.querySelector('[data-turbo-count]');turboEl.hidden=!bikeActive();turboEl.textContent=(nitroTime>0?'⚡ Nitro '+nitroTime.toFixed(1)+'s':'⚡ Nitro ready')+(harleyActive()?' · '+turboCharges+' smashes':'');
     if(waterTrack){nextUpgradeEl.textContent=waterTrack.phase==='boarding'?'Tap to leap onto slide':'Automatic water ride';}
     pauseBtn.textContent=mode==='paused'?'Resume':'Pause';syncMathControls();
@@ -3550,16 +3767,16 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       if(runCourse){runnerJump();return;}
       if(fight){arenaTap();return;}
       if(activeLoop)return;
-      if(waterRide()){v=-420;return;}
-      if(chariotActive()&&(y+bottomExtent()>=FLOOR-2||activeRamp)){activeRamp=null;rampLock=.32;v=-510;return;}
+      if(waterRide()){v=-clamp(rideProfile94()[1]*1.12,350,465);return;}
+      if(chariotActive()&&(y+bottomExtent()>=FLOOR-2||activeRamp)){activeRamp=null;rampLock=.32;v=-rideProfile94()[1];return;}
       stuntTap();
       if(horseActive()){
         const grounded=y+bottomExtent()>=FLOOR-1||!!activeRamp||wallSupport?.face==='top'||!!horseRoofSupport;
         if(!grounded)return;
-        activeRamp=null;wallSupport=null;horseRoofSupport=null;rampLock=.36;v=-700;return;
+        activeRamp=null;wallSupport=null;horseRoofSupport=null;rampLock=.36;v=-rideProfile94()[1];return;
       }
       if(groundedBike()&&!jumpFlight&&!activeSecret)jumpFlight={age:0,start:y,min:y,trick:false,lives};
-      if(activeRamp){activeRamp=null;rampLock=.30;}v=-340*(venomTime>0?.76+.24*Math.sin(venomPhase*.61):1);
+      if(activeRamp){activeRamp=null;rampLock=.30;}v=-Math.min(rideProfile94()[1],420)*(venomTime>0?.76+.24*Math.sin(venomPhase*.61):1);
     }
   }
   function weaponMuzzle(){return vehicle>=8?76:vehicle>=6?72:vehicle===5?84:vehicle?52:28;}
@@ -3570,11 +3787,11 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(chariotActive()){shootChariot();return;}
     if(finalRide()){shootFinalRide();return;}
     cooldown=fireInterval();
-    const volley=shotIndex++,power=weaponPower(),muzzle=weaponMuzzle(),n=power.barrels;
+    const volley=shotIndex++,power=rideWeapon94(),muzzle=weaponMuzzle(),n=power.barrels,shotSpeed=rideProfile94()[5];
     const radius=power.kind==='lightning'?11:power.kind==='rocket'?12:power.kind==='plasma'?10:6;
     for(let i=0;i<n;i++){
       const offset=weaponOffset(i,n);
-      shots.push({...power,x:PX+muzzle*scale(),y:clamp(y+offset*scale(),TOP+8,FLOOR-8),kind:power.kind,variant:power.tier,upgraded:true,hitRadius:radius,rocket:power.kind==='rocket',spin:i*.43,speed:power.kind==='lightning'?900:power.kind==='rocket'?580:720,size:1+power.tier*.013,barrel:i});
+      shots.push({...power,x:PX+muzzle*scale(),y:clamp(y+offset*scale(),TOP+8,FLOOR-8),kind:power.kind,variant:power.tier,upgraded:true,hitRadius:radius,rocket:power.kind==='rocket',spin:i*.43,speed:(power.kind==='lightning'?900:power.kind==='rocket'?580:720)*shotSpeed,size:1+power.tier*.013,barrel:i});
     }
     // Signature vehicle bonuses supplement the shared weapon progression.
     if(monsterHarleyActive()){
@@ -4317,6 +4534,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   }
 
   function beginBoss(){
+    tapTimes=[];stuntAnim=0;stuntPending=0;
     if(runCourse){runCourse=null;y=clamp(245,TOP+topExtent(),FLOOR-bottomExtent());v=0;}
     if([4,5,7,9].includes(level)){beginEscape();return;}
     if([13,15].includes(level)){beginReaction();return;}
@@ -6279,7 +6497,12 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(waterTrack?.phase==='ride'){const slope=waterTrackSlope(waterTrack.event,waterTrack.progress);g.rotate(Math.atan(slope)*.67);}
     if(activeLoop)g.rotate(activeLoop.angle);
     if(customRide()&&[2,3,5].includes(vehicle)){g.translate(-28,25);g.rotate(-.19*(1+Math.sin(t/120))/2);g.translate(28,-25);}
-    if(bikeActive()&&!activeLoop&&stuntAnim>0){
+    if(!boss&&!bikeActive()&&!activeLoop&&stuntAnim>0&&rideProfile94()[6]===stuntKind){
+      const p=1-stuntAnim/.65;
+      if(stuntKind==='HOP'||stuntKind==='HYDRAULIC HOP'){g.translate(0,-13*Math.sin(Math.PI*p));g.rotate(-.23*Math.sin(2*Math.PI*p));}
+      else g.rotate(-Math.PI*2*p);
+    }
+    if(!boss&&bikeActive()&&!activeLoop&&stuntAnim>0){
       if(stuntKind==='flip')g.rotate(-Math.PI*2*(1-stuntAnim/.48));
       else if(stuntKind==='wheelie') {const a=-.28*Math.sin(Math.PI*(1-stuntAnim/.8));g.translate(-36,39);g.rotate(a);g.translate(36,-39);}
     }
@@ -6709,7 +6932,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     g.restore();
   }
   function drawUpgradeNotice(){
-    if(weaponNoticeTime>0){const w=chariotActive()&&chariotTier()>0?chariotWeapon():weaponPower();g.save();g.globalAlpha=Math.min(1,weaponNoticeTime/.4);rect(200,195,500,56,'#183e54');text('NEW WEAPON · '+w.name.toUpperCase(),450,218,20,'#fff3ad','center');text(w.barrels+' barrel'+(w.barrels===1?'':'s')+' · '+w.damage+' damage per shot · '+fireInterval().toFixed(1)+'s volley',450,241,14,'#d6f6ff','center');g.restore();}
+    if(weaponNoticeTime>0){const w=chariotActive()&&chariotTier()>0?chariotWeapon():rideWeapon94();g.save();g.globalAlpha=Math.min(1,weaponNoticeTime/.4);rect(200,195,500,56,'#183e54');text('WEAPON UPGRADE · '+w.name.toUpperCase(),450,218,20,'#fff3ad','center');text(w.barrels+' barrel'+(w.barrels===1?'':'s')+' · '+Number(w.damage.toFixed(1))+' damage per shot · '+fireInterval().toFixed(1)+'s volley',450,241,14,'#d6f6ff','center');g.restore();}
     if(upgradeNoticeTime<=0)return;
     g.save();g.globalAlpha=Math.min(1,upgradeNoticeTime/.5);
     g.fillStyle='#193d39';g.strokeStyle='#ffe59c';g.lineWidth=3;g.beginPath();roundedPath(248,108,404,84,12);g.fill();g.stroke();
