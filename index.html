@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V101 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V102 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
 html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
@@ -283,7 +283,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   </div>
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V101…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V102…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
@@ -367,7 +367,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V101: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V102: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -384,7 +384,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V101: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V102: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -3832,13 +3832,13 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   }
   function syncButtons(){
     const laneActive99=adventure98?.kind==='lane';root.classList.toggle('lane-active99',laneActive99);
-    const controlLabel99=laneActive99?'Three-lane runner. Tap either side of the player or use left and right mouse buttons or arrow keys.':adventure98?.kind==='fort'?'First-person Sword of Peace. Tap or press Space when the green strike prompt appears.':touchMode?'Flappy Vicar. Tap to fly or fight. Missiles and magic bolts fire automatically.':'Flappy Vicar. Space or tap to fly or fight. Weapons and guided bolts fire automatically. F activates Love Bomb.';
+    const controlLabel99=laneActive99?'Three-lane runner. Tap either side of the player or use left and right mouse buttons or arrow keys.':adventure98?.kind==='fort'?'First-person Sword of Peace. Tap or press Space in green to strike. Double tap or press Space twice in green for gates.':touchMode?'Flappy Vicar. Tap to fly or fight. Missiles and magic bolts fire automatically.':'Flappy Vicar. Space or tap to fly or fight. Weapons and guided bolts fire automatically. F activates Love Bomb.';
     if(c.getAttribute('aria-label')!==controlLabel99)c.setAttribute('aria-label',controlLabel99);
     syncQuestions89();start.textContent=mode==='intro'?'Skip intro ▶':'Start / restart level';
     root.querySelector('[data-test-mode]').hidden=!testRun;root.querySelector('[data-action="exit-test"]').hidden=!testRun;
     const inv=root.querySelector("[data-maths-inventory]");inv.textContent=(mathHalo?"◉ Halo "+mathHalo:"")+(mathHalo&&bazookaAmmo?" · ":"")+(bazookaAmmo?"♥ Bazooka "+bazookaAmmo+" shots":"");inv.hidden=!mathHalo&&!bazookaAmmo;
     start.disabled=level===FINAL_QUIZ;pauseBtn.disabled=level===FINAL_QUIZ;
-    if(adventure98){const q=adventure98;fireBtn.hidden=true;fireBtn.disabled=true;root.querySelector('[data-action="flap"]').textContent=q.kind==='fort'?(q.encounter?.kind==='pillars'?'PUSH PILLARS':'SWING SWORD'):'MOVE LEFT / RIGHT';vehicleNameEl.textContent=q.kind==='fort'?(q.encounter?.kind==='pillars'?'Samson’s strength':q.giant?'Radiant Blade':'Sword of peace'):level===27?'Donkey · road run':'Road runner';nextUpgradeEl.textContent=Math.round(q.dist/q.goal*100)+'% · '+(q.kind==='fort'?q.passes+' cleared':q.collect+' collected');for(const sel of ['[data-fire-rate]','[data-baptism-count]','[data-turbo-count]','.arena-help'])root.querySelector(sel).hidden=true;const sh=root.querySelector('[data-shield-count]');sh.textContent='Shields: '+shieldCharges;sh.hidden=shieldCharges<=0;pauseBtn.textContent=mode==='paused'?'Resume':'Pause';syncMathControls();return;}
+    if(adventure98){const q=adventure98;fireBtn.hidden=true;fireBtn.disabled=true;root.querySelector('[data-action="flap"]').textContent=q.kind==='fort'?(q.gateTutorial?'CONTINUE':q.encounter?.kind==='gate'?'DOUBLE TAP GATE':q.encounter?.kind==='pillars'?'PUSH PILLARS':'SWING SWORD'):'MOVE LEFT / RIGHT';vehicleNameEl.textContent=q.kind==='fort'?(q.encounter?.kind==='pillars'?'Samson’s strength':q.giant?'Radiant Blade':'Sword of peace'):level===27?'Donkey · road run':'Road runner';nextUpgradeEl.textContent=Math.round(q.dist/q.goal*100)+'% · '+(q.kind==='fort'?q.passes+' cleared':q.collect+' collected');for(const sel of ['[data-fire-rate]','[data-baptism-count]','[data-turbo-count]','.arena-help'])root.querySelector(sel).hidden=true;const sh=root.querySelector('[data-shield-count]');sh.textContent='Shields: '+shieldCharges;sh.hidden=shieldCharges<=0;pauseBtn.textContent=mode==='paused'?'Resume':'Pause';syncMathControls();return;}
     if(specialCourse){const q=specialCourse;fireBtn.hidden=true;fireBtn.disabled=true;root.querySelector('[data-action="flap"]').textContent=q.kind==='fish'?'REEL / CAST':q.kind==='reaction'?'REACT':q.kind==='escape'?'JUMP ↑':'TAP ↑';vehicleNameEl.textContent=q.title;nextUpgradeEl.textContent=q.kind==='reaction'?(q.times.length+'/3 tries'):q.kind==='fish'?q.caught+'/3 fish':q.kind==='escape'?q.cleared+'/'+q.hazards.length+' obstacles jumped':'Water bonus';root.querySelector('[data-fire-rate]').hidden=true;root.querySelector('.arena-help').hidden=true;pauseBtn.textContent=mode==='paused'?'Resume':'Pause';syncMathControls();return;}
     if(level===FINAL_QUIZ){fireBtn.hidden=true;fireBtn.disabled=true;vehicleNameEl.textContent='Bible quiz';nextUpgradeEl.textContent=finalQuiz?finalQuiz.index+'/'+finalQuiz.questions.length+' answered':'Final challenge';root.querySelector('[data-fire-rate]').hidden=true;root.querySelector('[data-shield-count]').hidden=true;root.querySelector('[data-baptism-count]').hidden=true;root.querySelector('[data-turbo-count]').hidden=true;root.querySelector('.arena-help').hidden=true;syncMathControls();return;}
     root.querySelector('[data-action="flap"]').textContent=sinaiCourse?(sinaiCourse.phase==='climb'?'LEAP ↑':'CHISEL'):mathCourse?'LAUNCH':eagleCourse?'FLAP ↑':runCourse?(runCourse.stop?(runCourse.challenge?.type==='mash'?'TAP FAST':runCourse.challenge?.type==='choice'?'SELECT':'TIME IT'):runCourse.cfg.workshop?'USE TOOL':runCourse.cfg.waterWalk?'BALANCE':runCourse.climb?'TAP FAST ↑':'JUMP ↑'):storyAim?'TIME THE ARROW':goliath?(goliath.phase==='mash'?'TAP FAST':'AIM / STRIKE'):fight?'ATTACK':waterRide()?'WAVE JUMP ↑':'FLAP ↑';root.querySelector('.arena-help').hidden=!fight;if(fight&&root.querySelector('.arena-help').dataset.theme!==String(level)){const help=root.querySelector('.arena-help');help.dataset.theme=String(level);help.innerHTML=level===11?'<strong>Symbolic temptation challenge:</strong><span>1 Scripture</span><span>2 Faith</span><span>3 Courage</span><span>4 Truth + peace</span>':'<strong>Quick taps or Space:</strong><span>1 Punch</span><span>2 Power punch</span><span>3 Flying kick</span><span>4 Power slam + elbow drop</span>';}
@@ -5090,14 +5090,14 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     }[level];
     if(!data)return;
     runCourse=null;fight=null;goliath=null;storyAim=null;boss=null;items=[];shots=[];tunnels=[];ramps=[];loops=[];secretRoutes=[];
-    const q=adventure98={...data,t:0,dist:0,lane:1,laneX:1,objects:[],passes:0,collect:0,grace:0,flash:0,swing:0,cool:0,notice:'',noticeTime:0,fx:[],speed:0,encounter:null,beat:0,combo:0,bestCombo:0,guards:0,giant:false,pillarCollapse:0,pillarIntro:0,counter:0};
+    const q=adventure98={...data,t:0,dist:0,lane:1,laneX:1,objects:[],passes:0,collect:0,grace:0,flash:0,swing:0,cool:0,notice:'',noticeTime:0,fx:[],speed:0,encounter:null,beat:0,combo:0,bestCombo:0,guards:0,giant:false,pillarCollapse:0,pillarIntro:0,counter:0,gateTutorial:false,gateTutorialSeen:false,gateTap:0,gatePass:null};
     if(q.kind==='fort'){
       q.goal=7660;
       for(let i=0;i<24;i++){
-        const kind=i===23?'pillars':i%8===7?'gate':i%5===2?'shield':'foe',hp=kind==='gate'||kind==='pillars'?2:kind==='foe'&&i>7&&i%3===0?2:1;
+        const kind=i===23?'pillars':i%8===7?'gate':i%5===2?'shield':'foe',hp=kind==='pillars'?2:kind==='foe'&&i>7&&i%3===0?2:1;
         // Each guard has an independently varied target placement, width and cursor speed.
-        const cycle=[1.18,1.02,1.38,.94,1.25,1.10,.99][i%7]+(Math.random()-.5)*.10;
-        const width=clamp([.29,.22,.26,.20,.32,.24][i%6]+(Math.random()-.5)*.035-i*.0016,.18,.34);
+        const cycle=kind==='gate'?1.65:[1.18,1.02,1.38,.94,1.25,1.10,.99][i%7]+(Math.random()-.5)*.10;
+        const width=kind==='gate'?.48:clamp([.29,.22,.26,.20,.32,.24][i%6]+(Math.random()-.5)*.035-i*.0016,.18,.34);
         const centre=clamp([.31,.66,.48,.76,.25,.59,.39][i%7]+(Math.random()-.5)*.07,width/2+.07,1-width/2-.07);
         const name=kind==='gate'?(i===7?'GAZA CITY GATE':'DAGON TEMPLE GATE'):kind==='pillars'?'TEMPLE OF DAGON':['Anger','Greed','Pride','Cruelty','Fear'][i%5];
         q.objects.push({at:420+i*294,kind,used:false,hp,maxHp:hp,cycle,windup:(centre-width/2)*cycle,window:width*cycle,name,pair:false,weaponIndex:i%5,armour:i%3!==1});
@@ -5122,7 +5122,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   function fortReady99(q){const a=q.encounter;return !!a&&!q.pillarIntro&&!q.counter&&q.beat>=a.windup&&q.beat<a.windup+a.window;}
   function fortCycle100(a){return a.cycle;}
   function fortMiss101(q,a){
-    q.combo=0;q.beat=0;
+    q.combo=0;q.beat=0;q.gateTap=0;
     if(a.kind!=='foe'){q.cool=.28;adventureNotice98(q,a.kind==='pillars'?'TRY THE PUSH AGAIN':'GATE CLOSED · TRY AGAIN');return;}
     q.counter=.48;q.cool=.48;q.flash=.34;
     const loss=loseLives(1);soundEffect('guardStrike101');
@@ -5135,17 +5135,28 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     const points=(a.kind==='gate'?450:a.kind==='pillars'?500:pair?300:150)+bonus;
     addPoints(points);awardCash(a.kind==='gate'||a.kind==='pillars'?1500:pair?1000:500);
     if(a.kind==='foe'){
-      q.guards+=pair?2:1;
+      const before=q.guards;q.guards+=pair?2:1;
+      if(Math.floor(q.guards/4)>Math.floor(before/4))soundEffect('guardCry102');
       if(!q.giant&&q.guards>=3){q.giant=true;adventureNotice98(q,'RADIANT BLADE UNLOCKED!');q.noticeTime=3;soundEffect('bladeUnlock100');return;}
     }
+    if(a.kind==='gate'){q.gateTap=0;q.gatePass={a,age:0,horn:false,roar:false};q.noticeTime=0;return;}
     if(a.kind==='pillars'){q.pillarCollapse=4.5;q.dist=q.goal;d=q.dist;q.noticeTime=0;soundEffect('pillarRumble100');return;}
     adventureNotice98(q,(a.kind==='gate'?'STRONGHOLD OPEN!':pair?'DOUBLE SWEEP!':withSword?'PEACE WINS!':'LOVE BAZOOKA · CLEARED')+' +'+points);
   }
   function tapAdventure98(direction=0){
     const q=adventure98;if(!q||mode!=='play')return;
     if(q.kind==='lane'){if(!direction)return;const next=clamp(q.lane+Math.sign(direction),0,2);if(next!==q.lane){q.lane=next;soundEffect('pickup');}return;}
-    if(q.cool>0||q.counter>0||q.pillarIntro>0||q.pillarCollapse>0)return;
+    if(q.gateTutorial){q.gateTutorial=false;q.beat=0;syncButtons();return;}
+    if(q.gatePass||q.cool>0||q.counter>0||q.pillarIntro>0||q.pillarCollapse>0)return;
     const a=q.encounter,hand=a?.kind==='pillars';
+    if(a?.kind==='gate'){
+      if(!fortReady99(q)){fortMiss101(q,a);return;}
+      if(q.gateTap<=0){q.gateTap=.48;soundEffect('pickup');return;}
+      // A valid first tap holds the cursor in green briefly, so a quick second tap
+      // works on touchscreens, mouse and keyboard without fighting the sword cooldown.
+      q.gateTap=0;a.hp=0;q.combo++;q.bestCombo=Math.max(q.combo,q.bestCombo);
+      soundEffect('gateOpen102');fortClear100(q,a,false);syncButtons();return;
+    }
     q.swing=.34;q.cool=.28;soundEffect(hand?'pillarPush100':q.giant?'giantSwing100':'swordSwing101');
     if(!a)return;
     if(!fortReady99(q)){fortMiss101(q,a);return;}
@@ -5161,12 +5172,22 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     q.t+=dt;q.grace=Math.max(0,q.grace-dt);q.flash=Math.max(0,q.flash-dt);q.swing=Math.max(0,q.swing-dt);q.cool=Math.max(0,q.cool-dt);q.noticeTime=Math.max(0,q.noticeTime-dt);
     q.speed=q.kind==='fort'?220+Math.min(40,q.dist/170):232+Math.min(78,q.dist/100);
     if(q.kind==='fort'){
+      if(q.gateTutorial)return;
+      if(q.gatePass){
+        const pass=q.gatePass;pass.age+=dt;
+        if(pass.age>=.65&&!pass.horn){pass.horn=true;soundEffect('fortHorn101');}
+        q.dist=pass.a.at-125+155*clamp((pass.age-1.52)/.72,0,1);d=q.dist;
+        if(pass.age>=2.16&&!pass.roar){pass.roar=true;soundEffect('samsonRoar102');}
+        if(pass.age>=3.0){q.gatePass=null;adventureNotice98(q,'GATE OPEN · KEEP GOING!');syncButtons();}
+        return;
+      }
+      if(q.gateTap>0){q.gateTap=Math.max(0,q.gateTap-dt);if(q.gateTap===0){q.beat=0;adventureNotice98(q,'DOUBLE TAP QUICKLY IN GREEN');}return;}
       if(q.pillarCollapse>0){q.pillarCollapse=Math.max(0,q.pillarCollapse-dt);if(!q.pillarCollapse){addPoints(500+q.collect*20);awardCash(2000);adventure98=null;showQuiz();}return;}
       if(q.pillarIntro>0){q.pillarIntro=Math.max(0,q.pillarIntro-dt);return;}
       if(q.counter>0){q.counter=Math.max(0,q.counter-dt);return;}
       if(!q.encounter){
         const a=q.objects.find(a=>!a.used&&a.kind!=='shield'&&a.at>=q.dist&&a.at-q.dist<=125+q.speed*dt);
-        if(a){q.dist=a.at-125;q.encounter=a;q.beat=0;a.pair=q.giant&&a.kind==='foe';if(a.pair){a.hp=2;a.maxHp=2;}if(a.kind==='gate'||a.kind==='pillars')soundEffect('fortHorn101');if(a.kind==='pillars'){q.pillarIntro=3.5;q.noticeTime=0;}}
+        if(a){q.dist=a.at-125;q.encounter=a;q.beat=0;a.pair=q.giant&&a.kind==='foe';if(a.pair){a.hp=2;a.maxHp=2;}if(a.kind==='gate'&&!q.gateTutorialSeen){q.gateTutorialSeen=true;q.gateTutorial=true;syncButtons();}if(a.kind==='pillars'){q.pillarIntro=3.5;q.noticeTime=0;}}
         else q.dist=Math.min(q.goal,q.dist+q.speed*dt);
       }else{
         const a=q.encounter;q.beat+=dt;
@@ -5219,7 +5240,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     for(let row=0;row<6;row++)for(let col=0;col<6;col++){const x=-153+col*51;fortStone99(x,-192+row*32,51,32,(row+col)%3===0?'#b98e5e':'#c9a577','#785940');}
     for(const side of [-1,1]){const x=side*167-33;rect(x,-237,66,237,'#946b46');for(let row=0;row<8;row++)fortStone99(x,-237+row*30,66,30,row%2?'#c1a071':'#d1b184','#8d6c48');for(let j=0;j<3;j++)rect(x+j*23,-251,15,16,'#d5b789');rect(x+8,-199,50,6,'#735640');}
     g.beginPath();g.moveTo(-66,0);g.lineTo(-66,-105);g.quadraticCurveTo(-66,-159,0,-170);g.quadraticCurveTo(66,-159,66,-105);g.lineTo(66,0);g.closePath();g.fillStyle='#402e29';g.fill();
-    g.save();g.clip();const opening=(a.maxHp-a.hp)/a.maxHp*35;
+    g.save();g.clip();const opening=adventure98.gatePass?.a===a?66*clamp(adventure98.gatePass.age/.60,0,1):(a.maxHp-a.hp)/a.maxHp*66;
     for(const side of [-1,1]){const left=side<0?-66-opening:opening;rect(left,-170,66,170,'#876040');for(let x=left+2;x<left+66;x+=13){rect(x,-164,9,164,'#ae7948');rect(x+8,-164,2,164,'#5b4030');}rect(left,-106,66,9,'#4d4c45');rect(left,-42,66,9,'#4d4c45');ellipse(side*(14+opening),-76,5,7,'#d8b36b');}
     g.restore();
     rect(-145,-188,290,22,'#493b33');text(a.name,0,-172,16,'#ffdfa0','center');
@@ -5329,15 +5350,37 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     for(let i=0;i<5;i++){const depth=((i*254+q.dist)%1270)/1270,z=depth*depth,yy=horizon+z*275,xx=450+77+z*392,sz=.14+z*.95;
       for(const x of [W-xx,xx]){g.save();g.translate(x,yy);g.scale(sz,sz);rect(-25,-5,50,10,'#766348');rect(-18,-100,36,95,'#a18560');for(let j=0;j<4;j++)fortStone99(-18,-100+j*23,36,23,'#c1a47b','#8d7457');rect(-23,-109,46,10,'#d2b78d');rect(-4,-137,8,30,'#6f5640');ellipse(0,-140,12,16,'#db8241');ellipse(0,-145,6,10+Math.sin(q.t*8+i)*2,'#ffe5a0');g.restore();}
     }
-    const upcoming=q.objects.filter(a=>!a.used&&a.at>=q.dist&&a.at-q.dist<1250).sort((a,b)=>b.at-a.at);
+    const upcoming=q.objects.filter(a=>(!a.used||q.gatePass?.a===a)&&a.at>=q.dist&&a.at-q.dist<1250).sort((a,b)=>b.at-a.at);
     for(const a of upcoming){const distance=a.at-q.dist,z=fortDepth99(distance);if(a.kind==='gate'||a.kind==='pillars')fortGate99(distance,a);else if(a.kind==='shield'){const yy=fortFloor99(distance);ellipse(450,yy-20*z,12+22*z,12+22*z,'#266f65');text('+',450,yy-14*z,18+20*z,'#fff7d1','center');}else if(a.pair||q.giant){fortFoe99(a,distance,q.t,q.encounter===a,-1);fortFoe99(a,distance,q.t,q.encounter===a,1);}else fortFoe99(a,distance,q.t,q.encounter===a);}
     }
-    if(q.encounter){const a=q.encounter,ready=fortReady99(q);const col=q.counter>0?'#8c3636':ready?'#297653':'#865739';rect(277,81,346,42,'#253943');rect(281,85,338,34,col);text(q.counter>0?'GUARD COUNTERATTACK!':ready?(a.kind==='pillars'?'PUSH THE PILLARS!':a.kind==='gate'?'STRIKE THE GATE!':a.pair?'DOUBLE SWEEP NOW!':'SWING NOW!'):'WAIT FOR GREEN',450,108,24,'#fff9db','center');
+    if(q.encounter){const a=q.encounter,ready=fortReady99(q);const col=q.counter>0?'#8c3636':ready?'#297653':'#865739';rect(277,81,346,42,'#253943');rect(281,85,338,34,col);text(q.counter>0?'GUARD COUNTERATTACK!':ready?(a.kind==='pillars'?'PUSH THE PILLARS!':a.kind==='gate'?(q.gateTap>0?'TAP AGAIN NOW!':'DOUBLE TAP NOW!'):a.pair?'DOUBLE SWEEP NOW!':'SWING NOW!'):a.kind==='gate'?'WAIT · THEN DOUBLE TAP':'WAIT FOR GREEN',450,108,24,'#fff9db','center');
       // Segmented health and attack timer: anticipate, then strike in the green window.
       const total=fortCycle100(a);rect(279,128,342,12,'#a45349');rect(279+342*a.windup/total,128,342*a.window/total,12,'#53b885');const pos=279+342*clamp(q.beat/total,0,1);rect(pos-3,124,6,20,'#fff8dd');
       for(let j=0;j<a.maxHp;j++){rect(440+j*24-(a.maxHp-1)*12,151,20,9,j<a.hp?'#f7d27e':'#625153');}
     }else{text('APPROACHING THE STRONGHOLD',450,105,18,'#fff4d0','center');}
-    if(q.encounter?.kind!=='pillars')fortHands99(q);
+    if(q.gatePass){
+      const age=q.gatePass.age;
+      if(age<.65){text('GATES OPENING!',450,108,26,'#fff3cf','center');}
+      else if(age<2.16){
+        text('SAMSON SOUNDS HIS HORN',450,108,24,'#fff3cf','center');
+        // First-person view of an original curved bronze war horn being raised.
+        g.save();g.translate(435,420);g.rotate(-.28);
+        poly([[-70,100],[-69,22],[-45,-12],[-10,2],[8,100]],'#b98057');
+        g.strokeStyle='#715034';g.lineWidth=49;g.lineCap='round';g.beginPath();g.moveTo(-28,38);g.quadraticCurveTo(48,-105,178,-65);g.stroke();
+        g.strokeStyle='#c89b53';g.lineWidth=35;g.beginPath();g.moveTo(-28,38);g.quadraticCurveTo(48,-105,178,-65);g.stroke();
+        poly([[135,-92],[210,-107],[217,-23],[138,-48]],'#d3a963');ellipse(213,-65,13,42,'#583d2c');ellipse(216,-65,7,32,'#302a28');g.restore();
+      }else{text('SAMSON’S ROAR OF STRENGTH!',450,108,25,'#ffe7a2','center');}
+    }else if(q.encounter?.kind!=='pillars')fortHands99(q);
+    if(q.gateTutorial){
+      rect(0,TOP,W,H-TOP,'rgba(18,30,39,.80)');
+      rect(95,155,710,246,'#d9ab62');rect(100,160,700,236,'#253943');
+      text('HOW TO OPEN THE GATE',450,197,31,'#ffe3a0','center');
+      text('Wait until the white cursor enters GREEN.',450,233,24,'#fff','center');
+      rect(225,249,450,20,'#a45349');rect(350,249,210,20,'#53b885');rect(427,245,7,28,'#fff9dc');
+      text('DOUBLE CLICK / DOUBLE TAP',450,305,30,'#8df0b5','center');
+      text('Two quick taps in green open the gate.',450,332,22,'#fff','center');
+      rect(273,347,354,39,'#397c59');text('TAP TO CONTINUE',450,374,22,'#fff','center');
+    }
     text('CHAIN '+q.combo+'  ·  BEST '+q.bestCombo+(q.giant?'  ·  RADIANT BLADE':'  ·  GUARDS '+q.guards+'/3'),450,473,17,'#fff0b9','center');
   }
   function drawAdventure98(t){
@@ -5373,7 +5416,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(q.noticeTime>0){const yy=q.kind==='fort'?419:80;rect(225,yy,450,31,'#254b50');text(q.notice,450,yy+21,17,'#fffacb','center');}
     rect(0,486,W,24,'#253a4b');text('GOLDEN RULE · Treat others how you want to be treated.',450,503,15,'#ffe9a4','center');
     if(q.flash>0){rect(0,TOP,W,H-TOP,'rgba(177,63,54,.15)');}
-    if(mode!=='play'){rect(0,TOP,W,H-TOP,'rgba(23,39,52,.76)');text(mode==='paused'?'PAUSED':mode==='lost'?'CHECKPOINT · TAP TO CONTINUE':q.title,450,210,30,'#fff0b9','center');text(q.sub,450,252,20,'#fff','center');text(q.kind==='fort'?'Tap or Space in green · a missed strike costs a life':'Tap either side of player · mouse buttons or ← / → arrows',450,286,19,'#e7f6ed','center');text(q.fact,450,328,16,'#ffe8b6','center');text(q.kind==='lane'?'Tap, click or press ← / → to start':'Tap or press SPACE to start',450,365,19,'#fff','center');}
+    if(mode!=='play'){rect(0,TOP,W,H-TOP,'rgba(23,39,52,.76)');text(mode==='paused'?'PAUSED':mode==='lost'?'CHECKPOINT · TAP TO CONTINUE':q.title,450,210,30,'#fff0b9','center');text(q.sub,450,252,20,'#fff','center');text(q.kind==='fort'?'Tap in green to strike · double tap for gates':'Tap either side of player · mouse buttons or ← / → arrows',450,286,19,'#e7f6ed','center');text(q.fact,450,328,16,'#ffe8b6','center');text(q.kind==='lane'?'Tap, click or press ← / → to start':'Tap or press SPACE to start',450,365,19,'#fff','center');}
   }
 
   function update(dt){
@@ -7469,9 +7512,9 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   function contextCandidates96(){
     const out=[];
     const add=(ref,x,y,info)=>{if(info&&Number.isFinite(x)&&Number.isFinite(y)&&x>=12&&x<=W-12&&y>=TOP-8&&y<=H-12)out.push({...info,ref,x,y});};
-    if(adventure98){const q=adventure98;for(const a of q.objects){
+    if(adventure98){const q=adventure98;if(q.gateTutorial||q.gatePass)return out;for(const a of q.objects){
       if(a.used||a.at<q.dist||a.at-q.dist>600)continue;
-      if(q.kind==='fort'&&a.kind==='gate')add(a,450,Math.max(166,fortFloor99(a.at-q.dist)-210*fortDepth99(a.at-q.dist)),{key:'samson-fort',title:'Philistine stronghold',body:'Judges 16:3 describes the gates of Gaza; verses 23–30 describe Dagon’s temple. Gate combat is imagined. Time your strike in the green zone.'});
+      if(q.kind==='fort'&&a.kind==='gate')add(a,450,Math.max(166,fortFloor99(a.at-q.dist)-210*fortDepth99(a.at-q.dist)),{key:'samson-fort',title:'Philistine stronghold',body:'Judges 16:3 describes the gates of Gaza; verses 23–30 describe Dagon’s temple. Gate combat and horn are imagined. Double tap quickly when the white cursor is in the green zone.'});
       if(q.kind==='fort'&&a.kind==='pillars')add(a,450,230,{key:'samson-pillars',title:'The two temple pillars',body:'Judges 16:28–30: Samson prayed to God for strength, placed his hands on the two central pillars and pushed. The temple fell, and Samson died along with the Philistines inside. Use two timed pushes, not the sword.'});
       if(q.kind==='lane'&&(a.kind==='token'||a.kind==='shield')){const z=Math.pow(1-(a.at-q.dist)/1200,1.65);add(a,450+(a.lane-1)*(36+174*z),156+z*302-35,{key:a.kind==='shield'?'major-pickup:shield':level+':road-token',title:a.kind==='shield'?'Shield':q.token,body:a.kind==='shield'?'Absorbs one lost life.':q.fact+' Collect these on the road; the running challenge is imaginary.',pickup:true});}
     }return out;}
@@ -8522,6 +8565,15 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       }
       hiss(Math.min(dur,.95),.055,t,fx,1900);
     }
+    function fortVoice102(hero){
+      const t=ac.currentTime,dur=hero?.83:.50,base=hero?133:245;
+      const source=ac.createGain(),env=ac.createGain();source.gain.value=.7;
+      env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(hero?.42:.23,t+.045);
+      env.gain.linearRampToValueAtTime(hero?.30:.14,t+dur*.62);env.gain.exponentialRampToValueAtTime(.0001,t+dur);env.connect(fx);
+      for(const [hz,q,w] of [[750,3.5,1],[1220,4,.85],[2550,5,.22]]){const f=ac.createBiquadFilter(),a=ac.createGain();f.type='bandpass';f.frequency.value=hz;f.Q.value=q;a.gain.value=w;source.connect(f);f.connect(a);a.connect(env);}
+      for(const detune of [-16,14]){const o=ac.createOscillator();o.type='sawtooth';o.detune.value=detune;o.frequency.setValueAtTime(base,t);o.frequency.exponentialRampToValueAtTime(base*(hero?1.85:1.32),t+dur*.18);o.frequency.exponentialRampToValueAtTime(base*(hero?1.55:.55),t+dur);o.connect(source);o.start(t);o.stop(t+dur+.01);}
+      hiss(dur*.65,hero?.045:.025,t,fx,1500);
+    }
     const clips85={jump85:[0,1.7],slide85:[4.3,1.4],ramp85:[4,1.75],roll85:[4.15,1.55],boom85:[6.49,2.8],bomb:[6.49,2.8],loveBlast:[6.49,2.8]};
     let bank85=null;
     function loadSfx85(){
@@ -8542,6 +8594,8 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       if(kind==='giantSwing100'){hiss(.40,.27,t,fx,1250);tone(170,35,.38,.24,'sawtooth',t,fx);tone(750,145,.32,.12,'triangle',t+.025,fx);tone(85,28,.30,.22,'sine',t+.07,fx);return;}
       if(kind==='swordImpact101'){tone(1350,640,.22,.09,'triangle',t,fx);hiss(.14,.21,t,fx,3500);tone(92,35,.18,.18,'sine',t,fx);return;}
       if(kind==='guardStrike101'){hiss(.24,.20,t,fx,2000);tone(190,44,.27,.24,'sawtooth',t,fx);tone(85,33,.24,.24,'sine',t+.04,fx);return;}
+      if(kind==='samsonRoar102'||kind==='guardCry102'){fortVoice102(kind==='samsonRoar102');return;}
+      if(kind==='gateOpen102'){hiss(.52,.10,t,fx,290);tone(115,38,.55,.18,'triangle',t,fx);return;}
       if(kind==='fortHorn101'){tone(67,61,1.65,.20,'sawtooth',t,fx);tone(69,62,1.52,.15,'triangle',t+.04,fx);tone(134,122,1.15,.09,'triangle',t+.07,fx);hiss(.60,.065,t,fx,550);return;}
       if(kind==='bladeUnlock100'){tone(180,720,.36,.16,'triangle');hiss(.28,.13,t,fx,3000);return;}
       if(kind==='pillarPush100'){tone(110,54,.22,.13,'triangle');hiss(.18,.11,t,fx,380);return;}
