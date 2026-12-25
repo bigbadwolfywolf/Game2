@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V108 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V110 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
 html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
@@ -262,6 +262,13 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
 #flappy-vicar-v10 .context-card96 p{font-size:clamp(12px,1.8vw,15px)!important;line-height:1.35;margin:0 0 8px!important}
 #flappy-vicar-v10 .context-card96 button{width:100%;min-height:44px;background:#285f4c;color:#fff;border:0;border-radius:7px;font:bold 14px system-ui,sans-serif;padding:6px 9px!important;cursor:pointer}
 #flappy-vicar-v10.lane-active99 [data-action="flap"]{display:none!important}
+#flappy-vicar-v10 .sinai-controls109{margin:4px auto;max-width:1000px;padding:8px;background:#26374a;color:#fff;border:2px solid #e9c67c;border-radius:10px;line-height:1.3}
+#flappy-vicar-v10 .sinai-controls109[hidden]{display:none!important}
+#flappy-vicar-v10 .sinai-controls109 strong{display:block;color:#ffe6a8;font-size:clamp(14px,2vw,18px);margin-bottom:5px}
+#flappy-vicar-v10 .sinai-controls109 .sinai-buttons109{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#flappy-vicar-v10 .sinai-controls109 button{min-width:0;min-height:44px;padding:6px 3px!important;font:700 14px system-ui;color:#fff;background:#46596b;border:1px solid #c1d1db;border-radius:7px;touch-action:manipulation}
+#flappy-vicar-v10 .sinai-controls109 [data-sinai109="drop"]{background:#f1d184;color:#26374a;border:2px solid #fff1b9}
+#flappy-vicar-v10 .sinai-controls109 button:focus-visible{outline:3px solid #fff1b9;outline-offset:2px}
 </style></head><body style="margin:0;padding:6px;padding:6px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));background:#f0f4f8">
 <div id="flappy-vicar-v10" style="font-family:system-ui,sans-serif;text-align:center;color:#203047">
   <div class="play-frame">
@@ -273,6 +280,10 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   </div>
   <div class="score-strip" aria-label="Score and upgrade progress"><span data-test-mode hidden>TEST MODE · Not saved</span><span>Level score <strong data-level-score>0</strong></span><span>Total points <strong data-total-score>0</strong></span><span class="vehicle-progress"><button class="vehicle-info-button" type="button" data-vehicle-info aria-controls="vehicle-details-v95" aria-expanded="false"><strong data-vehicle-name>On foot</strong><span data-vehicle-info-icon aria-hidden="true">ⓘ</span></button> · <span data-next-upgrade>£12,500 to Car</span></span><span data-maths-inventory hidden style="color:#ffe6a0;font-weight:800"></span><span data-fire-rate></span><span data-shield-count hidden></span><span hidden data-baptism-count></span><span hidden data-turbo-count></span><span style="display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap"><span style="font-weight:800;color:#a9ffd0">✚ COLLECT</span><span style="font-weight:800;color:#ffc3e0">♥ LIFE</span><span style="font-weight:800;color:#ffb2a9">▲ AVOID</span></span></div>
   <div id="vehicle-details-v95" data-vehicle-details hidden><strong data-vehicle-detail-title></strong><span data-vehicle-detail-body></span></div>
+  <div class="sinai-controls109" hidden aria-label="Stone tablet puzzle controls. Match the falling stone to the gold space.">
+    <strong data-sinai-command109>Fit the falling stone into its matching gold space.</strong>
+    <div class="sinai-buttons109"><button type="button" data-sinai109="left" aria-label="Move stone left">← Left</button><button type="button" data-sinai109="right" aria-label="Move stone right">Right →</button><button type="button" data-sinai109="rotate" aria-label="Turn stone">↻ Turn</button><button type="button" data-sinai109="drop" aria-label="Drop stone">↓ Drop</button></div>
+  </div>
   <div class="game-screen">
   <div class="math-controls" hidden aria-label="Maths challenge controls">
     <div class="math-setting"><label for="math-angle-v72">Angle <strong data-math-angle-label>45°</strong></label><div class="math-step"><button type="button" data-math-adjust="angle:-1" aria-label="Decrease angle one degree">−</button><input id="math-angle-v72" data-math-angle type="range" min="15" max="75" step="1" value="45"><button type="button" data-math-adjust="angle:1" aria-label="Increase angle one degree">+</button></div></div>
@@ -283,7 +294,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   </div>
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V108…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V110…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
@@ -349,7 +360,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   <p style="font-size:12px;margin:6px 0">Chapters 18–19: Ethiopian Orthodox Bible tradition (1 Enoch and Jubilees). These books are not in most Western Bibles. <a href="https://academic.oup.com/book/57955/chapter-abstract/475817665" target="_blank" rel="noopener">About these books (Oxford Academic)</a>.</p>
   <p class="desktop-instructions" style="font-size:14px;margin:12px 0 6px">SPACE / tap to flap or jump • Double tap for vehicle tricks • Auto weapons • F: Love Bomb • P: pause</p>
   <p class="mobile-instructions" style="font-size:14px;font-weight:600;margin:8px 0">Tap to play · Tap ? to pause and learn · Remember: treat others how you want to be treated.</p>
-  <p class="rules" style="font-size:13px;margin:0">Moses Part 1 is a ten-plague rescue run: tap to jump over hazards, collect the child automatically halfway, and carry him to a safe shelter. Moses Part 1 includes the burning bush (Exodus 3). Moses Part 2 always starts on foot with two companions, pursued by Pharaoh. Jump on symbolic enemies, run across platforms, pass through covered tunnels and tap rapidly to climb three steep hills. A fictional car collects all three halfway, firing cartoon Love Missiles backwards at Pharaoh and his soldiers and making craters that slow the chase. The sea opens before the arcade boss. Moses Part 3 climbs Sinai and learns all ten commandments through timed beats. Six Gospel journeys use one-button movement, extra platforms and hazards, and story checkpoints with timing, quick-tap and choice challenges. Tap to jump and collect story tokens; at checkpoints follow the on-screen task. Missed challenge taps can be retried without losing a life. Selected levels are fast one-button platform runs: collect staff tokens in Moses, stars in the Nativity, flames in Pentecost, or bread in the optional Shire bonus. Jump over obstacles, use springs and speed pads, and reach the token target. Your vehicle returns after the platform challenge. Story pickups: green + markers are bonuses; a heart adds a life (max 5). Gold and supplies award £4,000–£10,000. Purifying Water gives £10,000 and clears six non-immune obstacles. Water flasks clear the next obstacle, power surges grant five seconds of rapid fire, and light tokens grant two guided strikes. Red triangles mark danger. Shielded watchers block weapons; dodge them. Dark pits and blazing hazards cause instant death on contact. Sealed gates drain cash and one life. Stone and rainbow passages must be flown through or over/under. Secret routes and tunnels skip up to two seconds of the course. Automatically respawn a short distance before the collision with all five lives. Collect shields to absorb one lost life each. Samson uses one to four taps. In the symbolic temptation challenge, time three heart throws at the Tempter’s chest, with narrower targets and a faster arrow each round. David uses the arrow and follow-up combo challenge. Story timing challenges use a single tap when the arrow aligns. In David’s fictional follow-up, aim at Goliath, then tap only in the green zone for stronger attacks. Beat each story boss (the Sermon on the Mount is a coin-collecting hillside platform course with Jesus teaching and symbolic love challenges), answer exactly two questions: one about the story and one rotating maths, safeguarding, manipulation, consent or healthy relationships question, then watch the animated ending and read four story facts. The test menu lets you try any stage and compatible vehicle without changing normal progress.</p>
+  <p class="rules" style="font-size:13px;margin:0">Moses Part 1 is a ten-plague rescue run: tap to jump over hazards, collect the child automatically halfway, and carry him to a safe shelter. Moses Part 1 includes the burning bush (Exodus 3). Moses Part 2 always starts on foot with two companions, pursued by Pharaoh. Jump on symbolic enemies, run across platforms, pass through covered tunnels and tap rapidly to climb three steep hills. A fictional car collects all three halfway, firing cartoon Love Missiles backwards at Pharaoh and his soldiers and making craters that slow the chase. The sea opens before the arcade boss. Moses Part 3 climbs four ledges on Sinai, then fits falling stone shapes into matching tablet spaces to reveal all ten commandments. Use Left, Right, Turn and Drop or the keyboard arrows; incorrect fits can be retried without penalty. Six Gospel journeys use one-button movement, extra platforms and hazards, and story checkpoints with timing, quick-tap and choice challenges. Tap to jump and collect story tokens; at checkpoints follow the on-screen task. Missed challenge taps can be retried without losing a life. Selected levels are fast one-button platform runs: collect staff tokens in Moses, stars in the Nativity, flames in Pentecost, or bread in the optional Shire bonus. Jump over obstacles, use springs and speed pads, and reach the token target. Your vehicle returns after the platform challenge. Story pickups: green + markers are bonuses; a heart adds a life (max 5). Gold and supplies award £4,000–£10,000. Purifying Water gives £10,000 and clears six non-immune obstacles. Water flasks clear the next obstacle, power surges grant five seconds of rapid fire, and light tokens grant two guided strikes. Red triangles mark danger. Shielded watchers block weapons; dodge them. Dark pits and blazing hazards cause instant death on contact. Sealed gates drain cash and one life. Stone and rainbow passages must be flown through or over/under. Secret routes and tunnels skip up to two seconds of the course. Automatically respawn a short distance before the collision with all five lives. Collect shields to absorb one lost life each. Samson uses one to four taps. In the symbolic temptation challenge, time three heart throws at the Tempter’s chest, with narrower targets and a faster arrow each round. David uses the arrow and follow-up combo challenge. Story timing challenges use a single tap when the arrow aligns. In David’s fictional follow-up, aim at Goliath, then tap only in the green zone for stronger attacks. Beat each story boss (the Sermon on the Mount is a coin-collecting hillside platform course with Jesus teaching and symbolic love challenges), answer exactly two questions: one about the story and one rotating maths, safeguarding, manipulation, consent or healthy relationships question, then watch the animated ending and read four story facts. The test menu lets you try any stage and compatible vehicle without changing normal progress.</p>
   <details style="font-size:12px;margin:10px auto;max-width:720px;text-align:left;color:#364e59">
     <summary style="cursor:pointer;text-align:center">Safeguarding and awareness resources (Wales / UK)</summary>
     <p>For immediate danger in the UK, call 999. For non-emergency safeguarding concerns in Wales, contact local social services or police on 101.</p>
@@ -367,7 +378,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V108: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V110: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -384,7 +395,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V108: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V110: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -1392,7 +1403,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(!isFantasyStory(level)){const li=document.createElement('li');li.textContent='Remember the Golden Rule (Matthew 7:12): Treat others how you want to be treated yourself.';li.style.fontWeight='bold';summary.append(li);}
     roundFeedback.textContent=(bibleDone?'28 Western Bible stories and 2 Ethiopian Orthodox story levels completed! The optional Lord of the Rings fantasy levels are NOT Bible related.':final?'Fantasy bonus adventure complete.':'Next: '+storyName(nextStory()))+' · '+points(levelScore)+' level points · Balance '+money(cash);
     shareScore.hidden=!!testRun||score<=0;
-    roundNext.hidden=false;roundNext.textContent=done?'Play again':nextStory()===FINAL_QUIZ?'Start final Bible quiz':'Next level';
+    roundNext.hidden=false;roundNext.textContent=done?'Play again':level===1?'Next adventure: Noah’s Ark ▶':nextStory()===FINAL_QUIZ?'Start final Bible quiz':'Next level';
     roundNext.onclick=()=>{if(done)newCampaign();else advanceLevel();c.focus({preventScroll:true});flap();};
     if(bibleDone){const bonus=root.querySelector('[data-action="bonus-levels"]');bonus.hidden=false;bonus.onclick=()=>{mode='won';advanceLevel();c.focus({preventScroll:true});flap();};soundEffect('bossWin');}
     syncButtons();roundCard.scrollTop=0;requestAnimationFrame(refreshRoundScroll);
@@ -1528,7 +1539,32 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   }
   let blockedTerrain=null,wallTime=0,levelCheckpoint=null,wallSupport=null;
   let venomTime=0,venomPhase=0,venomOffset=0;
+  let edenRewards110=new Set(),edenSection110=0,edenRewardFlash110=0;
+  function edenStage110(){return boss?2:clamp(Math.floor(3*d/Math.max(1,goal)),0,2);}
+  function edenStep110(dt){
+    if(level!==1||boss||mode!=='play')return;
+    edenRewardFlash110=Math.max(0,edenRewardFlash110-dt);
+    const section=edenStage110();
+    if(section!==edenSection110){edenSection110=section;message(['GARDEN OF LIFE','HIDDEN WATERFALL','FORBIDDEN GROVE'][section]);soundEffect('edenDiscovery110');}
+    const checkpoints=[1100,2200,3600,6150,8950];
+    for(let i=0;i<checkpoints.length;i++){
+      if(d<checkpoints[i]||edenRewards110.has(i))continue;
+      edenRewards110.add(i);edenRewardFlash110=1.1;
+      if(i===0){armed=Math.max(armed,22);bazookaAmmo=Math.max(bazookaAmmo,2);message('LOVE CANNON READY · AUTO FIRE!');soundEffect('edenDiscovery110');}
+      if(i===1){mathHalo=Math.min(3,mathHalo+1);message('GOLDEN HALO · PROTECTS A LIFE');soundEffect('shield');}
+      if(i>=2){
+        const unlock=[1,2,26][i-2],minimum=upgradeLadder.find(([id])=>id===unlock)?.[1]||0;
+        const grant=Math.max(0,minimum-upgradeEarnings);
+        // Returning players retain their own vehicle; do not add repeat milestone cash.
+        if(grant>0){awardCash(grant);message(vehicleName()+' · GARDEN REWARD +'+money(grant));soundEffect('edenEngine110');}
+        else{message(['FIRST CAR MILESTONE','GUN CAR MILESTONE','LOWRIDER MILESTONE'][i-2]+' · ALREADY UNLOCKED');soundEffect('pickup');}
+      }
+      burst(PX,y,'#ffe28b');burst(PX,y,'#90f9d1');syncButtons();
+    }
+  }
   function reset(keep=false,retry=false){
+    if(!retry||level!==1)edenRewards110.clear();edenSection110=0;edenRewardFlash110=0;
+
     if(!retry){mathSlot89=0;mathPlayTime89=0;mathLastQuestion89=-99;}mathResume89=null;bazookaReload=0;if(!keep){mathHalo=0;bazookaAmmo=0;}
     if(sinaiCourse&&window.speechSynthesis)try{window.speechSynthesis.cancel();}catch(_){}
     specialCourse=null;waterEvents=[];waterTrack=null;speedBoat=false;adventure98=null;obstacleRide98=null;
@@ -1564,7 +1600,8 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       levelCheckpoint={level,cash,score,exorcism,holyWater,venomTime,baptismCharges,turboCharges};
       startFinalQuiz();return;
     }
-    goal=CHALLENGE*.85*levelSpeed()*(75+Math.min(level-1,8)*7);
+    goal=level===1?18100:CHALLENGE*.85*levelSpeed()*(75+Math.min(level-1,8)*7);
+    if(level===1&&retry){edenRewards110.delete(0);edenRewards110.delete(1);}
     let count=0,firstObstacle=650;
     // Generate an extra fire-jump track for the bikes. The reserve is also generated later
     // on modern levels so switching to a bike mid-run exposes the course.
@@ -1594,7 +1631,13 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       items.push({type:'station',x:r.x+310,y:altY,w:120,h:low?100:118,style:2});
       return r.x+r.w+460;
     }
-    firstObstacle=addSecretRoute(firstObstacle+80);
+    if(level===1){
+      // A welcoming tutorial runway and quick, learnable hazards with guaranteed clear lanes.
+      items=[];ramps=[];loops=[];secretRoutes=[];
+      for(const [x,yy,type] of [[290,274,'dust'],[510,365,'tithings'],[950,195,'dust'],[1450,348,'holyWater'],[1950,245,'shieldPickup'],[2600,345,'tithings']])items.push({type,x,y:yy,w:52,h:48});
+      items.push({type:'station',x:730,y:FLOOR-83,w:104,h:83,style:0},{type:'station',x:1240,y:TOP,w:94,h:86,style:1},{type:'station',x:1740,y:FLOOR-100,w:105,h:100,style:2},{type:'whistle',x:2330,y:FLOOR-130,w:105,h:130},{type:'station',x:2930,y:TOP,w:105,h:110,style:1});
+      firstObstacle=3400;
+    }else firstObstacle=addSecretRoute(firstObstacle+80);
     for(let x=firstObstacle;x<goal-800;){
       const h=rnd(100,170),w=rnd(90,132),lane=Math.floor(rnd(0,3));
       items.push({type:'station',x,y:(chapter()?[TOP,FLOOR-h,FLOOR-h]:[TOP,(TOP+FLOOR-h)/2,FLOOR-h])[lane],w:chapter()?w+70:w,h,style:Math.floor(rnd(0,4))});
@@ -1737,6 +1780,17 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       if(count%12===8&&cursor+1900<goal-900)cursor=addSecretRoute(cursor+70);
       if(count%4===0&&cursor+450<goal-900){const h=72+count%3*14,lane=(count/4)%2===0?TOP+22:FLOOR-h;items.push({type:count%8===0?'exmember':'officer',x:cursor+110,y:lane,w:58,h,style:count%3});cursor+=250;}
       x=cursor+rnd(55,105)-Math.min(30,(level-1)*4);
+    }
+    if(level===1){
+      // Reserve an optional waterfall shortcut and a safe approach; other hazards stay outside it.
+      const x=Math.round(goal*.53),w=700,left=x-300,right=x+w+340;
+      items=items.filter(a=>a.x+a.w<left||a.x>right);
+      ramps=ramps.filter(a=>a.x+a.w<left||a.x>right);
+      loops=loops.filter(a=>a.x+a.lead<left||a.x-a.lead>right);
+      tunnels=tunnels.filter(a=>a.x+a.w<left||a.x>right);
+      secretRoutes=secretRoutes.filter(a=>a.x+a.w<left||a.x>right);
+      secretRoutes.push({x,w,top:105,bottom:386,used:false,completed:false,waterfall110:true});
+      items.push({type:'tithings',x:x+240,y:227,w:58,h:52},{type:'dust',x:x+530,y:245,w:54,h:48});
     }
     items=items.filter(a=>a.x+a.w<goal-400);
     ramps=ramps.filter(a=>a.x+a.w+200<goal-400);
@@ -2156,32 +2210,64 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     rect(0,486,W,24,'#203747');text(z.phase==='x'?'TAP TO LOCK LEFT–RIGHT AIM':z.phase==='y'?'TAP TO LOCK UP–DOWN AIM AND THROW':z.phase==='flight'?'WATCH THE SIGNAL':'CLOSER TO THE BULL = MORE POINTS',450,503,16,'#fff4b4','center');
     if(mode==='paused')text('PAUSED',450,78,20,'#fff','center');
   }
-  // One-button original climbing and rhythm challenge, based on Exodus 19–20.
+  // Four-ledge climb and original falling-stone tablet restoration challenge, based on Exodus 19–20.
   const SINAI_COMMANDS=[
     'Worship no other gods','Do not make idols','Honour God’s name','Keep the Sabbath holy','Honour your father and mother',
     'Do not murder','Be faithful in marriage','Do not steal','Do not give false testimony','Do not covet what belongs to others'
   ];
   function prepareSinaiCourse(){
-    const ledges=Array.from({length:17},(_,i)=>({x:450+Math.sin(i*1.47)*65,y:i*126,kind:i%3,w:i===0?220:Math.max(102,156-i*3)}));
+    const ledges=Array.from({length:5},(_,i)=>({x:450+Math.sin(i*1.47)*43,y:i*126,kind:i%3,w:i===0?236:208-i*6}));
     sinaiCourse={phase:'climb',ledges,height:0,best:0,clock:0,age:0,camera:0,jump:null,note:0,wait:0,notice:'LEAP WHEN THE GOLD MARKER IS IN THE NEXT LEDGE',spoken:false};
     items=[];ramps=[];loops=[];tunnels=[];secretRoutes=[];shots=[];
   }
-  function sinaiX(q){const l=q.ledges[q.height];return l.x+Math.sin(q.clock*(2.0+q.height*.095))*(l.w*.48+8);}
-  function sinaiReady(q){const next=q.ledges[q.height+1];return !!next&&Math.abs(sinaiX(q)-next.x)<=(next.w*.30+7)/CHALLENGE;}
-  function sinaiBeatTime(q){return 1.85-q.note*.045;}
-  function sinaiBeatWindow(q){return Math.max(.15,.29-q.note*.012)/CHALLENGE;}
+  function sinaiX(q){const l=q.ledges[q.height];return l.x+Math.sin(q.clock*(1.25+q.height*.09))*(l.w*.43+8);}
+  function sinaiReady(q){const next=q.ledges[q.height+1];return !!next&&Math.abs(sinaiX(q)-next.x)<=sinaiWindow109(next);}
+  function sinaiWindow109(l){return l.w*.40;}
+  const SINAI_STONES109=[
+    [[0,0],[1,0]],[[0,0],[1,0],[2,0]],[[0,0],[0,1]],
+    [[0,0],[0,1],[1,1]],[[0,0],[1,0],[1,1]],
+    [[0,0],[1,0]],[[0,0],[0,1],[1,1]],[[0,0],[1,0],[2,0]],
+    [[0,0],[1,0],[1,1]],[[0,0],[0,1],[1,1]]
+  ];
+  const sinaiW109=a=>Math.max(...a.map(p=>p[0]))+1;
+  const sinaiH109=a=>Math.max(...a.map(p=>p[1]))+1;
+  function rotateStone109(a){
+    const turned=a.map(([x,y])=>[-y,x]),minX=Math.min(...turned.map(p=>p[0])),minY=Math.min(...turned.map(p=>p[1]));
+    return turned.map(([x,y])=>[x-minX,y-minY]);
+  }
+  function stoneKey109(a){return a.map(p=>p.join(',')).sort().join(';');}
+  function beginStone109(q,retry=false){
+    const targetShape=SINAI_STONES109[q.note],targetX=[1,3,0,3,1,4,2,0,3,1][q.note],targetY=6-sinaiH109(targetShape);
+    let shape=targetShape.map(p=>[...p]);
+    if(q.note>=3&&q.misses<2)shape=rotateStone109(shape);
+    const startX=targetX===0?3:0;
+    q.puzzle={shape,targetShape,targetX,targetY,x:Math.min(startX,6-sinaiW109(shape)),age:0,limit:Math.max(9,14-q.note*.45),drop:0,result:'',cmd:q.note};
+    q.wait=0;q.notice=q.misses>=2?'HINT: TURN IS SET · ALIGN THE STONE WITH THE GOLD SPACE':retry?'TRY AGAIN · NO LIVES OR POINTS LOST':'MOVE / TURN THE STONE TO FIT THE GOLD SPACE';
+    if(!retry)sinaiVoice(SINAI_COMMANDS[q.note]);
+    syncButtons();
+  }
+  function stoneFits109(p){return p.x===p.targetX&&stoneKey109(p.shape)===stoneKey109(p.targetShape);}
+  function stoneAction109(action){
+    const q=sinaiCourse;if(!q||q.phase!=='stones'||mode!=='play'||q.wait>0||!q.puzzle||q.puzzle.drop>0)return;
+    const p=q.puzzle;
+    if(action==='left'||action==='right')p.x=clamp(p.x+(action==='left'?-1:1),0,6-sinaiW109(p.shape));
+    else if(action==='rotate'){p.shape=rotateStone109(p.shape);p.x=clamp(p.x,0,6-sinaiW109(p.shape));}
+    else if(action==='drop'){p.drop=.01;p.fromY=stoneFallY109(p);soundEffect('jump107');}
+  }
+  function stoneLandingY109(p){return Math.min(p.targetY,6-sinaiH109(p.shape));}
+  function stoneFallY109(p){return clamp(p.age/p.limit,0,1)*Math.max(0,stoneLandingY109(p)-sinaiH109(p.shape)+.25);}
+  function finishStone109(q){
+    const p=q.puzzle,ok=stoneFits109(p);
+    if(ok){p.result='good';q.note++;q.notice='COMMANDMENT ENGRAVED!';addPoints(q.misses?250:400);awardCash(500);soundEffect('pickup');q.misses=0;}
+    else{p.result='miss';q.misses++;q.notice='NOT QUITE · TRY AGAIN';soundEffect('hit');}
+    q.wait=ok?1.05:.85;syncButtons();
+  }
   function tapSinai(){
     const q=sinaiCourse;if(!q||mode!=='play')return;
     if(q.phase==='climb'&&!q.jump){
-      const old=q.height,x=sinaiX(q),ok=sinaiReady(q),dest=ok?old+1:Math.max(0,old-3);
-      q.jump={age:0,duration:ok?.65:.85,from:old,to:dest,x,ok};q.notice=ok?'GOOD LEAP!':'MISSED THE LEDGE · FALL BACK';soundEffect('jump107');if(!ok)soundEffect('hit');
-    }else if(q.phase==='rhythm'&&q.wait<=0){
-      const diff=Math.abs(q.age-sinaiBeatTime(q));
-      if(diff<=sinaiBeatWindow(q)){
-        q.note++;q.wait=.8;q.age=0;q.spoken=false;q.notice=diff<.075?'PERFECT BEAT!':'COMMANDMENT ENGRAVED!';addPoints(diff<.075?400:250);awardCash(500);soundEffect('pickup');
-        if(q.note===10){q.phase='gold';q.age=0;q.notice='ALL TEN COMMANDMENTS RECEIVED!';soundEffect('bossWin');}
-      }else{q.wait=.6;q.age=0;q.spoken=false;q.notice='TRY THAT BEAT AGAIN · WATCH THE STRIKE ZONE';soundEffect('hit');}
-    }
+      const old=q.height,x=sinaiX(q),ok=sinaiReady(q),dest=ok?old+1:old;
+      q.jump={age:0,duration:ok?.55:.48,from:old,to:dest,x,ok};q.notice=ok?'GOOD LEAP!':'TRY AGAIN · KEEP YOUR PLATFORM';soundEffect('jump107');if(!ok)soundEffect('hit');
+    }else if(q.phase==='stones')stoneAction109('drop');
   }
   function updateSinaiCourse(dt){
     const q=sinaiCourse;q.clock+=dt;
@@ -2196,11 +2282,43 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
         }
       }return;
     }
-    if(q.phase==='summit'){q.age+=dt;if(q.age>=2.4){q.phase='rhythm';q.age=0;q.wait=.5;q.notice='TAP EACH COMMANDMENT IN THE GOLD ZONE';syncButtons();}return;}
-    if(q.phase==='gold'){q.age+=dt;if(q.age>=3){sinaiCourse=null;awardCash(5000);showQuiz();}return;}
-    if(q.wait>0){q.wait=Math.max(0,q.wait-dt);return;}
-    if(!q.spoken){q.spoken=true;sinaiVoice(SINAI_COMMANDS[q.note]);}
-    q.age+=dt;if(q.age>sinaiBeatTime(q)+sinaiBeatWindow(q)){q.age=0;q.spoken=false;q.wait=.6;q.notice='MISSED BEAT · TRY AGAIN';soundEffect('hit');}
+    if(q.phase==='summit'){q.age+=dt;if(q.age>=1.65){q.phase='stones';q.misses=0;beginStone109(q);}return;}
+    if(q.phase==='gold'){q.age+=dt;if(q.age>=3){sinaiCourse=null;awardCash(5000);showQuiz();syncButtons();}return;}
+    if(q.wait>0){q.wait=Math.max(0,q.wait-dt);if(q.wait===0){if(q.note===10){q.phase='gold';q.age=0;q.notice='ALL TEN COMMANDMENTS RECEIVED!';soundEffect('bossWin');syncButtons();}else beginStone109(q,q.puzzle.result==='miss');}return;}
+    const p=q.puzzle;if(!p)return;
+    if(p.drop>0){p.drop+=dt;if(p.drop>=.28)finishStone109(q);return;}
+    p.age+=dt;if(p.age>=p.limit){p.age=p.limit;stoneAction109('drop');}
+  }
+  function syncSinai109(){
+    const el=root.querySelector('.sinai-controls109'),q=sinaiCourse,visible=q?.phase==='stones'&&['play','paused'].includes(mode);
+    if(el.hidden===visible){el.hidden=!visible;queueSizeGame();}
+    if(!visible)return;
+    const message=(Math.min(q.puzzle.cmd+1,10))+'/10 · '+SINAI_COMMANDS[q.puzzle.cmd];
+    const label=el.querySelector('[data-sinai-command109]');if(label.textContent!==message)label.textContent=message;
+    for(const b of el.querySelectorAll('button'))b.disabled=mode!=='play'||q.wait>0;
+  }
+  function drawStonePuzzle109(q,t){
+    const p=q.puzzle,cell=45,bx=315,by=126,fit=stoneFits109(p);
+    const stone=(x,y,c,edge)=>{rect(x+2,y+2,cell-4,cell-4,edge);rect(x+5,y+5,cell-10,cell-11,c);rect(x+7,y+6,cell-15,3,'rgba(255,255,255,.32)');rect(x+9,y+cell-9,cell-18,2,'rgba(0,0,0,.25)');};
+    sinaiTablets(130,275,1.06,q.note,false,0);sinaiTablets(770,275,1.06,q.note,false,1);
+    rect(bx-13,by-10,cell*6+26,cell*6+20,'#252d3f');
+    for(let r=0;r<6;r++)for(let col=0;col<6;col++){rect(bx+col*cell,by+r*cell,cell-1,cell-1,'#3f485a');}
+    // Stone foundation with a custom-shaped socket for this commandment.
+    for(let r=p.targetY;r<6;r++)for(let col=0;col<6;col++){
+      const hole=p.targetShape.some(([x,y])=>col===p.targetX+x&&r===p.targetY+y);
+      if(hole){const x=bx+col*cell,y=by+r*cell;rect(x+2,y+2,cell-4,cell-4,fit?'#285d51':'#7f633c');g.strokeStyle=fit?'#8df4b9':'#ffe09c';g.lineWidth=3;g.strokeRect(x+4,y+4,cell-8,cell-8);}
+      else stone(bx+col*cell,by+r*cell,'#827e79','#565a64');
+    }
+    if(!p.result){
+      // Preview the landing position, then animate the selected stone dropping.
+      for(const [x,y] of p.shape){g.globalAlpha=.28;stone(bx+(p.x+x)*cell,by+(stoneLandingY109(p)+y)*cell,fit?'#91f5ba':'#f7d387','#fff5cb');g.globalAlpha=1;}
+      const fy=p.drop>0?p.fromY+(stoneLandingY109(p)-p.fromY)*clamp(p.drop/.28,0,1):stoneFallY109(p);
+      for(const [x,y] of p.shape)stone(bx+(p.x+x)*cell,by+(fy+y)*cell,'#deb568','#a67b3c');
+    }else if(p.result==='good'){for(const [x,y] of p.targetShape)stone(bx+(p.targetX+x)*cell,by+(p.targetY+y)*cell,'#f8df91','#f7bb55');text('✓',450,by+100,58,'#b2ffd0','center');}
+    else text('TRY AGAIN',450,by+110,29,'#ffe2b0','center');
+    rect(bx,by-9,6*cell,5,'#625c65');rect(bx,by-9,6*cell*clamp(1-p.age/p.limit,0,1),5,'#f5cf7b');
+    text(p.result==='good'?'STONE FITTED!':p.result==='miss'?'NO PENALTY':fit?'MATCH! PRESS DROP':'MATCH THE GOLD GAP',450,427,23,fit?'#aeffce':'#fff0bc','center');
+    text('LEFT / RIGHT · TURN · DROP',450,454,20,'#fff','center');
   }
   function sinaiTablets(cx,cy,s=1,n=10,gold=false,only=null){
     g.save();g.translate(cx,cy);g.scale(s,s);
@@ -2229,7 +2347,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
         const active=i===q.height+1,c=active?'#f8d677':l.kind===0?'#c8c6d8':'#a4998d';
         if(l.kind===0){for(let k=-2;k<=2;k++)ellipse(l.x+k*l.w/5,yy, l.w*.16,12,c);}
         else{poly([[l.x-l.w/2,yy],[l.x-l.w*.4,yy+19],[l.x+l.w*.41,yy+21],[l.x+l.w/2,yy]],c);rect(l.x-l.w/2,yy,l.w,4,active?'#fff3bc':'#c9c1b5');if(l.kind===2)for(let k=0;k<4;k++)ellipse(l.x-24+k*16,yy-14,8,17,'rgba(201,198,211,.38)');}
-        if(active){text('NEXT LEDGE',l.x,yy-13,17,'#fff3b4','center');rect(l.x-(l.w*.3+7)/CHALLENGE,yy+7,(l.w*.6+14)/CHALLENGE,5,'#78e5bc');}
+        if(active){text('NEXT LEDGE',l.x,yy-13,17,'#fff3b4','center');rect(l.x-sinaiWindow109(l),yy+7,2*sinaiWindow109(l),5,'#78e5bc');}
       }
       let x=sinaiX(q),foot=390;if(q.jump){const j=q.jump,u=clamp(j.age/j.duration,0,1);x=j.x+(q.ledges[j.to].x-j.x)*u;foot=390-Math.sin(u*Math.PI)*(j.ok?93:-38);}
       else if(q.phase==='summit')foot=390+cam-q.camera;
@@ -2240,16 +2358,13 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       rect(0,472,W,38,'#202b40');text(q.notice,450,496,18,'#fff2bb','center');
     }else{
       for(let i=0;i<8;i++)ellipse(80+i*111,100+(i%2)*21,87,36,'rgba(205,203,225,.25)');
-      if(q.phase!=='gold'){sinaiTablets(180,269,.98,q.note,false,0);sinaiTablets(720,269,.98,q.note,false,1);}
-      rect(270,82,360,358,'rgba(24,34,54,.72)');rect(270,340,360,58,'#785c32');g.strokeStyle='#ffe6a4';g.lineWidth=4;g.strokeRect(270,340,360,58);
-      text('STRIKE ZONE',450,425,17,'#ffe9ac','center');
-      if(q.phase==='rhythm'&&q.wait<=0){const f=q.age/sinaiBeatTime(q),yy=99+f*270,cmd=SINAI_COMMANDS[q.note];rect(278,yy-28,344,56,Math.abs(q.age-sinaiBeatTime(q))<=sinaiBeatWindow(q)?'#56ac7c':'#d0b46d');const words=cmd.split(' '),lines=[''];for(const w of words){if((lines[lines.length-1]+' '+w).trim().length>24&&lines.length===1)lines.push(w);else lines[lines.length-1]=(lines[lines.length-1]+' '+w).trim();}if(lines.length===1)text((q.note+1)+'. '+lines[0],450,yy+7,23,'#203041','center');else{ text((q.note+1)+'. '+lines[0],450,yy-3,21,'#203041','center');text(lines[1],450,yy+19,21,'#203041','center');}}
-      else if(q.phase==='rhythm')text('Next commandment · get ready',450,140,19,'#fff3c1','center');
+      if(q.phase==='stones')drawStonePuzzle109(q,t);
       if(q.phase==='gold'){rect(0,0,W,H,'rgba(255,212,100,.15)');sinaiTablets(450,258,1.17,10,true);text('ALL TEN COMMANDMENTS',450,97,34,'#fff1bc','center');for(let i=0;i<30;i++)starArt((i*113+t*.06)%W,TOP+(i*67+t*.04)%390,5+i%4,'#fff2ab');}
-      rect(0,0,W,TOP,'#202b40');text('MOUNT SINAI · TABLET RHYTHM',450,27,24,'#ffe1a2','center');text(q.note+'/10 engraved',18,49,16,'#fff');text('TAP WHEN THE WORDS ENTER THE GOLD ZONE',450,49,15,'#fff','center');
+      rect(0,0,W,TOP,'#202b40');text('MOUNT SINAI · TABLET BUILDER',450,27,24,'#ffe1a2','center');text(q.note+'/10 engraved',18,49,16,'#fff');text('FIT THE FALLING STONES',450,49,18,'#fff','center');
+      if(q.phase==='stones')text(SINAI_COMMANDS[q.puzzle.cmd],450,94,26,'#fff0bb','center');
       rect(0,472,W,38,'#202b40');text(q.notice,450,496,17,'#fff2bb','center');
     }
-    if(mode==='ready'||mode==='paused'){rect(0,TOP,W,408,'rgba(22,32,45,.66)');text(mode==='paused'?'PAUSED':'CLIMB MOUNT SINAI',450,215,35,'#ffedb5','center');text('Time your leaps, then learn the ten commandments',450,256,20,'#fff','center');text('Tap / Space to begin or resume',450,286,18,'#fff','center');}
+    if(mode==='ready'||mode==='paused'){rect(0,TOP,W,408,'rgba(22,32,45,.66)');text(mode==='paused'?'PAUSED':'CLIMB MOUNT SINAI',450,215,35,'#ffedb5','center');text('Climb four ledges, then build the stone tablets',450,256,20,'#fff','center');text('Tap / Space to begin or resume',450,286,18,'#fff','center');}
   }
   const flightForm=e=>!e.elijah?'Eagle':['Raven','Chariot of Fire','Whirlwind'][Math.min(2,Math.floor(e.passed/6))];
   const flightArsenal=e=>!e.elijah?{name:'Love + peace',symbols:['heart','peace'],interval:.72,spread:[0]}:[
@@ -3831,6 +3946,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(mode!=='play'){rect(0,TOP,W,H-TOP,'rgba(23,36,48,.7)');text(mode==='lost'?'CHECKPOINT RESPAWN':mode==='paused'?'PAUSED':q.cfg.name.toUpperCase(),450,216,32,'#fff3c4','center');text(q.cfg.exodus?'Tap to jump · lead the two followers to the sea':q.cfg.sermon?'Tap to jump · collect coins · overcome anger with love':'Tap or Space to begin · your vehicle returns after the platform challenge',450,258,17,'#fff','center');}
   }
   function syncButtons(){
+    syncSinai109();
     const laneActive99=adventure98?.kind==='lane';root.classList.toggle('lane-active99',laneActive99);
     const controlLabel99=laneActive99?'Three-lane runner. Tap either side of the player or use left and right mouse buttons or arrow keys.':adventure98?.kind==='fort'?'First-person Sword of Peace. Tap or press Space in green to strike. Double tap or press Space twice in green for gates.':touchMode?'Flappy Vicar. Tap to fly or fight. Missiles and magic bolts fire automatically.':'Flappy Vicar. Space or tap to fly or fight. Weapons and guided bolts fire automatically. F activates Love Bomb.';
     if(c.getAttribute('aria-label')!==controlLabel99)c.setAttribute('aria-label',controlLabel99);
@@ -3841,7 +3957,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(adventure98){const q=adventure98;fireBtn.hidden=true;fireBtn.disabled=true;root.querySelector('[data-action="flap"]').textContent=q.kind==='fort'?(q.gateTutorial?'CONTINUE':q.encounter?.kind==='gate'?'DOUBLE TAP GATE':q.encounter?.kind==='pillars'?'PUSH PILLARS':'SWING SWORD'):'MOVE LEFT / RIGHT';vehicleNameEl.textContent=q.kind==='fort'?(q.encounter?.kind==='pillars'?'Samson’s strength':q.giant?'Radiant Blade':'Sword of peace'):level===27?'Donkey · road run':'Road runner';nextUpgradeEl.textContent=Math.round(q.dist/q.goal*100)+'% · '+(q.kind==='fort'?q.passes+' cleared':q.collect+' collected');for(const sel of ['[data-fire-rate]','[data-baptism-count]','[data-turbo-count]','.arena-help'])root.querySelector(sel).hidden=true;const sh=root.querySelector('[data-shield-count]');sh.textContent='Shields: '+shieldCharges;sh.hidden=shieldCharges<=0;pauseBtn.textContent=mode==='paused'?'Resume':'Pause';syncMathControls();return;}
     if(specialCourse){const q=specialCourse;fireBtn.hidden=true;fireBtn.disabled=true;root.querySelector('[data-action="flap"]').textContent=q.kind==='fish'?'REEL / CAST':q.kind==='reaction'?'REACT':q.kind==='escape'?'JUMP ↑':'TAP ↑';vehicleNameEl.textContent=q.title;nextUpgradeEl.textContent=q.kind==='reaction'?(q.times.length+'/3 tries'):q.kind==='fish'?q.caught+'/3 fish':q.kind==='escape'?q.cleared+'/'+q.hazards.length+' obstacles jumped':'Water bonus';root.querySelector('[data-fire-rate]').hidden=true;root.querySelector('.arena-help').hidden=true;pauseBtn.textContent=mode==='paused'?'Resume':'Pause';syncMathControls();return;}
     if(level===FINAL_QUIZ){fireBtn.hidden=true;fireBtn.disabled=true;vehicleNameEl.textContent='Bible quiz';nextUpgradeEl.textContent=finalQuiz?finalQuiz.index+'/'+finalQuiz.questions.length+' answered':'Final challenge';root.querySelector('[data-fire-rate]').hidden=true;root.querySelector('[data-shield-count]').hidden=true;root.querySelector('[data-baptism-count]').hidden=true;root.querySelector('[data-turbo-count]').hidden=true;root.querySelector('.arena-help').hidden=true;syncMathControls();return;}
-    root.querySelector('[data-action="flap"]').textContent=sinaiCourse?(sinaiCourse.phase==='climb'?'LEAP ↑':'CHISEL'):mathCourse?'LAUNCH':eagleCourse?'FLAP ↑':runCourse?(runCourse.stop?(runCourse.challenge?.type==='mash'?'TAP FAST':runCourse.challenge?.type==='choice'?'SELECT':'TIME IT'):runCourse.cfg.workshop?'USE TOOL':runCourse.cfg.waterWalk?'BALANCE':runCourse.climb?'TAP FAST ↑':'JUMP ↑'):storyAim?'TIME THE ARROW':goliath?(goliath.phase==='mash'?'TAP FAST':'AIM / STRIKE'):fight?'ATTACK':waterRide()?'WAVE JUMP ↑':'FLAP ↑';root.querySelector('.arena-help').hidden=!fight;if(fight&&root.querySelector('.arena-help').dataset.theme!==String(level)){const help=root.querySelector('.arena-help');help.dataset.theme=String(level);help.innerHTML=level===11?'<strong>Symbolic temptation challenge:</strong><span>1 Scripture</span><span>2 Faith</span><span>3 Courage</span><span>4 Truth + peace</span>':'<strong>Quick taps or Space:</strong><span>1 Punch</span><span>2 Power punch</span><span>3 Flying kick</span><span>4 Power slam + elbow drop</span>';}
+    root.querySelector('[data-action="flap"]').textContent=sinaiCourse?(sinaiCourse.phase==='climb'?'LEAP ↑':'DROP STONE'):mathCourse?'LAUNCH':eagleCourse?'FLAP ↑':runCourse?(runCourse.stop?(runCourse.challenge?.type==='mash'?'TAP FAST':runCourse.challenge?.type==='choice'?'SELECT':'TIME IT'):runCourse.cfg.workshop?'USE TOOL':runCourse.cfg.waterWalk?'BALANCE':runCourse.climb?'TAP FAST ↑':'JUMP ↑'):storyAim?'TIME THE ARROW':goliath?(goliath.phase==='mash'?'TAP FAST':'AIM / STRIKE'):fight?'ATTACK':waterRide()?'WAVE JUMP ↑':'FLAP ↑';root.querySelector('.arena-help').hidden=!fight;if(fight&&root.querySelector('.arena-help').dataset.theme!==String(level)){const help=root.querySelector('.arena-help');help.dataset.theme=String(level);help.innerHTML=level===11?'<strong>Symbolic temptation challenge:</strong><span>1 Scripture</span><span>2 Faith</span><span>3 Courage</span><span>4 Truth + peace</span>':'<strong>Quick taps or Space:</strong><span>1 Punch</span><span>2 Power punch</span><span>3 Flying kick</span><span>4 Power slam + elbow drop</span>';}
     fireBtn.hidden=!!sinaiCourse||!!mathCourse||!!eagleCourse||!!runCourse||sermonActive()||vehicle<5||!!fight||!!goliath||!!storyAim||biblicalRide();fireBtn.disabled=!!sinaiCourse||!!mathCourse||!!eagleCourse||!!runCourse||sermonActive()||mode!=='play'||vehicle<5||loveCooldown>0||!!fight||!!goliath||!!storyAim||biblicalRide();
     const label='Love Bomb';
     if(fireLabel.textContent!==label)fireLabel.textContent=label;
@@ -3877,7 +3993,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(goliath){if(mode==='lost'){lives=RETRY_LIVES;beginGoliath(true);return;}if(mode==='ready'){mode='intro';introRemaining=5.5;syncButtons();return;}throwDavidStone();return;}
     if(mode==='won'){advanceLevel();}
     if(mode==='lost'){reset(true,true);}
-    if(mode==='ready'){mode='intro';introRemaining=5.5;syncButtons();return;}
+    if(mode==='ready'){mode='intro';introRemaining=level===1?4.2:5.5;syncButtons();return;}
     if(mode==='play'){
       if(waterTrack){if(waterTrack.phase==='boarding'){waterTrack.tapped=true;}return;}
       if(adventure98){tapAdventure98(direction);return;}
@@ -4065,6 +4181,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     loveBursts=loveBursts.filter(b=>b.age<b.duration);
   }
   function pause(){if(mode==='quiz'||mode==='blessing'||mode==='won'||mode==='finished')return;if(mode==='play'){mode='paused';if(specialCourse?.kind==='reaction'&&specialCourse.phase==='signal'){specialCourse.phase='wait';specialCourse.timer=rnd(1.3,3.8);}}else if(mode==='paused')mode='play';endFire();syncButtons();}
+  for(const b of root.querySelectorAll('[data-sinai109]'))b.addEventListener('click',()=>{stoneAction109(b.dataset.sinai109);c.focus({preventScroll:true});});
   root.querySelector('[data-action="flap"]').addEventListener('pointerdown',e=>{e.preventDefault();c.focus({preventScroll:true});flap();});
   start.addEventListener('click',()=>{if(mode==='intro'){skipIntro89();c.focus({preventScroll:true});return;}if(mode==='quiz')return;if(mode==='lost'){retryNearDeath();c.focus({preventScroll:true});return;}if(mode==='finished'){newCampaign();}else if(mode==='won'){advanceLevel();}else if(mode!=='ready'&&!goliath&&!storyAim)reset(true,true);c.focus({preventScroll:true});flap();});
   pauseBtn.addEventListener('click',()=>{pause();c.focus({preventScroll:true});});
@@ -4081,6 +4198,10 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(e.button!==0&&!(adventure98?.kind==='lane'&&e.button===2))return;
     e.preventDefault();if(e.pointerType==='touch'&&!touchMode){setTouchMode(true);syncButtons();}
     c.focus({preventScroll:true});
+    if(mode==='play'&&sinaiCourse?.phase==='stones'){
+      const bounds=c.getBoundingClientRect(),xx=(e.clientX-bounds.left)*W/bounds.width;
+      if(xx<315)stoneAction109('left');else if(xx>585)stoneAction109('right');else stoneAction109('drop');return;
+    }
     if(mode==='play'&&runCourse?.cfg.workshop){const bounds=c.getBoundingClientRect(),xx=(e.clientX-bounds.left)*W/bounds.width,yy=(e.clientY-bounds.top)*H/bounds.height;const m=runCourse.workshop;if(m.phase==='choose'){const idx=Math.floor((xx-65)/195);if(yy>=372&&yy<=455&&idx>=0&&idx<4&&xx<=65+idx*195+185)workshopTap86(runCourse,idx);}else workshopTap86(runCourse);return;}
     if(mode==='play'&&runCourse?.challenge?.type==='choice'&&runCourse.stop){
       const bounds=c.getBoundingClientRect(),xx=(e.clientX-bounds.left)*W/bounds.width,yy=(e.clientY-bounds.top)*H/bounds.height;
@@ -4101,6 +4222,9 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   });
   document.addEventListener('keydown',e=>{
     if(!root.contains(document.activeElement)||mode==='quiz'||tipOpen96)return;
+    if(mode==='play'&&sinaiCourse?.phase==='stones'&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code)&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)){
+      e.preventDefault();if(!e.repeat||['ArrowLeft','ArrowRight'].includes(e.code))stoneAction109(({ArrowLeft:'left',ArrowRight:'right',ArrowUp:'rotate',ArrowDown:'drop',Space:'drop'})[e.code]);return;
+    }
     if(adventure98?.kind==='lane'&&['ArrowLeft','ArrowRight'].includes(e.code)&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)){
       e.preventDefault();if(!e.repeat)flap(e.code==='ArrowLeft'?-1:1);return;
     }
@@ -4465,7 +4589,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(a.hp>0){burst(a.x-d+a.w/2,a.y+a.h/2,'#fff2b3');return false;}
     obstaclePoints();
     if(a.type==='bomber'&&!blast)explodeRunner(a);
-    else{a.used=true;a.destroyed=true;burst(a.x-d+a.w/2,a.y+a.h/2,'#efb950');if(projectile){soundEffect('explosion105');if(vehicle===23||eagleActive())soundEffect('eagleCall105');}}
+    else{a.used=true;a.destroyed=true;burst(a.x-d+a.w/2,a.y+a.h/2,'#efb950');if(projectile){soundEffect('explosion105');if(level===1){burst(a.x-d+a.w/2,a.y+a.h/2,'#ed82b6');burst(a.x-d+a.w/2,a.y+a.h/2,'#fff1a0');}if(vehicle===23||eagleActive())soundEffect('eagleCall105');}}
     return true;
   }
   function turboSmash(a){
@@ -5481,7 +5605,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(waterRide()&&waterEvents.some(e=>!e.done&&d>=e.at)){const e=waterEvents.find(e=>!e.done&&d>=e.at);
       e.done=true;if(e.kind==='fish'){beginWaterEvent('fish');return;}startWaterTrack(e);return;}
     const previousX=d+PX,previousY=y,wasGround=groundedBike();
-    d=Math.min(goal,d+currentSpeed()*dt);v=Math.min(460,v+850*dt);y+=v*dt;
+    d=Math.min(goal,d+currentSpeed()*dt);edenStep110(dt);v=Math.min(460,v+850*dt);y+=v*dt;
     for(const a of items)if(a.fallSpeed&&!a.used&&!a.destroyed&&a.x-d<W+60&&a.x-d+a.w>PX-150)a.y=Math.min(FLOOR-a.h,a.y+a.fallSpeed*dt);
     if(venomTime>0||venomOffset!==0)venomStep(dt);
     const s=scale(),lo=TOP+topExtent(),hi=FLOOR-bottomExtent();
@@ -5919,7 +6043,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     ['1 Samuel 17','Goliath challenges the Israelite army.','David, a young shepherd, volunteers to face him.','David uses his sling and a stone to defeat Goliath.','The story highlights courage and faith.'],
     ['Exodus 2–12','Moses witnesses an Egyptian beating a Hebrew and flees to Midian. God later calls Moses at the burning bush to return and seek freedom for the Israelites.','Pharaoh repeatedly refuses. Ten plagues follow: water becomes blood, frogs, gnats, flies, livestock disease, boils, hail, locusts, darkness and the death of the firstborn.','At Passover, Israelite households mark their doorposts and lintels with the blood of a lamb. The final plague is a solemn loss of life, not an arcade enemy. Pharaoh finally permits the Israelites to leave.','The rescue and cross-shaped door symbols are imaginative game additions. Exodus describes the red doorway marks, not crosses or the vicar rescuing a child. The pyramid and whipping scene represents forced labour; the text does not say Moses built pyramids or was whipped.'],
     ['Exodus 14','Moses leads the Israelites out of Egypt.','Pharaoh pursues them with his army.','The sea parts and the Israelites cross on dry ground.','They reach safety and escape slavery.','Bible vs game: Moses and the Israelites travelled on foot from Egypt through the wilderness towards the Red Sea (Exodus 13:17–22; 14). No car was used, and the story does not describe Moses or the Israelites attacking Pharaoh’s army with weapons during this escape. The Love Missiles, craters, tunnels and hill challenges are fictional gameplay.'],
-    ['Exodus 19–20; 24; 31–34','The Israelites come to Mount Sinai. Thunder, lightning, smoke and a thick cloud accompany God’s presence.','God gives the commandments, teaching worship, rest, family honour, respect for life, faithfulness, honesty and contentment.','Moses receives two stone tablets. After the golden calf episode he breaks the first tablets, then returns to the mountain with new ones.','The game uses a rhythm challenge to represent learning the commandments. The short wording follows one Protestant numbering tradition; Jewish and other Christian traditions divide them differently. The arcade chisel and cloud platforms are fictional.'],
+    ['Exodus 19–20; 24; 31–34','The Israelites come to Mount Sinai. Thunder, lightning, smoke and a thick cloud accompany God’s presence.','God gives the commandments, teaching worship, rest, family honour, respect for life, faithfulness, honesty and contentment.','Moses receives two stone tablets. After the golden calf episode he breaks the first tablets, then returns to the mountain with new ones.','The game uses a falling-stone tablet puzzle to represent learning the commandments. The short wording follows one Protestant numbering tradition; Jewish and other Christian traditions divide them differently. The arcade chisel and cloud platforms are fictional.'],
     ['Daniel 6','Officials scheme against Daniel because he prays to God.','Daniel is placed in a lions’ den.','God protects Daniel and the lions do not harm him.','The king recognises Daniel’s deliverance.'],
     ['Judges 13–16','Samson is known for his extraordinary strength.','Delilah learns his secret and his hair is cut.','The Philistines capture Samson.','He prays to God for strength and pushes the two temple pillars (Judges 16:28–30). The temple collapses and Samson dies along with the Philistines inside. The giant sword is an imagined game upgrade.'],
     ['Jonah 1–3','Jonah flees instead of going to Nineveh.','A storm threatens his ship and a great fish swallows him.','Jonah prays and the fish releases him.','He goes to Nineveh and the people turn from wrongdoing.'],
@@ -5985,7 +6109,88 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     for(let i=0;i<9;i++){const xx=-140+i*35,yy=-13+(i%3)*13;drawRobeFigure(xx,yy,.30+.05*(i%2),t+i*25);}
     drawRobeFigure(0,-92,.95,t);ellipse(-106,-20,7,3,'#f4d88c');ellipse(103,-17,8,3,'#f6b7c7');g.restore();
   }
+  // Eden showcase: layered, painted-style scenery with deterministic geometry and animated wildlife.
+  const EDEN110=[
+    {sky:['#287d85','#ffe4a0'],mount:['#8db3a0','#547f76'],forest:['#4a9b75','#226b54','#174f3d'],leaf:['#388b55','#62b96b','#a4d786'],floor:'#426b3d',water:'#81d7d5'},
+    {sky:['#286c88','#bbebca'],mount:['#739ba7','#426e83'],forest:['#397f76','#23615a','#164849'],leaf:['#287e61','#4ba998','#91d3a1'],floor:'#365d49',water:'#a3f0ed'},
+    {sky:['#202b53','#c58e9b'],mount:['#605c7d','#48435e'],forest:['#475576','#334a53','#20373c'],leaf:['#34584d','#56785a','#a0a672'],floor:'#39443c',water:'#a1a9db'}
+  ];
+  function edenWrap110(x,period){return ((x%period)+period)%period;}
+  function edenLeaf110(x,y,rx,ry,c,angle){ellipse(x,y,rx,ry,c,angle);}
+  function edenTree110(x,base,size,p,i){
+    g.save();g.translate(x,base);g.scale(size,size);
+    const trunk=g.createLinearGradient(-25,0,32,0);trunk.addColorStop(0,'#274237');trunk.addColorStop(.5,'#79634a');trunk.addColorStop(1,'#35483a');
+    g.fillStyle=trunk;g.beginPath();g.moveTo(-33,5);g.bezierCurveTo(-9,-62,-22,-121,-13,-213);g.lineTo(-48,-265);g.lineTo(-24,-252);g.lineTo(0,-214);g.lineTo(30,-265);g.lineTo(47,-258);g.lineTo(18,-198);g.bezierCurveTo(12,-99,22,-45,38,5);g.closePath();g.fill();
+    for(let j=0;j<5;j++){g.strokeStyle='rgba(235,207,151,.18)';g.lineWidth=2;g.beginPath();g.moveTo(-18+j*8,-16);g.quadraticCurveTo(-4+j*6,-107,-12+j*6,-195);g.stroke();}
+    for(let j=0;j<13;j++){const a=j*2.399+i*1.2,rx=36+(j%3)*9,xx=Math.cos(a)*(52+j%4*13),yy=-234+Math.sin(a)*43;ellipse(xx,yy,rx,24+j%4*5,p.leaf[j%3]);ellipse(xx-8,yy-8,rx*.68,12,'rgba(225,255,179,.12)');}
+    for(let j=0;j<3;j++){const xx=-36+j*32;g.strokeStyle=p.forest[1];g.lineWidth=3;g.beginPath();g.moveTo(xx,-221);g.quadraticCurveTo(xx+13,-170,xx-7,-121-(i+j)%3*9);g.stroke();for(let k=0;k<4;k++)edenLeaf110(xx+(k%2?5:-5),-205+k*19,8,4,p.leaf[k%3],k%2?.4:-.4);}
+    if(i%3===0)for(let j=0;j<5;j++){let xx=-64+j*27,yy=-226+Math.sin(j*2.3+i)*21;ellipse(xx,yy,6,7,'#e78d47');ellipse(xx-2,yy-2,2,2,'#ffe2a2');}
+    g.restore();
+  }
+  function edenBird110(x,y,t,s=1,color='#ffbc68'){
+    g.save();g.translate(x,y);g.scale(s,s);let flap=Math.sin(t/105);
+    poly([[-16,3],[-36,-10-14*flap],[-23,8],[-35,18],[-8,8]],'#235e5b');
+    ellipse(0,0,13,7,color);ellipse(10,-4,7,7,'#46a58b');poly([[16,-4],[25,-1],[16,2]],'#e4a54b');ellipse(12,-6,1.8,1.8,'#203747');
+    poly([[-5,0],[-20,-12-19*flap],[-7,-7],[7,2]],'#40bfa2');g.restore();
+  }
+  function edenWaterfall110(x,top,base,t,width=58){
+    // Layered cliff and flowing ribbons, with a pool and translucent spray.
+    const h=base-top;
+    poly([[x-width*1.1,base],[x-width*.98,top-12],[x+width*.87,top-12],[x+width*1.28,base]],'#526f70');
+    for(let j=0;j<6;j++)poly([[x-width*.98+(j%2)*8,top+j*h/6],[x+width*.95,top+j*h/6-5],[x+width,top+j*h/6+13],[x-width*.94,top+j*h/6+18]],j%2?'#708682':'#3b6163');
+    let grad=g.createLinearGradient(x-width/2,0,x+width/2,0);grad.addColorStop(0,'#4c9fae');grad.addColorStop(.36,'#b7f0e4');grad.addColorStop(.7,'#e1ffff');grad.addColorStop(1,'#6dbecb');rect(x-width/2,top,width,h,grad);
+    for(let j=0;j<12;j++){const yy=top+edenWrap110(t*.17+j*47,h);rect(x-width/2+4+(j*23)%(width-8),yy,2+j%3,Math.min(35,base-yy),'rgba(255,255,255,.46)');}
+    ellipse(x,base-2,width*1.65,11,'#5bb4bc');for(let j=0;j<7;j++)ellipse(x-width+j*width/3,base-7-Math.sin(t/200+j)*8,width*.27,7,'rgba(224,255,244,.48)');
+  }
+  function edenLandscape110(t,scroll=d,base=FLOOR,section=edenStage110()){
+    const p=EDEN110[section],sky=g.createLinearGradient(0,0,0,base);sky.addColorStop(0,p.sky[0]);sky.addColorStop(1,p.sky[1]);rect(0,0,W,H,sky);
+    const sunX=section===2?705:680, sunY=section===2?135:101;
+    let halo=g.createRadialGradient(sunX,sunY,8,sunX,sunY,138);halo.addColorStop(0,'#fff3b5b0');halo.addColorStop(1,'#fff4bc00');ellipse(sunX,sunY,142,139,halo);ellipse(sunX,sunY,34,34,section===2?'#e8cad1':'#fff1b1');
+    // 1: distant drifting cloud ribbons and mountain silhouettes.
+    for(let i=0;i<7;i++){let x=edenWrap110(i*188-scroll*.035+t*.009,1320)-200;ellipse(x,105+i%3*29,86,14,'rgba(237,255,236,.22)');ellipse(x+40,98+i%3*28,60,18,'rgba(237,255,236,.15)');}
+    for(let layer=0;layer<2;layer++){for(let i=0;i<7;i++){const x=edenWrap110(i*210-scroll*(layer?.13:.065),1470)-230;const peak=base-210+(i*47+layer*27)%100;poly([[x-90,base],[x+66,peak],[x+132,peak+48],[x+202,peak+13],[x+320,base]],p.mount[layer]);poly([[x+66,peak],[x+91,peak+77],[x+132,peak+48],[x+153,peak+96]],'rgba(237,250,222,.15)');}}
+    // 2: layered treeline with valley mist.
+    for(let i=0;i<20;i++){let x=edenWrap110(i*77-scroll*.20,1540)-170,yy=base-84-(i*37)%103;rect(x,yy,7,base-yy,p.forest[0]);ellipse(x,yy,39,62,p.forest[0]);ellipse(x-17,yy+18,32,37,p.forest[0]);}
+    for(let i=0;i<4;i++){let x=edenWrap110(i*360-scroll*.25,1440)-220;ellipse(x,base-28,202,30,'rgba(211,244,212,.17)');}
+    if(section!==0){for(let i=0;i<2;i++){const x=edenWrap110(i*720+350-scroll*.29,1440)-110;edenWaterfall110(x,base-235-i*28,base-28,t+i*400,section===1?72:35);}}
+    // 3: large detailed trees, leaf canopy, vines, and shaded trunks.
+    for(let i=0;i<7;i++){let x=edenWrap110(i*244-scroll*.40,1708)-200;edenTree110(x,base-12,.86+(i%3)*.19,p,i);}
+    // Diffuse rays behind the hazards.
+    if(section!==2){g.save();g.globalCompositeOperation='screen';for(let i=0;i<3;i++)poly([[sunX-28+i*23,sunY-5],[sunX-6+i*25,sunY],[sunX-220+i*93,base],[sunX-300+i*93,base]],'rgba(255,241,181,.075)');g.restore();}
+    // 4: floor vegetation and colourful flowers; all decorative objects sit behind collisions.
+    const land=g.createLinearGradient(0,base-14,0,H);land.addColorStop(0,p.floor);land.addColorStop(1,'#263d34');rect(0,base-5,W,H-base+5,land);
+    for(let i=0;i<25;i++){let x=edenWrap110(i*57-scroll*.72,1425)-125;ellipse(x,base-5,27,9,p.forest[1]);for(let k=0;k<4;k++)edenLeaf110(x+(k-1.5)*7,base-14-(k%2)*5,4,17,p.leaf[k%3],(k-1.5)*.38);if(i%3===0){ellipse(x,base-24,6,6,['#f8cc61','#e88f9c','#c6d9f7'][i%3]);ellipse(x,base-24,2,2,'#fff1b8');}}
+    rect(0,base,W,3,'rgba(232,238,161,.5)');
+    // 5: tiny moving wildlife, spores/ butterflies, and the occasional parrot.
+    for(let i=0;i<4;i++)edenBird110(edenWrap110(i*238+t*.035-scroll*.18,1100)-100,126+(i%3)*45+Math.sin(t/500+i)*8,t+i*160,.72+i%2*.14);
+    for(let i=0;i<9;i++){const x=edenWrap110(i*123+t*.022-scroll*.58,1220)-90,yy=base-50-(i*41)%146+Math.sin(t/460+i)*12,ww=3+Math.abs(Math.sin(t/90+i))*6;ellipse(x-ww*.65,yy,ww,4,i%2?'#ffd582':'#f6b6d4',-.5);ellipse(x+ww*.65,yy,ww,4,i%2?'#ffe8a2':'#e6a6f4',.5);}
+    for(let i=0;i<3;i++){const x=edenWrap110(i*430-scroll*.45,1290)-100;if(x>-40&&x<W+40){g.save();g.globalAlpha=.68;drawArkAnimal(i%2?'sheep':'lion',x,base-25,.6,t/180);g.restore();}}
+    for(let i=0;i<16;i++){const xx=edenWrap110(i*137-scroll*.5+t*.012,1180)-120,yy=base-28-(i*39)%225;ellipse(xx,yy,1.5+i%2,1.5+i%2,section===2?'#f8df9e88':'#fff5ba88');}
+  }
+  function drawEdenIntro110(t){
+    const elapsed=4.2-introRemaining,pan=elapsed*98;
+    edenLandscape110(t,pan,470,0);
+    if(elapsed<1.15){const u=clamp(elapsed/1.15,0,1);g.save();g.globalAlpha=1-u*.55;drawDove(120+u*600,160+Math.sin(u*3)*28,t,1.4);g.restore();}
+    else{const zoom=.78+clamp((elapsed-1.15)/2.1,0,1)*.62;drawEdenScene(635-pan*.42,444,t,zoom,false);}
+    const fade=g.createLinearGradient(0,0,0,H);fade.addColorStop(0,'#142c42dd');fade.addColorStop(.38,'#142c4200');fade.addColorStop(.68,'#10283300');fade.addColorStop(1,'#102833f0');rect(0,0,W,H,fade);
+    text('ADVENTURE 01',450,66,22,'#ffe5a2','center');text('GARDEN OF EDEN',450,118,47,'#fff8d4','center');text('Genesis 2–3',450,151,20,'#e7f8dc','center');
+    if(elapsed<2.45){text('Every adventure begins with a choice',450,415,29,'#fff4c3','center');text('Choose love. Choose courage.',450,450,24,'#eaffdd','center');}
+    else{text('TAP TO FLY  ·  COLLECT GOLD  ·  LOVE WINS',450,413,25,'#fff4c3','center');text('Your adventure begins!',450,449,29,'#eaffdd','center');}
+    rect(120,478,660,6,'#4d6f67');rect(120,478,660*clamp(elapsed/4.2,0,1),6,'#ffe19a');
+  }
+  function drawEdenPreview110(t){
+    const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#27375a');sky.addColorStop(1,'#719da6');rect(0,0,W,H,sky);
+    for(let i=0;i<11;i++)ellipse(edenWrap110(i*100+t*.02,1060)-80,105+(i%3)*24,99,42,'#455770');
+    if(Math.floor(t/180)%12===0)poly([[710,95],[688,161],[715,155],[674,238],[738,148],[709,152]],'#fff3b6');
+    rect(0,339,W,171,'#367d9c');
+    for(let i=0;i<25;i++)ellipse(edenWrap110(i*53-t*.08,1100)-100,350+i%5*29,33,3,'#98ddde');
+    g.save();g.translate(450+Math.sin(t/600)*15,350+Math.sin(t/220)*5);g.rotate(Math.sin(t/530)*.03);g.scale(2.05,2.05);poly([[-112,-15],[115,-15],[82,37],[-72,37]],'#835333');poly([[-111,-12],[112,-12],[101,0],[-105,0]],'#d3a15b');rect(-64,-65,123,50,'#ae7748');poly([[-78,-66],[-7,-104],[72,-66]],'#58483b');for(let i=0;i<4;i++)rect(-53+i*31,-53,18,23,'#574a3d');rect(-12,-106,3,19,'#d8b97b');poly([[-9,-106],[22,-97],[-9,-90]],'#f4e5b4');g.restore();
+    for(let i=0;i<36;i++){let xx=edenWrap110(i*83+t*.05,1000)-20,yy=edenWrap110(i*43+t*.26,510);poly([[xx,yy],[xx-6,yy+14],[xx-4,yy+15],[xx+2,yy]],'#b1d7e3aa');}
+    rect(0,0,W,90,'#1b2d47dd');text('NEXT ADVENTURE',450,34,24,'#ffe7ac','center');text('NOAH’S ARK · THE GREAT FLOOD',450,70,35,'#fff','center');
+    rect(0,449,W,61,'#1b2d47dd');text('Survive the storm. Discover the promise.',450,488,26,'#fff3cf','center');
+  }
   function bibleLandscape(t,still=false,ground=FLOOR){
+    if(level===1){edenLandscape110(t,still?0:d,ground,mode==='ready'?0:edenStage110());return;}
     const th=bibleChapter(),st=th.style,scroll=still?0:d;
     if(level===18){drawEnochLandscape(t,scroll,ground);return;}
     const sky=g.createLinearGradient(0,0,0,ground);sky.addColorStop(0,th.sky[0]);sky.addColorStop(1,th.sky[1]);rect(0,0,W,H,sky);
@@ -6072,6 +6277,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     }
     if(isPickup(a)){
       const icon={dust:'✦',adults:'♥',family:'✚',boy:'◆',tithings:'£',political:'⚡',exorcism:'✦',bentOfficer:'✓',holyWater:'≈',minigun:'✷',baptism:'♥',turbo:'⚡'}[a.type]||'✦';
+      if(level===1){const glow=g.createRadialGradient(cx,cy,5,cx,cy,Math.min(w,h)*.85);glow.addColorStop(0,'#ffed9cb0');glow.addColorStop(1,'#ffd27500');ellipse(cx,cy,w*.85,h*.85,glow);for(let i=0;i<3;i++)starArt(cx+Math.cos(t/400+i*2.1)*w*.49,cy+Math.sin(t/400+i*2.1)*h*.49,4,'#fff2ba');}
       ellipse(cx,cy,Math.min(w,h)*.44,Math.min(w,h)*.44,'#246b54');ellipse(cx,cy,Math.min(w,h)*.34,Math.min(w,h)*.34,'#e5c478');ellipse(cx,cy,Math.min(w,h)*.26,Math.min(w,h)*.26,'#fff1b0');
       const name=themedPickupName(a.type)||'';
       if(/staff|rod|crook|branch/i.test(name)){rect(cx-3,cy-19,6,35,'#8b6546');ellipse(cx+4,cy-15,7,6,'#d8b66d');}
@@ -6083,7 +6289,13 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       else if(/scroll|cloth|cord/i.test(name)){rect(cx-13,cy-11,26,22,'#e4c898');rect(cx-15,cy-14,4,28,'#9a6543');rect(cx+11,cy-14,4,28,'#9a6543');}
       else text(icon,cx,cy+7,24,'#406949','center');
     }else if(a.type==='station'){
-      if(st==='garden'){for(let i=0;i<5;i++)ellipse(x+i*w/4,cy+Math.sin(i)*h*.20,w*.19,h*.35,'#4f6b40');for(let i=0;i<5;i++)poly([[x+i*w/5,yy+15],[x+i*w/5+9,yy],[x+i*w/5+17,yy+18]],'#c9a466');}
+      if(st==='garden'){
+        g.save();g.beginPath();g.rect(x,yy,w,h);g.clip();
+        rect(x,yy,w,h,'#38493b');
+        for(let i=0;i<10;i++){const xx=x+(i%5)*w/4,ry=yy+h*(.24+Math.floor(i/5)*.48);ellipse(xx,ry,w*.18,h*.25,i%2?'#50734a':'#264e39');ellipse(xx-4,ry-4,w*.12,h*.12,'#6c9050');}
+        for(let i=0;i<5;i++){g.strokeStyle='#bd8652';g.lineWidth=3;g.beginPath();g.moveTo(x+i*w/5,yy+h);g.quadraticCurveTo(x+(i+1)*w/5,cy,x+i*w/5+8,yy);g.stroke();for(let j=0;j<3;j++){const xx=x+i*w/5+8,yyy=yy+10+j*h/3;poly([[xx-5,yyy+8],[xx+5,yyy-9],[xx+12,yyy+10]],'#e6bd77');}}
+        g.restore();
+      }
       else if(['flood','ocean','sea'].includes(st)){poly([[x,yy+h],[x+w*.12,yy+h*.18],[x+w*.35,yy],[x+w*.64,yy+h*.28],[x+w*.85,yy+h*.06],[x+w,yy+h]],'#778e8b');for(let i=0;i<4;i++)ellipse(x+w*.18+i*w*.20,yy+h-8,w*.16,4,'#b1dfdb');}
       else{rect(x,yy+9,w,h-9,'#a58665');for(let i=0;i<4;i++){rect(x+i*w*.25,yy,w*.17,13,'#d7bb8a');for(let j=1;j<5;j++)rect(x+i*w*.25,yy+j*h/5,w*.25,2,'#6f5748');}rect(cx-w*.14,cy,w*.28,h*.5,'#59443d');for(let i=0;i<3;i++){rect(x+5,yy+22+i*h*.24,3,h*.10,'#d9b795');rect(x+w-8,yy+22+i*h*.24,3,h*.10,'#d9b795');}ellipse(cx,cy,w*.14,Math.min(14,h*.11),'#59443d');}
     }else if(a.type==='car'){
@@ -6240,6 +6452,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     g.restore();
   }
   function drawStoryBlessing(t){
+    if(level===1&&mode==='blessing'&&blessingTime>=3.05){drawEdenPreview110(t);return;}
     const changed=blessingTime>=BLESS_TOUCH;
     if(level===33){gospelBackdrop({cfg:gospelStories[24],calm:true},t);rect(0,456,W,H-456,'#297c99');}else if(gospelLevel(level)){gospelBackdrop({cfg:gospelStories[level],calm:true},t);rect(0,456,W,H-456,gospelStories[level].ground);}else if(bibleChapter())bibleLandscape(t,true,456);else fantasyLandscape(t,true);
     if(storyWaterLevel())arkLandscape(t,true,true,456);
@@ -7967,12 +8180,13 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   function drawSecretRoute(r,t){
     const x=r.x-d,end=x+r.w;if(end<-80||x>W+100)return;
     const col=r.completed?'#83af91':'#f6d57b',mid=(r.top+r.bottom)/2;
+    if(r.waterfall110){edenWaterfall110(x+34,r.top-16,r.bottom,t,62);}
     g.save();g.globalAlpha=r.used?.26:.18;rect(x,r.top,r.w,r.bottom-r.top,'#62cece');g.restore();
     for(const yy of [r.top,r.bottom]){g.save();g.strokeStyle=col;g.lineWidth=4;g.setLineDash([14,10]);g.beginPath();g.moveTo(x,yy);g.lineTo(end,yy);g.stroke();g.setLineDash([]);g.restore();}
     if(x>=-80&&x<W+50){
       ellipse(x,mid,16,44,'#134e51');ellipse(x,mid,10,35,'#a0f9dd');text('➜',x,mid+8,26,'#24565c','center');
       const bx=clamp(x-100,6,W-210),by=clamp(r.top+8,TOP+5,FLOOR-55);
-      rect(bx,by,204,45,'#183f47');text(r.used?'ROUTE FOUND':'SECRET ROUTE ✦',bx+102,by+18,15,'#ffe39a','center');text(r.top>200?'Stay low · skip ≤2s':'Fly high · skip ≤2s',bx+102,by+35,12,'#c7ffea','center');
+      rect(bx,by,204,45,'#183f47');text(r.used?'ROUTE FOUND':r.waterfall110?'WATERFALL SECRET ✦':'SECRET ROUTE ✦',bx+102,by+18,15,'#ffe39a','center');text(r.waterfall110?'Fly through · +£5,000':r.top>200?'Stay low · skip ≤2s':'Fly high · skip ≤2s',bx+102,by+35,12,'#c7ffea','center');
     }
     for(let i=110;i<r.w-70;i+=170){text('✦',x+i,mid+Math.sin(t/150+i)*8,22,col,'center');}
     if(activeSecret===r){rect(16,105,190,25,'#16494a');text('SECRET SHORTCUT ACTIVE',111,123,12,'#fff','center');}
@@ -8248,7 +8462,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       ellipse(p.x-3,p.y-3,p.r*.52,p.r*.52,'#fff1bb');
     }
     for(const p of shots)drawShot(p);
-    for(const p of effects){g.globalAlpha=Math.min(1,p.life*3);ellipse(p.x,p.y,3,3,p.color);}g.globalAlpha=1;
+    for(const p of effects){g.globalAlpha=Math.min(1,p.life*3);if(level===1&&p.color==='#ed82b6')positiveArt('heart',p.x,p.y,.24);else if(level===1&&p.color==='#fff1a0')starArt(p.x,p.y,5,p.color);else ellipse(p.x,p.y,3,3,p.color);}g.globalAlpha=1;
     if(horseActive()){rect(bossHorseLedge.x,bossHorseLedge.y,bossHorseLedge.w,14,'#81684e');rect(bossHorseLedge.x,bossHorseLedge.y,bossHorseLedge.w,5,'#edd6a1');text('JUMP PLATFORM',bossHorseLedge.x+bossHorseLedge.w/2,bossHorseLedge.y+29,12,'#f4d7b2','center');}
     vicar(t);drawHalo86(activeLoop?.screenX??PX,y-topExtent()-8,Math.min(48,halfWidth()));if(shieldCharges>0||shieldFlashTime>0)drawPlayerShield(t);drawWeaponBank();drawWaterFlights();for(const a of bossPickups){if(waterRide())drawArkPlatform(a,a.x,t);pickupBeacon(a,a.x,t);pickup(a,a.x,t);itemMarker(a,a.x);}drawPickupLabels(bossPickups,0);drawLove();if(arkActive()&&!sermonActive())drawArkRain(t);drawUpgradeNotice();
     
@@ -8292,6 +8506,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(level===FINAL_QUIZ){rect(0,0,W,H,'#203747');text('BIBLE KNOWLEDGE & RESPECT',450,55,26,'#ffe6ad','center');for(let i=0;i<16;i++)starArt((i*137)%W,90+(i*79)%380,8,'#718f97');return;}
     if(mode==='intro'&&adventure98){drawAdventure98(t);return;}
     if(mode==='intro'){
+      if(level===1){drawEdenIntro110(t);return;}
       const th=storyChapter(),sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,th.sky[0]);sky.addColorStop(1,th.sky[1]);rect(0,0,W,H,sky);
       if(level===34){drawWorkshopIntro86(t);return;}
       if(level===4&&runCourse?.cfg.plagues){drawPlagueIntro(t);return;}
@@ -8363,7 +8578,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       g.strokeStyle='#e75924';g.lineWidth=5;g.beginPath();g.arc(x,b.y,r,0,Math.PI*2);g.stroke();g.restore();
       text('BOOM!',x,b.y-r*.5,23,'#812e29','center');
     }
-    for(const p of effects){g.globalAlpha=Math.min(1,p.life*3);ellipse(p.x,p.y,3,3,p.color);}g.globalAlpha=1;
+    for(const p of effects){g.globalAlpha=Math.min(1,p.life*3);if(level===1&&p.color==='#ed82b6')positiveArt('heart',p.x,p.y,.24);else if(level===1&&p.color==='#fff1a0')starArt(p.x,p.y,5,p.color);else ellipse(p.x,p.y,3,3,p.color);}g.globalAlpha=1;
     vicar(t);drawHalo86(activeLoop?.screenX??PX,y-topExtent()-8,Math.min(48,halfWidth()));if(shieldCharges>0||shieldFlashTime>0)drawPlayerShield(t);drawWeaponBank();for(const b of bolts)drawBolt(b);drawWaterFlights();drawPickupLabels();drawLove();if(arkActive())drawArkRain(t);drawUpgradeNotice();
     rect(0,0,W,TOP,'#f6f9fc');text('LEVEL '+levelNumber(),16,24,15);text((chapter()?'Magic vials: ':'Holy water: ')+holyWater,310,19,15,'#175b96');if(miniTime>0)text('FLOWERS + '+Math.ceil(miniTime)+'s',475,19,16,'#993a61','center');text('♥ '+lives+'/5',16,49,22,lives<=2?'#bf443c':'#344e6b');text(money(cash),118,49,20,'#226843');
     text(chapterName(),W-15,23,12,'#203047','right');
@@ -8378,15 +8593,19 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       if(deadly){rect(292,138,316,10,'#594957');rect(292,138,316*clamp(1-wallTime/2,0,1),10,'#f1ac55');text(Math.max(0,2-wallTime).toFixed(1)+'s',635,148,15,'#fff','left');}
       else text('Fly through the open space',450,148,13,'#d9ebdf','center');
     }
+    if(level===1){const sec=['GARDEN OF LIFE','HIDDEN WATERFALL','FORBIDDEN GROVE'][edenStage110()];rect(0,FLOOR+2,W,H-FLOOR-2,'#263d34');text(sec+'  ·  '+Math.min(100,Math.round(d/goal*100))+'%',450,500,16,'#fbe7ac','center');if(edenRewardFlash110>0){g.save();g.globalAlpha=edenRewardFlash110*.20;rect(0,TOP,W,FLOOR-TOP,'#ffeebb');g.restore();}}
     if(shortcutTime>0){rect(185,106,530,38,'#16494a');text(shortcutText,450,130,18,'#fff4bf','center');}
     if(venomTime>0){rect(315,FLOOR+3,270,23,'#305f3e');text('SNAKE BITE · SHAKY FLIGHT '+Math.ceil(venomTime)+'s',450,FLOOR+19,13,'#fff5ce','center');}
     if(noticeTime>0){rect(250,71,440,31,'#fff');text(notice,470,91,14,'#203047','center');}
     if(mode!=='play'){
-      rect(0,0,W,H,'rgba(20,38,59,.67)');
+      if(mode==='ready'&&level===1){
+        const veil=g.createLinearGradient(0,112,0,344);veil.addColorStop(0,'#142c4200');veil.addColorStop(.23,'#142c42d9');veil.addColorStop(.78,'#142c42d9');veil.addColorStop(1,'#142c4200');rect(0,112,W,232,veil);
+      }else rect(0,0,W,H,'rgba(20,38,59,.67)');
       const title=mode==='ready'?('LEVEL '+levelNumber()+' · '+storyName(level).toUpperCase()):mode==='won'?'HALLELUJAH!':mode==='lost'?(notice.startsWith('Instant death')?'FATAL COLLISION!':notice.startsWith('Trapped')?'TRAPPED!':'OUT OF LIVES'):'PAUSED';
       text(title,W/2,211,Math.min(44,660/Math.max(1,title.length)*1.5),'white','center');
       text(mode==='ready'?(touchMode?'Tap anywhere to begin':'Press SPACE or tap to begin'):mode==='won'?'Story completed! SPACE or tap for the next level':mode==='lost'?'SPACE or tap to retry level '+level:'Press P or tap to resume',W/2,256,20,'white','center');
-      if(mode==='ready')text(waterRide()?'Tap to leap over islands · automatic weapons':chariotActive()?'Tap to fly · chariot weapons auto-fire':finalRide()?'Tap to fly · automatic weapons':horseActive()?'Tap or SPACE to jump from ground, roofs and ramps':touchMode?'Tap to flap · automatic weapons':'Shorter levels · 64+ seconds on foot · vehicles 20% faster · 5 lives max',W/2,290,16,'#e2edf8','center');
+      if(mode==='ready'&&level===1)text('TAP TO FLY · COLLECT GOLD · UNLOCK VEHICLES',W/2,290,22,'#ffe4a4','center');
+      else if(mode==='ready')text(waterRide()?'Tap to leap over islands · automatic weapons':chariotActive()?'Tap to fly · chariot weapons auto-fire':finalRide()?'Tap to fly · automatic weapons':horseActive()?'Tap or SPACE to jump from ground, roofs and ramps':touchMode?'Tap to flap · automatic weapons':'Shorter levels · 64+ seconds on foot · vehicles 20% faster · 5 lives max',W/2,290,16,'#e2edf8','center');
     }
   }
   function frame(t){
@@ -8809,6 +9028,10 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     function effect(kind, duration) {
       if (!ac || !enabled || ac.state!=='running') return;
       const t=ac.currentTime;
+      if(kind==='edenDiscovery110'){notes([72,76,81,84],.085,'triangle',.16);return;}
+      if(kind==='edenEngine110'){tone(65,145,.6,.16,'sawtooth');tone(130,56,.48,.13,'triangle',t+.25,fx);notes([60,67,72],.12,'triangle',.13);return;}
+      if(kind==='edenNature110'){hiss(.55,.033,t,fx,1050);tone(1420,2030,.11,.036,'sine',t+.04,fx);tone(1900,1170,.16,.032,'sine',t+.21,fx);return;}
+      if(kind==='edenWater110'){hiss(.85,.053,t,fx,550);return;}
       if(kind==='jump107'){if(!playJump107(t))tone(230,590,.115,.075,'sine');return;}
       if(kind==='eagleCall105'){eagleCry105(t);return;}
       if(['warCry106','battleCrowd106','battleVictory106','wilhelm106','slash106','swordJingle106','fall106'].includes(kind)){
@@ -9216,14 +9439,20 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       src.onended=()=>{if(song105===current){song105=null;songIndex105=(songIndex105+1)%3;songOffset105=0;}};
       src.start(start,offset);if(offset===0)effect('djScratch105');
     }
+    let edenAudioIntro110=false,edenNextNature110=0;
     function musicTick() {
       if(!ac||ac.state!=='running')return;
+      const edenIntro=level===1&&mode==='intro';
+      if(edenIntro&&!edenAudioIntro110&&enabled){edenAudioIntro110=true;sinaiVoice('Choose love. Choose courage. Your adventure begins.');}
+      if(!edenIntro&&edenAudioIntro110){edenAudioIntro110=false;if(window.speechSynthesis)try{window.speechSynthesis.cancel();}catch(_){}}
+      if(level===1&&mode==='play'&&!boss&&!storyAim&&enabled&&ac.currentTime>=edenNextNature110){edenNextNature110=ac.currentTime+3.8+Math.random()*2;effect(edenStage110()===1?'edenWater110':'edenNature110');}
+
       const stage=level===34?10:level===33?24:level,fantasy=fantasyScores[stage],modern=stage!==1&&!fantasy?modernScoreFor(stage):null;
       eagleEntry105();battleCue106();
-      const desiredBattle=battleTrack106();
+      const desiredBattle=edenIntro?'cinematic':battleTrack106();
       const actualBattle=desiredBattle&&battleBuffers106.tracks[desiredBattle]?desiredBattle:null;
       const recorded=!actualBattle&&vehicle>0&&ridingMain105()&&(customRide()||lowriderActive())&&customBuffers105.tracks.some(Boolean);
-      const upbeat=!desiredBattle&&!recorded?upbeatTrack108():null;
+      const upbeat=!desiredBattle&&!recorded?(level===1&&vehicle===0?'happy108':upbeatTrack108()):null;
       const battleTrack=actualBattle||(upbeat&&battleBuffers106.tracks[upbeat]?upbeat:null);
       const changed=stage!==lastMusicStage||vehicle!==lastMusicVehicle||rotationFor(upgradeEarnings)!==lastMusicRotation||recorded!==lastRecorded105||battleTrack!==lastBattleTrack106;
       if(changed){
@@ -9237,8 +9466,8 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
         lastMusicStage=stage;lastMusicVehicle=vehicle;lastMusicRotation=rotationFor(upgradeEarnings);activeVehicleScore=vehicle&&!gospelLevel(stage)?vehicleScoreFor(stage,vehicle):null;
         step=0;next=ac.currentTime+.035;
       }
-      const gain=battleTrack?(battleTrack===upbeat?.37:.43):recorded?.52:activeVehicleScore?(activeVehicleScore.genre==='Heavy metal'?.36:.32):fantasy?.40:modern?.31:.22;
-      const shouldPlay=enabled&&mode==='play';
+      const gain=battleTrack?(edenIntro?.27:battleTrack===upbeat?.37:.43):recorded?.52:activeVehicleScore?(activeVehicleScore.genre==='Heavy metal'?.36:.32):fantasy?.40:modern?.31:.22;
+      const shouldPlay=enabled&&(mode==='play'||edenIntro);
       if(shouldPlay!==playing||changed){
         playing=shouldPlay;
         music.gain.setTargetAtTime(playing?gain:0,ac.currentTime,.045);
