@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V111 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V112 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
 html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
@@ -269,6 +269,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
 #flappy-vicar-v10 .sinai-controls109 button{min-width:0;min-height:44px;padding:6px 3px!important;font:700 14px system-ui;color:#fff;background:#46596b;border:1px solid #c1d1db;border-radius:7px;touch-action:manipulation}
 #flappy-vicar-v10 .sinai-controls109 [data-sinai109="drop"]{background:#f1d184;color:#26374a;border:2px solid #fff1b9}
 #flappy-vicar-v10 .sinai-controls109 button:focus-visible{outline:3px solid #fff1b9;outline-offset:2px}
+[data-noah-skip112][hidden]{display:none!important}
 </style></head><body style="margin:0;padding:6px;padding:6px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));background:#f0f4f8">
 <div id="flappy-vicar-v10" style="font-family:system-ui,sans-serif;text-align:center;color:#203047">
   <div class="play-frame">
@@ -276,6 +277,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   <div class="main-controls" aria-label="Game controls">
     <button data-action="flap" type="button">FLAP ↑</button>
     <button data-action="start" type="button" style="background:#203047;color:white;border:0;border-radius:8px;padding:11px 22px;cursor:pointer;font:inherit">Start / restart level</button>
+    <button data-noah-skip112 type="button" hidden style="background:#295b62;color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer">Skip fishing bonus</button>
     <button data-action="pause" type="button" style="background:#e5eaf1;color:#203047;border:0;border-radius:8px;padding:11px 22px;cursor:pointer;font:inherit">Pause</button>
   </div>
   <div class="score-strip" aria-label="Score and upgrade progress"><span data-test-mode hidden>TEST MODE · Not saved</span><span>Level score <strong data-level-score>0</strong></span><span>Total points <strong data-total-score>0</strong></span><span class="vehicle-progress"><button class="vehicle-info-button" type="button" data-vehicle-info aria-controls="vehicle-details-v95" aria-expanded="false"><strong data-vehicle-name>On foot</strong><span data-vehicle-info-icon aria-hidden="true">ⓘ</span></button> · <span data-next-upgrade>£12,500 to Car</span></span><span data-maths-inventory hidden style="color:#ffe6a0;font-weight:800"></span><span data-fire-rate></span><span data-shield-count hidden></span><span hidden data-baptism-count></span><span hidden data-turbo-count></span><span style="display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap"><span style="font-weight:800;color:#a9ffd0">✚ COLLECT</span><span style="font-weight:800;color:#ffc3e0">♥ LIFE</span><span style="font-weight:800;color:#ffb2a9">▲ AVOID</span></span></div>
@@ -294,7 +296,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   </div>
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V111…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V112…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
@@ -355,7 +357,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     <p>Top 10 runs on this browser. Scores save automatically; retrying a level does not create another entry.</p>
     <button type="button" data-action="new-run">Start new run from level 1</button>
   </details>
-  <p class="rules" style="font-size:13px;margin:4px 0">Tap the large ? beside selected story obstacles and special power-ups to pause and read. Land on smaller obstacles to squash them with love, or ride across solid roofs. Samson has a first-person Sword of Peace challenge: time the moving green zone, unlock the giant Radiant Blade after three guards, then push the two temple pillars by hand (Judges 16:23–30). The sword is fictional gameplay. Journey to Bethlehem, Feeding the Five Thousand and Palm Sunday have three-lane road runs: tap left or right of the player, use the mouse buttons, or press the left/right arrow keys. Several repeated boss fights have been replaced with direct story completion. Tap outside or Back to game to resume. Tap to skip an intro. One optional random maths power-up question appears during gameplay per level. Use Questions: On/Off above the screen to turn quiz questions off or back on. Story summaries and interactive challenges remain. Vehicle upgrades: every £12,500 of earnings; Gunship, Spitfire and Great Eagle last £25,000 each. Jonah’s Great Fish lasts £37,500, three times the standard upgrade window. Two new Bible-inspired mounts: Balaam’s Donkey and Caravan Camel. After the eagle, the custom vehicle rotation repeats with hip-hop, bigger wheels and automatic spears. No cash is spent on upgrades. Levels 1–28 follow the Western Bible, ordered by biblical book and Gospel narrative. Level 29 is a review quiz with 20 Bible and 4 healthy-relationship questions. Levels 30–31 explore 1 Enoch and Jubilees, canonical in the Ethiopian Orthodox tradition but not in most Western Bibles. Optional levels 32–34 are fantasy bonus adventures and are not Bible related. Jonathan’s Secret Signal and the Battle of Jericho feature original maths challenges: set angle and power, observe gravity and wind, and reach distant flags with five different projectiles and symbol-coated falling debris, then practise trumpet signals at Jericho or arrow signals with Jonathan using two timed aiming taps. These target challenges are invented, not events in the Bible. These challenges are fictional arcade games. Four attempts per target; close shots earn money and points, and misses have no penalty. The third vehicle upgrade at £37,500 is a hydraulic lowrider; it lasts £37,500 of earnings (until £75,000 on the first rotation). Water vehicle upgrades are reserved for Noah, Jonah and Paul’s shipwreck; the new calming-the-storm story uses its own fishing boat; all other courses use land or flying vehicles. The vehicle rides, companion love weapons and shields, extra fighting moves and arcade hazards are fictional gameplay, not events described in the Bible. Each stage offers one maths power-up question, with a rotating reward: a one-hit halo, three love bazooka shots, or £10,000 plus 2,000 points. Rewards carry to eligible action stages. The Nazareth workshop is a fictional carpentry activity inspired by Mark 6:3; use hand tools to make a stool, door and yoke. The Walking on Water chapter uses a 12-step balance challenge inspired by Matthew 14. The Bethlehem Star Run is an original fast olive-grove course; double tap to queue a downhill roll. High ledges offer optional £10,000 treasure chests. The Noah, Jonah and Paul water levels include fictional arcade interludes: automatic high water slides and waterfalls, fishing and speedboat rides. Noah’s Ark launches love hearts, peace symbols, smiling missiles and forgiveness torpedoes. Escape runs and reaction tests are fictional challenges inspired by the stories; the historical narrative does not contain these minigames. David vs Goliath: align the arrow, then tap quickly in the green zone for stronger combos. The Ascension is an eagle-only flight. Another level follows Elijah through a raven, a fiery chariot and a whirlwind. Both flights automatically fire love, peace and joy at symbolic flying foes; dodge red enemy shots and stone gates. Pentecost is a one-way jumping adventure with tunnels, walls, ramps and a skateboard at halfway. Tap in the air to perform tricks and land for bonus points. All regular platform stages feature extra routes. Complete the Western Bible quiz, then explore the Ethiopian stories and choose optional fantasy levels. Older leaderboard scores keep their original level numbers.</p>
+  <p class="rules" style="font-size:13px;margin:4px 0">Tap the large ? beside selected story obstacles and special power-ups to pause and read. Land on smaller obstacles to squash them with love, or ride across solid roofs. Samson has a first-person Sword of Peace challenge: time the moving green zone, unlock the giant Radiant Blade after three guards, then push the two temple pillars by hand (Judges 16:23–30). The sword is fictional gameplay. Journey to Bethlehem, Feeding the Five Thousand and Palm Sunday have three-lane road runs: tap left or right of the player, use the mouse buttons, or press the left/right arrow keys. Several repeated boss fights have been replaced with direct story completion. Tap outside or Back to game to resume. Tap to skip an intro. One optional random maths power-up question appears during gameplay per level. Use Questions: On/Off above the screen to turn quiz questions off or back on. Story summaries and interactive challenges remain. Vehicle upgrades: every £12,500 of earnings; Gunship, Spitfire and Great Eagle last £25,000 each. Jonah’s Great Fish lasts £37,500, three times the standard upgrade window. Two new Bible-inspired mounts: Balaam’s Donkey and Caravan Camel. After the eagle, the custom vehicle rotation repeats with hip-hop, bigger wheels and automatic spears. No cash is spent on upgrades. Levels 1–28 follow the Western Bible, ordered by biblical book and Gospel narrative. Level 29 is a review quiz with 20 Bible and 4 healthy-relationship questions. Levels 30–31 explore 1 Enoch and Jubilees, canonical in the Ethiopian Orthodox tradition but not in most Western Bibles. Optional levels 32–34 are fantasy bonus adventures and are not Bible related. Jonathan’s Secret Signal and the Battle of Jericho feature original maths challenges: set angle and power, observe gravity and wind, and reach distant flags with five different projectiles and symbol-coated falling debris, then practise trumpet signals at Jericho or arrow signals with Jonathan using two timed aiming taps. These target challenges are invented, not events in the Bible. These challenges are fictional arcade games. Four attempts per target; close shots earn money and points, and misses have no penalty. The third vehicle upgrade at £37,500 is a hydraulic lowrider; it lasts £37,500 of earnings (until £75,000 on the first rotation). Water vehicle upgrades are reserved for Noah, Jonah and Paul’s shipwreck; the new calming-the-storm story uses its own fishing boat; all other courses use land or flying vehicles. The vehicle rides, companion love weapons and shields, extra fighting moves and arcade hazards are fictional gameplay, not events described in the Bible. Each stage offers one maths power-up question, with a rotating reward: a one-hit halo, three love bazooka shots, or £10,000 plus 2,000 points. Rewards carry to eligible action stages. The Nazareth workshop is a fictional carpentry activity inspired by Mark 6:3; use hand tools to make a stool, door and yoke. The Walking on Water chapter uses a 12-step balance challenge inspired by Matthew 14. The Bethlehem Star Run is an original fast olive-grove course; double tap to queue a downhill roll. High ledges offer optional £10,000 treasure chests. Noah’s Ark starts with a timed animal-and-food gathering challenge, then a storm, optional fishing, and a dove flight with golden rings. The rings, love weapons, slides and fishing are fictional gameplay, not biblical events. The Noah, Jonah and Paul water levels include fictional arcade interludes: automatic high water slides and waterfalls, fishing and speedboat rides. Noah’s Ark launches love hearts, peace symbols, smiling missiles and forgiveness torpedoes. Escape runs and reaction tests are fictional challenges inspired by the stories; the historical narrative does not contain these minigames. David vs Goliath: align the arrow, then tap quickly in the green zone for stronger combos. The Ascension is an eagle-only flight. Another level follows Elijah through a raven, a fiery chariot and a whirlwind. Both flights automatically fire love, peace and joy at symbolic flying foes; dodge red enemy shots and stone gates. Pentecost is a one-way jumping adventure with tunnels, walls, ramps and a skateboard at halfway. Tap in the air to perform tricks and land for bonus points. All regular platform stages feature extra routes. Complete the Western Bible quiz, then explore the Ethiopian stories and choose optional fantasy levels. Older leaderboard scores keep their original level numbers.</p>
   <p class="rules" style="font-size:13px">Platform levels: jump through raised city tunnels, gather growth mushrooms and golden feathers, defeat symbolic Anger and other negative feelings with love, and collect 10-second invincibility stars, ride the skateboard from halfway through Pentecost and perform automatic ramp tricks. Speed runs include full loops and a three-burst jetpack unlocked halfway. Descending Watchers, giants and falling Sinai rocks are symbolic arcade challenges, not literal story events.</p>
   <p style="font-size:12px;margin:6px 0">Chapters 18–19: Ethiopian Orthodox Bible tradition (1 Enoch and Jubilees). These books are not in most Western Bibles. <a href="https://academic.oup.com/book/57955/chapter-abstract/475817665" target="_blank" rel="noopener">About these books (Oxford Academic)</a>.</p>
   <p class="desktop-instructions" style="font-size:14px;margin:12px 0 6px">SPACE / tap to flap or jump • Double tap for vehicle tricks • Auto weapons • F: Love Bomb • P: pause</p>
@@ -378,7 +380,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V111: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V112: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -395,7 +397,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V111: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V112: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -781,7 +783,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(customRide())fantasyEarnings=null;
     if(level===2&&noahStartTier!==null&&d>=currentSpeed()*10&&noahStartTier!==ownedModern)noahStartTier=null;
     const preferred=(ownedModern>=14&&ownedModern!==26)?ownedModern:fantasyEarnings!==null?fantasyTierFor(fantasyEarnings):ownedModern;
-    const next=level===5&&runCourse?.cfg.exodus?(runCourse.car?1:0):level===2&&noahStartTier!==null?14:contextVehicle(preferred);
+    const next=level===5&&runCourse?.cfg.exodus?(runCourse.car?1:0):level===2?14:contextVehicle(preferred);
     if(weaponTier()>oldWeapon||(chariotActive()&&chariotTier()>oldChariot)){weaponNoticeTime=3.2;soundEffect('buy');}
     if((next!==vehicle||oldRotation!==rotationFor(upgradeEarnings))&&testRun?.lockedVehicle==null&&!runCourse?.cfg.exodus&&!runCourse?.cfg.gospel){
       vehicle=next;tapTimes=[];stuntAnim=0;stuntPending=0;stuntLock=0;ramStreak=0;carArmor=vehicle===1||vehicle===2||vehicle===26?2:0;
@@ -798,7 +800,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     return vehicle!==before||oldRotation!==rotationFor(upgradeEarnings)?upgradeNotice:'';
   }
   let boss=null,goliath=null,storyAim=null,runCourse=null,eagleCourse=null,mathCourse=null,sinaiCourse=null;
-  let specialCourse=null,waterEvents=[],waterTrack=null,speedBoat=false,adventure98=null,obstacleRide98=null;
+  let specialCourse=null,waterEvents=[],waterTrack=null,speedBoat=false,adventure98=null,obstacleRide98=null,noahStageSeen112=-1,noahPulse112=0;
   const AIM_SWEEP_RATE=1.875;
   let score=0,levelScore=0,obstaclesShot=0,pickupsCollected=0,quizBonus=0;
   let loveCooldown=0,loveBombs=[],loveBursts=[],loveQueue=0,loveQueueTimer=0,loveQueueVehicle=0,loveThrowTime=0,bossPickups=[],lastTankTap=-1000;
@@ -1344,7 +1346,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   function maybeMathInterlude89(dt){
     mathPlayTime89+=dt;if(mathSlot89>=1)return false;
     if(mathCourse&&(mathCourse.finale||mathCourse.flight||mathCourse.wait>0||mathCourse.dart&&mathCourse.dart.phase!=='x'))return false;
-    if(waterTrack)return false;
+    if(waterTrack||level===2&&specialCourse)return false;
     // Avoid stopping halfway through a tool strike or reaction signal.
     if(runCourse?.workshop&&['materials','work','strike','result'].includes(runCourse.workshop.phase))return false;
     if(specialCourse?.kind==='reaction'&&specialCourse.phase==='signal')return false;
@@ -1588,7 +1590,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
 
     if(!retry){mathSlot89=0;mathPlayTime89=0;mathLastQuestion89=-99;}mathResume89=null;bazookaReload=0;if(!keep){mathHalo=0;bazookaAmmo=0;}
     if(sinaiCourse&&window.speechSynthesis)try{window.speechSynthesis.cancel();}catch(_){}
-    specialCourse=null;waterEvents=[];waterTrack=null;speedBoat=false;adventure98=null;obstacleRide98=null;
+    specialCourse=null;waterEvents=[];waterTrack=null;speedBoat=false;adventure98=null;obstacleRide98=null;noahStageSeen112=-1;noahPulse112=0;
     spearCooldown=0;
     noahStartTier=level===2?modernTierFor(upgradeEarnings):null;
     vehicle=level===2?14:level===27?24:level===5||gospelLevel(level)?0:contextVehicle(testRun?.lockedVehicle??(fantasyEarnings!==null?fantasyTierFor(fantasyEarnings):modernTierFor(upgradeEarnings)));
@@ -1621,7 +1623,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       levelCheckpoint={level,cash,score,exorcism,holyWater,venomTime,baptismCharges,turboCharges};
       startFinalQuiz();return;
     }
-    goal=level===1?18100:CHALLENGE*.85*levelSpeed()*(75+Math.min(level-1,8)*7);
+    goal=level===1?18100:level===2?22400:CHALLENGE*.85*levelSpeed()*(75+Math.min(level-1,8)*7);
     if(level===1&&retry){edenRewards110.delete(0);edenRewards110.delete(1);}
     let count=0,firstObstacle=650;
     // Generate an extra fire-jump track for the bikes. The reserve is also generated later
@@ -1833,7 +1835,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
         }else if(a.type==='dust'||a.type==='tithings'){a.special=level===18?'visionStar':'scroll';a.y=TOP+7;a.fallSpeed=64;}
       }
     }
-    if(waterRide()&&!sermonActive()){floodArkCourse();prepareWaterTracks();}
+    if(level===2)prepareNoahCourse112();else if(waterRide()&&!sermonActive()){floodArkCourse();prepareWaterTracks();}
     mode='ready';prepareArena();if(level===3&&testRun?.stage!=='course')beginGoliath(true);if(level===11)beginStoryAim(true);if(level===14||level===22)prepareEagleCourse();if(level===20||level===21)prepareMathCourse();if(level===6)prepareSinaiCourse();if(([4,5,10,12,15,29,33,34].includes(level)||gospelLevel(level))&&testRun?.stage!=='aim')prepareRunCourse();
     if([8,23,25,27].includes(level)&&testRun?.stage!=='course')prepareAdventure98();
     levelCheckpoint={level,cash,score,exorcism,holyWater,miniTime,venomTime,baptismCharges,turboCharges};
@@ -3976,6 +3978,15 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     const inv=root.querySelector("[data-maths-inventory]");inv.textContent=(mathHalo?"◉ Halo "+mathHalo:"")+(mathHalo&&bazookaAmmo?" · ":"")+(bazookaAmmo?"♥ Bazooka "+bazookaAmmo+" shots":"");inv.hidden=!mathHalo&&!bazookaAmmo;
     start.disabled=level===FINAL_QUIZ;pauseBtn.disabled=level===FINAL_QUIZ;
     if(adventure98){const q=adventure98;fireBtn.hidden=true;fireBtn.disabled=true;root.querySelector('[data-action="flap"]').textContent=q.kind==='fort'?(q.gateTutorial?'CONTINUE':q.encounter?.kind==='gate'?'DOUBLE TAP GATE':q.encounter?.kind==='pillars'?'PUSH PILLARS':'SWING SWORD'):'MOVE LEFT / RIGHT';vehicleNameEl.textContent=q.kind==='fort'?(q.encounter?.kind==='pillars'?'Samson’s strength':q.giant?'Radiant Blade':'Sword of peace'):level===27?'Donkey · road run':'Road runner';nextUpgradeEl.textContent=Math.round(q.dist/q.goal*100)+'% · '+(q.kind==='fort'?q.passes+' cleared':q.collect+' collected');for(const sel of ['[data-fire-rate]','[data-baptism-count]','[data-turbo-count]','.arena-help'])root.querySelector(sel).hidden=true;const sh=root.querySelector('[data-shield-count]');sh.textContent='Shields: '+shieldCharges;sh.hidden=shieldCharges<=0;pauseBtn.textContent=mode==='paused'?'Resume':'Pause';syncMathControls();return;}
+    const fishSkip=root.querySelector('[data-noah-skip112]');fishSkip.hidden=!(level===2&&specialCourse?.kind==='fish');
+    if(specialCourse&&['noahGather','noahDove'].includes(specialCourse.kind)){
+      const q=specialCourse;fireBtn.hidden=true;fireBtn.disabled=true;
+      root.querySelector('[data-action="flap"]').textContent=q.kind==='noahGather'?'LOAD THE ARK':'FLAP DOVE ↑';
+      vehicleNameEl.textContent=q.kind==='noahGather'?'Noah’s Ark · gathering':'Noah’s dove · olive leaf';
+      nextUpgradeEl.textContent=q.kind==='noahGather'?q.loaded+'/4 loads':q.passed+'/5 gates';
+      for(const el of root.querySelectorAll('[data-fire-rate],[data-shield-count],[data-baptism-count],[data-turbo-count]'))el.hidden=true;
+      pauseBtn.textContent=mode==='paused'?'Resume':'Pause';return;
+    }
     if(specialCourse){const q=specialCourse;fireBtn.hidden=true;fireBtn.disabled=true;root.querySelector('[data-action="flap"]').textContent=q.kind==='fish'?'REEL / CAST':q.kind==='reaction'?'REACT':q.kind==='escape'?'JUMP ↑':'TAP ↑';vehicleNameEl.textContent=q.title;nextUpgradeEl.textContent=q.kind==='reaction'?(q.times.length+'/3 tries'):q.kind==='fish'?q.caught+'/3 fish':q.kind==='escape'?q.cleared+'/'+q.hazards.length+' obstacles jumped':'Water bonus';root.querySelector('[data-fire-rate]').hidden=true;root.querySelector('.arena-help').hidden=true;pauseBtn.textContent=mode==='paused'?'Resume':'Pause';syncMathControls();return;}
     if(level===FINAL_QUIZ){fireBtn.hidden=true;fireBtn.disabled=true;vehicleNameEl.textContent='Bible quiz';nextUpgradeEl.textContent=finalQuiz?finalQuiz.index+'/'+finalQuiz.questions.length+' answered':'Final challenge';root.querySelector('[data-fire-rate]').hidden=true;root.querySelector('[data-shield-count]').hidden=true;root.querySelector('[data-baptism-count]').hidden=true;root.querySelector('[data-turbo-count]').hidden=true;root.querySelector('.arena-help').hidden=true;syncMathControls();return;}
     root.querySelector('[data-action="flap"]').textContent=sinaiCourse?(sinaiCourse.phase==='climb'?'LEAP ↑':'DROP STONE'):mathCourse?'LAUNCH':eagleCourse?'FLAP ↑':runCourse?(runCourse.stop?(runCourse.challenge?.type==='mash'?'TAP FAST':runCourse.challenge?.type==='choice'?'SELECT':'TIME IT'):runCourse.cfg.workshop?'USE TOOL':runCourse.cfg.waterWalk?'BALANCE':runCourse.climb?'TAP FAST ↑':'JUMP ↑'):storyAim?'TIME THE ARROW':goliath?(goliath.phase==='mash'?'TAP FAST':'AIM / STRIKE'):fight?'ATTACK':waterRide()?'WAVE JUMP ↑':'FLAP ↑';root.querySelector('.arena-help').hidden=!fight;if(fight&&root.querySelector('.arena-help').dataset.theme!==String(level)){const help=root.querySelector('.arena-help');help.dataset.theme=String(level);help.innerHTML=level===11?'<strong>Symbolic temptation challenge:</strong><span>1 Scripture</span><span>2 Faith</span><span>3 Courage</span><span>4 Truth + peace</span>':'<strong>Quick taps or Space:</strong><span>1 Punch</span><span>2 Power punch</span><span>3 Flying kick</span><span>4 Power slam + elbow drop</span>';}
@@ -4004,7 +4015,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(waterTrack){nextUpgradeEl.textContent=waterTrack.phase==='boarding'?'Tap to leap onto slide':'Automatic water ride';}
     pauseBtn.textContent=mode==='paused'?'Resume':'Pause';syncMathControls();
   }
-  function skipIntro89(){if(mode!=='intro')return;introRemaining=0;mode='play';if(!fight&&!goliath&&!rideRampActive()&&!waterRide())v=-230;syncButtons();}
+  function skipIntro89(){if(mode!=='intro')return;introRemaining=0;mode='play';if(level===2){beginNoahGather112();return;}if(!fight&&!goliath&&!rideRampActive()&&!waterRide())v=-230;syncButtons();}
   function flap(direction=0){
     if(mode==='intro'){skipIntro89();return;}
     if(mode==='blessing'||mode==='quiz'||mode==='finished')return;
@@ -4014,7 +4025,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(goliath){if(mode==='lost'){lives=RETRY_LIVES;beginGoliath(true);return;}if(mode==='ready'){mode='intro';introRemaining=5.5;syncButtons();return;}throwDavidStone();return;}
     if(mode==='won'){advanceLevel();}
     if(mode==='lost'){reset(true,true);}
-    if(mode==='ready'){mode='intro';introRemaining=level===1?4.2:5.5;syncButtons();return;}
+    if(mode==='ready'){mode='intro';introRemaining=level===1?4.2:level===2?5.2:5.5;syncButtons();return;}
     if(mode==='play'){
       if(waterTrack){if(waterTrack.phase==='boarding'){waterTrack.tapped=true;}return;}
       if(adventure98){tapAdventure98(direction);return;}
@@ -4206,6 +4217,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.querySelector('[data-action="flap"]').addEventListener('pointerdown',e=>{e.preventDefault();c.focus({preventScroll:true});flap();});
   start.addEventListener('click',()=>{if(mode==='intro'){skipIntro89();c.focus({preventScroll:true});return;}if(mode==='quiz')return;if(mode==='lost'){retryNearDeath();c.focus({preventScroll:true});return;}if(mode==='finished'){newCampaign();}else if(mode==='won'){advanceLevel();}else if(mode!=='ready'&&!goliath&&!storyAim)reset(true,true);c.focus({preventScroll:true});flap();});
   pauseBtn.addEventListener('click',()=>{pause();c.focus({preventScroll:true});});
+  root.querySelector('[data-noah-skip112]').addEventListener('click',()=>{if(level===2&&specialCourse?.kind==='fish'&&mode==='play'){specialCourse=null;shield=Math.max(shield,1.5);message('Back to the Ark!');syncButtons();c.focus({preventScroll:true});}});
   fireBtn.addEventListener('pointerdown',e=>{
     e.preventDefault();e.stopPropagation();
     if(e.pointerType==='touch'&&!touchMode){setTouchMode(true);syncButtons();}
@@ -4664,9 +4676,77 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     specialCourse={kind:'reaction',title:level===13?'THE EMPTY TOMB · REACTION TEST':'PENTECOST · REACTION TEST',phase:'wait',age:0,timer:rnd(1.8,4.2),times:[],best:Infinity,feedback:'Wait for the signal. Tap only when it appears.'};
     mode='play';soundEffect('bossIntro');syncButtons();
   }
+  // Noah showcase: a story-led gathering, hand-placed water course and non-punitive dove finale.
+  const NOAH_LOADS112=[['sheep','Two sheep'],['elephant','Two elephants'],['lion','Two lions'],['food','Food and supplies']];
+  function noahStage112(){return mode==='ready'||mode==='intro'||specialCourse?.kind==='noahGather'?0:specialCourse?.kind==='noahDove'||d>=goal*.89?3:d>=goal*.48?2:1;}
+  function prepareNoahCourse112(){
+    items=[];ramps=[];tunnels=[];secretRoutes=[];loops=[];
+    for(let n=0,x=950;x<goal*.88;x+=690,n++){
+      const kind=['wave','log','rock','wave','log','rock'][n%6],h=kind==='wave'?81+n%3*17:kind==='rock'?102:49;
+      items.push({type:'station',noah112:kind,x,y:FLOOR-h,w:kind==='wave'?122:kind==='rock'?94:118,h,arkFlooded:true});
+      if(n%3===1)items.push({type:'tithings',noah112:'treasure',x:x+310,y:235+(n%2)*70,w:60,h:53,arkFlooded:true});
+      else items.push({type:n%3===2?'shieldPickup':'dust',x:x+340,y:270+(n%2)*55,w:52,h:52,arkFlooded:true});
+    }
+    prepareWaterTracks();
+    // A safe, optional path through sea caves between automatic water events.
+    const x=Math.round(goal*.60),w=530;
+    if(!waterEvents.some(e=>e.kind!=='fish'&&x+w>e.at+PX-350&&x<e.at+PX+e.len+330)){
+      items=items.filter(a=>a.x+a.w<x-180||a.x>x+w+170);
+      secretRoutes.push({x,w,top:115,bottom:385,used:false,completed:false,noah112:true});
+    }
+    items.sort((a,b)=>a.x-b.x);
+  }
+  function beginNoahGather112(){
+    specialCourse={kind:'noahGather',title:'THE GATHERING',loaded:0,clock:0,wait:0,age:0,feedback:'Tap when the gold marker reaches the green area.',perfect:0};
+    shield=Math.max(shield,2);soundEffect('edenDiscovery110');syncButtons();
+  }
+  function loadNoahPair112(q,perfect){
+    if(q.wait>0||q.loaded>=4)return;
+    q.loaded++;q.wait=.8;q.clock=0;q.perfect+=perfect?1:0;
+    if(perfect){addPoints(200);awardCash(500);}
+    q.feedback=NOAH_LOADS112[q.loaded-1][1]+' safely aboard!';soundEffect('pickup');syncButtons();
+  }
+  function beginNoahDove112(){
+    shots=[];items=[];secretRoutes=[];clearLove();endFire();clearWaterFlight();
+    specialCourse={kind:'noahDove',title:'THE PROMISE',age:0,phase:'flight',distance:0,y:245,v:-55,passed:0,hits:0,leaf:false,gates:[210,307,220,320,245].map((y,i)=>({x:580+i*450,y,done:false})),feedback:'Tap to flap. Fly through the golden rings.'};
+    soundEffect('edenDiscovery110');syncButtons();
+  }
+  function tapNoah112(q){
+    if(q.kind==='noahGather'){
+      if(q.wait>0)return;
+      if(Math.abs(Math.sin(q.clock*2.2))<.50)loadNoahPair112(q,true);
+      else q.feedback='Keep trying — the animals are safe.';
+    }else if(q.phase==='flight'||q.phase==='leaf') {q.v=-285;soundEffect('jump107');}
+  }
+  function updateNoah112(q,dt){
+    if(q.kind==='noahGather'){
+      if(q.wait>0){q.wait=Math.max(0,q.wait-dt);if(q.wait===0&&q.loaded===4){specialCourse=null;shield=Math.max(shield,2);message('ALL ABOARD · THE RAIN BEGINS');soundEffect('noahThunder112');syncButtons();return;}}
+      else{q.clock+=dt;if(q.clock>=5.5)loadNoahPair112(q,false);}
+      return;
+    }
+    if(q.phase==='flight'){
+      q.distance+=dt*230;q.v=Math.min(330,q.v+590*dt);q.y=clamp(q.y+q.v*dt,112,420);if(q.y===420||q.y===112)q.v=0;
+      for(const gate of q.gates)if(!gate.done&&q.distance+180>=gate.x){gate.done=true;q.passed++;if(Math.abs(q.y-gate.y)<81){q.hits++;addPoints(200);soundEffect('pickup');q.feedback='Great flight! +200 points';}else q.feedback='Keep flying — no points lost';}
+      if(q.distance>q.gates[4].x+110){q.phase='leaf';q.timer=0;q.feedback='Fly towards the olive leaf!';}
+    }else if(q.phase==='leaf'){
+      q.timer+=dt;q.v=Math.min(320,q.v+550*dt);q.y=clamp(q.y+q.v*dt,112,416);if(q.y===416||q.y===112)q.v=0;
+      if(Math.abs(q.y-240)<52||q.timer>=3.5){q.leaf=true;q.phase='return';q.timer=0;addPoints(500);awardCash(1000);soundEffect('edenDiscovery110');q.feedback='Olive leaf found! Fly home to Noah.';}
+    }else if(q.phase==='return'){
+      q.timer+=dt;if(q.timer>=3.5){specialCourse=null;addPoints(500);soundEffect('bossWin');showQuiz();return;}
+    }
+    syncButtons();
+  }
+  function noahStep112(dt){
+    noahPulse112=Math.max(0,noahPulse112-dt);const stage=noahStage112();
+    if(stage!==noahStageSeen112){noahStageSeen112=stage;noahPulse112=1.2;
+      if(stage===1){message('THE GREAT STORM · TAP TO LEAP OVER WAVES');soundEffect('noahThunder112');}
+      if(stage===2){message('WILD WATER ADVENTURE · WATER SLIDES AHEAD');soundEffect('edenDiscovery110');}
+      if(stage===3){message('THE WATER RECEDES · THE DOVE IS WAITING');soundEffect('edenDiscovery110');}
+    }
+  }
   // Water rides stay on the normal world track. Reserve a clear approach and exit.
   function prepareWaterTracks(){
-    waterEvents=[{kind:'slide',at:goal*.20,len:980},{kind:'fall',at:goal*.43,len:660},{kind:'fish',at:goal*.65}];
+    waterEvents=level===2?[{kind:'slide',at:goal*.51,len:1180},{kind:'fall',at:goal*.66,len:840},{kind:'fish',at:goal*.79}]:[{kind:'slide',at:goal*.20,len:980},{kind:'fall',at:goal*.43,len:660},{kind:'fish',at:goal*.65}];
     const sections=waterEvents.filter(e=>e.kind!=='fish');
     const clear=(x,w=0)=>!sections.some(e=>x+w>e.at+PX-350&&x<e.at+PX+e.len+330);
     items=items.filter(a=>clear(a.x,a.w));ramps=ramps.filter(a=>clear(a.x,a.w));tunnels=tunnels.filter(a=>clear(a.x,a.w));secretRoutes=secretRoutes.filter(a=>clear(a.x,a.w));loops=loops.filter(a=>clear(a.x-a.r,a.r*2));
@@ -4708,6 +4788,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     y=clamp(waterTrackSurface(e,q.progress)-bottomExtent(),TOP+topExtent(),FLOOR-bottomExtent());v=0;
     if(e.kind==='slide')message('WHEEEEE!');else if(q.progress/e.len>.52&&q.progress/e.len<.8)message('SPLASH!');
     if(q.progress>=e.len){
+      if(level===2)soundEffect('noahSplash112');
       waterTrack=null;v=e.kind==='slide'?-420:0;shield=Math.max(shield,1.7);addPoints(250);soundEffect('pickup');message(e.kind==='slide'?'AUTOMATIC JUMP OFF! +250 points':'WATERFALL CLEARED! +250 points');syncButtons();
     }
   }
@@ -4747,6 +4828,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   }
   function tapSpecial(){
     const q=specialCourse;if(!q||mode!=='play')return;
+    if(q.kind==='noahGather'||q.kind==='noahDove'){tapNoah112(q);return;}
     if(q.kind==='escape'){if(q.jump<=0&&q.vy<=0){q.vy=585;soundEffect('jump107');}return;}
     if(q.kind==='reaction'){
       if(q.phase==='wait'){q.timer=rnd(1.6,3.9);q.feedback='Too early! Wait for the signal. No penalty.';}
@@ -4761,6 +4843,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   }
   function updateSpecial(dt){
     const q=specialCourse;q.age+=dt;
+    if(q.kind==='noahGather'||q.kind==='noahDove'){updateNoah112(q,dt);return;}
     if(q.kind==='reaction'){
       q.timer-=dt;
       if(q.phase==='wait'&&q.timer<=0){q.phase='signal';q.signalAt=null;q.timer=3;q.feedback='TAP NOW!';}
@@ -4790,6 +4873,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   }
   function drawSpecial(t){
     const q=specialCourse;
+    if(q.kind==='noahGather'||q.kind==='noahDove'){drawNoahSpecial112(q,t);return;}
     if(q.kind==='escape'){
       const sea=level===5,stone=sea?'#427f95':'#ad8963',light=sea?'#83c8d8':'#e2bf90';
       rect(0,0,W,H,sea?'#235467':'#654c41');
@@ -4829,7 +4913,8 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(runCourse){runCourse=null;y=clamp(245,TOP+topExtent(),FLOOR-bottomExtent());v=0;}
     if([4,5,7,9].includes(level)){beginEscape();return;}
     if([13,15].includes(level)){beginReaction();return;}
-    if([2,16,17,19,29].includes(level)){clearLove();shots=[];addPoints(500);showQuiz();return;}
+    if(level===2){beginNoahDove112();return;}
+    if([16,17,19,29].includes(level)){clearLove();shots=[];addPoints(500);showQuiz();return;}
     if(sermonActive()){showQuiz();return;}
     if(level===3){beginGoliath();return;}
     fight=null;clearWaterFlight();
@@ -5631,7 +5716,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(waterRide()&&waterEvents.some(e=>!e.done&&d>=e.at)){const e=waterEvents.find(e=>!e.done&&d>=e.at);
       e.done=true;if(e.kind==='fish'){beginWaterEvent('fish');return;}startWaterTrack(e);return;}
     const previousX=d+PX,previousY=y,wasGround=groundedBike();
-    d=Math.min(goal,d+currentSpeed()*dt);edenStep110(dt);v=Math.min(460,v+850*dt);y+=v*dt;
+    d=Math.min(goal,d+currentSpeed()*dt);edenStep110(dt);if(level===2)noahStep112(dt);v=Math.min(460,v+850*dt);y+=v*dt;
     for(const a of items)if(a.fallSpeed&&!a.used&&!a.destroyed&&a.x-d<W+60&&a.x-d+a.w>PX-150)a.y=Math.min(FLOOR-a.h,a.y+a.fallSpeed*dt);
     if(venomTime>0||venomOffset!==0)venomStep(dt);
     const s=scale(),lo=TOP+topExtent(),hi=FLOOR-bottomExtent();
@@ -6320,6 +6405,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   function drawBibleItem(a,x,t){
     const th=bibleChapter(),cx=x+a.w/2,cy=a.y+a.h/2,yy=a.y,w=a.w,h=a.h,st=th.style;
     g.save();
+    if(level===2&&a.noah112){drawNoahObstacle112(a,x,t);g.restore();return;}
     if(a.special){
       if(a.special==='watcher'){watcherArt(cx,cy,Math.min(w/110,h/84),t);fantasyBadge('DESCENDING WATCHER',cx,yy-26,'#ffe3b0');}
       else if(a.special==='giant'){giantArt(cx,cy,Math.min(w/94,h/190),t);fantasyBadge('NEPHILIM GIANT',cx,yy-26,'#ffe3b0');}
@@ -6504,6 +6590,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     g.restore();
   }
   function drawStoryBlessing(t){
+    if(level===2){drawNoahVictory112(t);return;}
     if(level===1&&mode==='blessing'&&blessingTime>=3.05){drawEdenPreview110(t);return;}
     const changed=blessingTime>=BLESS_TOUCH;
     if(level===33){gospelBackdrop({cfg:gospelStories[24],calm:true},t);rect(0,456,W,H-456,'#297c99');}else if(gospelLevel(level)){gospelBackdrop({cfg:gospelStories[level],calm:true},t);rect(0,456,W,H-456,gospelStories[level].ground);}else if(bibleChapter())bibleLandscape(t,true,456);else fantasyLandscape(t,true);
@@ -8137,6 +8224,11 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     rect(39,-12,34,16,'#735540');drawArkAnimal(oceanArk()?'elephant':'rhino',57,-13,.61,t/150);
     if(pirateArk()){ellipse(65,-5,9,9,'#342c28');rect(53,-32,39,12,'#374653');rect(87,-35,10,18,'#27333b');rect(61,-21,16,5,'#3b3030');if(cooldown>fireInterval()-.13)poly([[97,-38],[121,-26],[97,-15]],'#ffd27d');}
     riderArt(49,-30,.72,false);
+    if(level===2){
+      for(let i=0;i<10;i++){const xx=-72+i*15;ellipse(xx,14+(i%2)*6,2,2,'#eac18a');}
+      for(let i=0;i<4;i++)rect(-62+i*21,-45,2,42,'#e2b87b');
+      if(y+bottomExtent()>=FLOOR-31)for(let i=0;i<6;i++)ellipse(-92-i*13,31+Math.sin(t/100+i)*5,12+i*2,2,'#dcf7f8');
+    }
     rect(-83,-2,160,4,'#dba362');text('NOAH’S ARK',0,22,12,'#fff0be','center');
     rect(-17,-77,3,16,'#634a35');poly([[-14,-77],[9,-70],[-14,-63]],'#f3e8b7');
   }
@@ -8177,6 +8269,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     for(let i=0;i<4;i++)poly([[xx+ww*i/4,deck+10],[xx+ww*(i+.4)/4,deck+20],[xx+ww*(i+.23)/4,Math.max(deck+24,base)]],'#849297');
   }
   function drawArkPlatform(a,x,t){
+    if(level===2&&a.noah112)return;
     if(['snake','hellHole','rainbowGate','stuntFire'].includes(a.type))return;
     if(a.type==='safeguardWall'&&a.y===TOP)return;
     const deck=a.y+a.h;
@@ -8188,6 +8281,101 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       for(let i=0;i<a.w+20;i+=16)rect(x-10+i,deck+1,2,8,'#e2bc7d');
       rect(x-10,deck+10,a.w+20,3,'#654e41');
     }else drawArkIsland(x,a.w,deck);
+  }
+  function noahLandscape112(t,stage=1,scroll=0){
+    const sky=g.createLinearGradient(0,0,0,H);
+    const pal=[['#318d9b','#ffdea0'],['#182945','#637e91'],['#34678f','#b7ebd6'],['#4c9dc0','#fff1b3']][stage];
+    sky.addColorStop(0,pal[0]);sky.addColorStop(1,pal[1]);rect(0,0,W,H,sky);
+    const sunX=710,sunY=132,glow=g.createRadialGradient(sunX,sunY,3,sunX,sunY,114);
+    glow.addColorStop(0,stage===1?'#c8d6eb66':'#fff6c9dd');glow.addColorStop(1,'#fff6c900');ellipse(sunX,sunY,114,114,glow);ellipse(sunX,sunY,35,35,stage===1?'#a3b1bd':'#ffefb1');
+    for(let i=0;i<8;i++){const x=edenWrap110(i*196-scroll*.09+t*.008,1568)-160,yy=88+(i%3)*26;ellipse(x,yy,111,35,stage===1?'#34445f':'#f4f6e6aa');ellipse(x+27,yy-19,75,34,stage===1?'#44556e':'#eff6e6aa');}
+    for(let k=0;k<2;k++)for(let i=0;i<7;i++){const xx=edenWrap110(i*223-scroll*(k?.17:.08),1561)-200,peak=218+((i*53+k*24)%100);poly([[xx-65,425],[xx+74,peak],[xx+135,peak+57],[xx+205,peak+25],[xx+330,425]],stage===1?(k?'#41586a':'#546b80'):(k?'#548d83':'#83b6ac'));if(stage!==1)poly([[xx+74,peak],[xx+54,peak+56],[xx+95,peak+31],[xx+135,peak+57]],'#e3e6c4');}
+    if(stage===0){rect(0,365,W,145,'#628b4e');for(let i=0;i<7;i++)edenTree110(edenWrap110(i*224-scroll*.3,1568)-200,390,.65,EDEN110[0],i);return;}
+    if(stage===2)for(let i=0;i<3;i++)edenWaterfall110(edenWrap110(i*500+220-scroll*.25,1500)-120,220+i%2*30,393,t+i*200,70);
+    for(let layer=0;layer<3;layer++){
+      const base=365+layer*48,amp=(stage===1?22:stage===2?12:5)+layer*3;
+      const path=[];for(let xx=-20;xx<=W+20;xx+=20)path.push([xx,base+Math.sin(xx/92+t*.0017*(layer+1)+scroll*.002*(layer+1))*amp+Math.cos(xx/44+t*.002)*amp*.23]);
+      const grad=g.createLinearGradient(0,base-amp,0,H);grad.addColorStop(0,['#6199ad','#3a7897','#205671'][layer]);grad.addColorStop(1,['#2b576f','#1c4966','#1a3957'][layer]);
+      poly([...path,[W+22,H],[-22,H]],grad);g.strokeStyle=stage===1?'#c5e4e9a0':'#b7f5e6b0';g.lineWidth=layer===2?3:2;g.beginPath();path.forEach(([xx,yy],i)=>i?g.lineTo(xx,yy):g.moveTo(xx,yy));g.stroke();
+    }
+    for(let i=0;i<26;i++){const xx=edenWrap110(i*97-t*.04-scroll*.43,1300)-100,yy=387+i%6*21;ellipse(xx,yy,18+i%4*7,1.6,'#a4dce1aa');}
+    if(stage===3){g.save();g.globalAlpha=.82;for(let i=0;i<7;i++){g.strokeStyle=['#f28487','#ffb46f','#ffe787','#a7dc8a','#75cce3','#89aae8','#d5abeb'][i];g.lineWidth=9;g.beginPath();g.arc(660,347,194-i*9,Math.PI,Math.PI*2);g.stroke();}g.restore();}
+  }
+  function drawNoahWeather112(t,stage){
+    if(stage===1){
+      drawArkRain(t);const frame=Math.floor(t/90)%91;
+      if(frame<3){g.save();g.globalAlpha=.23;rect(0,TOP,W,H-TOP,'#d9e9ff');g.restore();
+        poly([[744,84],[705,151],[738,148],[693,229],[773,140],[742,142],[780,84]],'#fff4b8');}
+      for(let i=0;i<9;i++){const xx=edenWrap110(i*131-t*.08-d*.5,1179)-90;ellipse(xx,455+Math.sin(t/150+i)*9,8,2,'#bdeaf0');}
+    }else if(stage===2){for(let i=0;i<14;i++){const xx=edenWrap110(i*133-t*.035-d*.6,1290)-100;ellipse(xx,445+(i%3)*13,12,2,'#d6ffef');}}
+  }
+  function noahArkArt112(x,yy,s,t,grounded=false){
+    g.save();g.translate(x,yy);g.scale(s,s);
+    if(grounded){rect(-88,34,176,5,'#665441');for(let j=0;j<4;j++)poly([[-82+j*48,36],[-73+j*48,36],[-58+j*48,55],[-69+j*48,55]],'#795b3d');}
+    poly([[-116,-2],[116,-2],[82,40],[-80,40]],'#51392d');poly([[-110,2],[110,2],[79,31],[-78,31]],'#ad7245');
+    for(let j=0;j<4;j++)rect(-88+j*5,7+j*7,176-j*10,2,'#775037');
+    rect(-110,-6,220,7,'#e2b878');rect(-78,-64,154,58,'#b48952');poly([[-91,-65],[0,-100],[89,-65]],'#624632');poly([[-81,-65],[0,-91],[77,-65]],'#967148');
+    for(let i=0;i<4;i++){rect(-63+i*33,-52,24,30,'#4b4035');rect(-65+i*33,-55,28,4,'#dec28b');}
+    drawArkAnimal('sheep',-50,-37,.49,t/180);drawArkAnimal('lion',-18,-37,.44,t/180);drawArkAnimal('elephant',48,-37,.43,t/180);
+    rect(-8,-60,19,54,'#634b39');rect(-5,-55,13,45,'#a38055');text('NOAH’S ARK',0,24,13,'#fff3c6','center');
+    g.restore();
+  }
+  function drawNoahIntro112(t){
+    const elapsed=5.2-introRemaining;
+    if(elapsed<2.7){noahLandscape112(t,0,elapsed*40);noahArkArt112(600-elapsed*12,328,1.5,t,true);
+      for(let i=0;i<4;i++)drawArkAnimal(i<2?'sheep':'elephant',110+i*65+elapsed*38,402-i%2*17,.72,t/180+i);
+      drawRobeFigure(382,421,.8,t);
+    }else{noahLandscape112(t,1,elapsed*40);noahArkArt112(470,357+Math.sin(t/180)*10,1.65,t);drawNoahWeather112(t,1);}
+    rect(0,0,W,92,'#193647df');text('ADVENTURE 02 · GENESIS 6–9',450,35,23,'#ffe0a0','center');text('NOAH’S ARK',450,74,38,'#fff','center');
+    rect(0,446,W,64,'#193647ed');text(elapsed<2.7?'Bring the animals and supplies aboard.':'The storm is coming. Keep everyone safe!',450,479,24,'#fff4c1','center');
+    rect(110,494,680,5,'#536e7a');rect(110,494,680*clamp(elapsed/5.2,0,1),5,'#f9ce77');
+  }
+  function drawNoahObstacle112(a,x,t){
+    const yy=a.y,w=a.w,h=a.h,cx=x+w/2;
+    if(a.noah112==='wave'){
+      const grad=g.createLinearGradient(x,yy,x+w,yy+h);grad.addColorStop(0,'#6bd3df');grad.addColorStop(.6,'#327d9f');grad.addColorStop(1,'#205672');
+      g.fillStyle=grad;g.beginPath();g.moveTo(x,yy+h);g.bezierCurveTo(x+w*.1,yy+h*.45,x+w*.45,yy+h*.55,x+w*.55,yy+4);g.bezierCurveTo(x+w*.8,yy-12,x+w*.95,yy+13,x+w*.79,yy+h*.47);g.quadraticCurveTo(x+w*.68,yy+h*.61,x+w,yy+h);g.closePath();g.fill();
+      g.strokeStyle='#e3faff';g.lineWidth=6;g.beginPath();g.moveTo(x+w*.55,yy+4);g.bezierCurveTo(x+w*.8,yy-12,x+w*.95,yy+13,x+w*.79,yy+h*.47);g.stroke();
+      for(let i=0;i<6;i++)ellipse(x+w*.5+i*7,yy+10+Math.sin(t/160+i)*5,6,4,'#e9ffff');
+    }else if(a.noah112==='log'){
+      g.save();g.translate(cx,yy+h*.5);g.rotate(-.12);rect(-w*.44,-h*.29,w*.85,h*.58,'#926143');ellipse(w*.41,0,12,h*.29,'#dfb780');ellipse(w*.41,0,7,h*.19,'#956643');for(let i=0;i<3;i++)rect(-w*.4,-10+i*9,w*.75,2,'#5e4939');g.restore();
+    }else if(a.noah112==='rock'){
+      poly([[x,yy+h],[x+9,yy+h*.39],[x+w*.35,yy],[x+w*.6,yy+13],[x+w*.88,yy+11],[x+w,yy+h]],'#657e82');poly([[x+9,yy+h*.39],[x+w*.35,yy],[x+w*.56,yy+h*.50],[x+w*.2,yy+h*.74]],'#a1b8b2');
+    }else{
+      ellipse(cx,yy+h*.5,35,30,'#eecf7e44');rect(x+6,yy+15,w-12,h-15,'#8e5b39');rect(x+5,yy+11,w-10,11,'#e8b85d');rect(cx-4,yy+19,8,12,'#ffe2a0');starArt(cx,yy-1,6+Math.sin(t/180)*2,'#ffe79a');return;
+    }
+    fantasyBadge(a.noah112==='wave'?'BIG WAVE':a.noah112==='log'?'FLOATING LOG':'ROCK',cx,yy-27,'#ffc5a4');
+  }
+  function drawNoahSpecial112(q,t){
+    if(q.kind==='noahGather'){
+      noahLandscape112(t,0,0);noahArkArt112(683,327,1.38,t,true);
+      if(q.loaded<4||q.wait>0){const [kind]=NOAH_LOADS112[q.wait>0?q.loaded-1:q.loaded];const step=q.wait>0?1-q.wait/.8:0;for(let i=0;i<2;i++){const xx=155+i*125+step*(425-i*60);
+        if(kind==='food'){rect(xx-32,355,64,48,'#bd985e');rect(xx-32,363,64,5,'#795839');rect(xx-32,392,64,5,'#795839');text('FOOD',xx,386,14,'#fff4ce','center');}
+        else drawArkAnimal(kind,xx,386,kind==='elephant'?1.12:1.3,t/170+i*2);}}
+      drawRobeFigure(410,415,.9,t);
+      rect(0,0,W,64,'#193647');text('THE GATHERING · '+q.loaded+'/4',450,26,25,'#ffe4a1','center');text('Bring animals in pairs and food aboard the Ark',450,51,17,'#fff','center');
+      rect(140,92,620,35,'#233747');rect(305,92,290,35,'#3c965e');rect(450+Math.sin(q.clock*2.2)*306-6,88,12,43,'#ffe9a3');
+      text(q.wait>0?q.feedback:'TAP IN GREEN TO LOAD',450,163,26,'#fff5c4','center');rect(0,453,W,57,'#193647');text(q.wait>0?'ALL SAFE ABOARD':q.feedback,450,480,20,'#fff','center');text('No penalty for misses · help arrives automatically',450,501,14,'#b8e6c9','center');
+    }else{
+      noahLandscape112(t,3,q.distance*.6);const leaf=q.phase==='leaf',ret=q.phase==='return';
+      noahArkArt112(ret?700:104,411,ret?1.22:.65,t);
+      if(q.phase==='flight'){
+        for(const a of q.gates){const xx=a.x-q.distance;if(xx<-90||xx>W+90)continue;
+          g.strokeStyle=a.done?'#b8d2ac':'#f7d87a';g.lineWidth=8;g.beginPath();g.ellipse(xx,a.y,35,82,0,0,Math.PI*2);g.stroke();for(let i=0;i<4;i++)starArt(xx+Math.cos(i*1.57+t*.001)*35,a.y+Math.sin(i*1.57+t*.001)*82,5,'#ffe9ab');
+        }
+        drawDove(180,q.y,t,1.15,false);
+      }else if(leaf){edenTree110(628,430,1.0,EDEN110[0],1);ellipse(353,240,43,33,'#f4eea766');for(let i=0;i<4;i++)edenLeaf110(342+i*10,234+i*5,12,6,'#a6ce77',-.7);text('OLIVE LEAF',353,195,18,'#fff5c9','center');drawDove(260,q.y,t,1.2,false);}
+      else{const u=clamp(q.timer/3.5,0,1);drawDove(110+u*540,180+Math.sin(u*Math.PI)*-32+u*110,t,1.4,true);for(let i=0;i<16;i++)starArt(edenWrap110(i*83+t*.03,900),150+(i*53)%270,4,'#ffe8a7');}
+      rect(0,0,W,64,'#193647');text('THE PROMISE · THE DOVE',450,26,26,'#ffe3a3','center');text('Genesis 8 · '+q.hits+' golden rings earned · no lives lost',450,51,18,'#fff','center');rect(0,455,W,55,'#193647');text(q.feedback,450,480,20,'#fff','center');text(ret?'Returning with the olive leaf…':leaf?'Tap to reach the leaf · automatic help if needed':'Tap to fly through the rings',450,501,15,'#bde9ca','center');
+    }
+    if(mode==='paused'){rect(260,210,380,64,'#193647');text('PAUSED · TAP TO RESUME',450,250,25,'#fff','center');}
+  }
+  function drawNoahVictory112(t){
+    noahLandscape112(t,3,0);poly([[110,475],[250,395],[380,221],[488,186],[584,292],[790,475]],'#74917f');poly([[250,395],[380,221],[488,186],[442,270],[360,285]],'#c4d0ae');
+    noahArkArt112(476,343,1.45,t,true);drawDove(225+Math.min(1,blessingTime/3)*250,180+Math.sin(t/350)*6,t,1.4,true);
+    for(let i=0;i<16;i++)starArt(edenWrap110(i*133+t*.024,900),125+(i*63)%270,4,'#fff3b0');
+    rect(0,0,W,74,'#193647');text('NOAH’S ARK · COMPLETE!',450,31,31,'#ffe1a4','center');text('The rainbow is a sign of God’s covenant · Genesis 9',450,59,18,'#fff','center');
+    rect(0,450,W,60,'#193647');text('The dove returned with an olive leaf',450,475,25,'#fff4c0','center');text('Level score '+points(levelScore)+' · Well done!',450,498,17,'#c8f0cd','center');
   }
   function arkLandscape(t,still=false,peace=false,ground=FLOOR){
     if(bibleChapter())bibleLandscape(t,still,ground);else if(chapter())fantasyLandscape(t,still);else{
@@ -8210,15 +8398,15 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     for(let i=0;i<75;i++){const xx=((i*137-t*.14)%W+W)%W,yy=TOP+((i*63+t*.34)%(H-TOP));g.beginPath();g.moveTo(xx,yy);g.lineTo(xx-9,yy+23);g.stroke();}
     g.restore();
   }
-  function drawDove(x,y,t,size=1){
+  function drawDove(x,y,t,size=1,leaf=true){
     g.save();g.translate(x,y);g.scale(size,size);
     const flap=Math.sin(t/100)*12;
     ellipse(0,4,22,11,'#f5f6f2');poly([[-18,3],[-36,-1],[-31,14],[-17,12]],'#e0e9ea');
     poly([[-2,4],[-12,-15-flap],[-33,-20-flap],[-22,0],[-8,10]],'#cddfe7');
     poly([[-2,1],[5,-20+flap],[24,-31+flap],[19,-5+flap],[9,9]],'#fff');
     ellipse(19,-5,10,10,'#fff');ellipse(23,-7,2,2,'#202a36');poly([[27,-3],[36,0],[27,2]],'#ebb86a');
-    g.strokeStyle='#5d7848';g.lineWidth=2.8;g.beginPath();g.moveTo(34,0);g.lineTo(56,13);g.stroke();
-    for(const [xx,yy,angle] of [[40,4,-.9],[47,8,.8],[53,11,-.8],[56,13,.4]])ellipse(xx,yy,6,2.8,'#75ad55',angle);
+    if(leaf){g.strokeStyle='#5d7848';g.lineWidth=2.8;g.beginPath();g.moveTo(34,0);g.lineTo(56,13);g.stroke();
+    for(const [xx,yy,angle] of [[40,4,-.9],[47,8,.8],[53,11,-.8],[56,13,.4]])ellipse(xx,yy,6,2.8,'#75ad55',angle);}
     g.restore();
   }
   function moonLandscape(t,still=false,ground=FLOOR){
@@ -8232,13 +8420,14 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   function drawSecretRoute(r,t){
     const x=r.x-d,end=x+r.w;if(end<-80||x>W+100)return;
     const col=r.completed?'#83af91':'#f6d57b',mid=(r.top+r.bottom)/2;
+    if(r.noah112){edenCave111(x+34,r.top,r.bottom,t);edenWaterfall110(x-17,r.top-16,r.bottom,t,34);}
     if(r.waterfall110){edenCave111(x+34,r.top,r.bottom,t);edenWaterfall110(x-17,r.top-16,r.bottom,t,34);}
     g.save();g.globalAlpha=r.used?.26:.18;rect(x,r.top,r.w,r.bottom-r.top,'#62cece');g.restore();
     for(const yy of [r.top,r.bottom]){g.save();g.strokeStyle=col;g.lineWidth=4;g.setLineDash([14,10]);g.beginPath();g.moveTo(x,yy);g.lineTo(end,yy);g.stroke();g.setLineDash([]);g.restore();}
     if(x>=-80&&x<W+50){
       ellipse(x,mid,16,44,'#134e51');ellipse(x,mid,10,35,'#a0f9dd');text('➜',x,mid+8,26,'#24565c','center');
       const bx=clamp(x-100,6,W-210),by=clamp(r.top+8,TOP+5,FLOOR-55);
-      rect(bx,by,204,45,'#183f47');text(r.used?'ROUTE FOUND':r.waterfall110?'HIDDEN TREASURE CAVE ✦':'SECRET ROUTE ✦',bx+102,by+18,15,'#ffe39a','center');text(r.waterfall110?'Fly through · +£5,000':r.top>200?'Stay low · skip ≤2s':'Fly high · skip ≤2s',bx+102,by+35,12,'#c7ffea','center');
+      rect(bx,by,204,45,'#183f47');text(r.used?'ROUTE FOUND':r.waterfall110||r.noah112?'HIDDEN TREASURE CAVE ✦':'SECRET ROUTE ✦',bx+102,by+18,15,'#ffe39a','center');text(r.waterfall110||r.noah112?'Fly through · +£5,000':r.top>200?'Stay low · skip ≤2s':'Fly high · skip ≤2s',bx+102,by+35,12,'#c7ffea','center');
     }
     for(let i=110;i<r.w-70;i+=170){text('✦',x+i,mid+Math.sin(t/150+i)*8,22,col,'center');}
     if(activeSecret===r){rect(16,105,190,25,'#16494a');text('SECRET SHORTCUT ACTIVE',111,123,12,'#fff','center');}
@@ -8563,6 +8752,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(mode==='intro'&&adventure98){drawAdventure98(t);return;}
     if(mode==='intro'){
       if(level===1){drawEdenIntro110(t);return;}
+      if(level===2){drawNoahIntro112(t);return;}
       const th=storyChapter(),sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,th.sky[0]);sky.addColorStop(1,th.sky[1]);rect(0,0,W,H,sky);
       if(level===34){drawWorkshopIntro86(t);return;}
       if(level===4&&runCourse?.cfg.plagues){drawPlagueIntro(t);return;}
@@ -8599,13 +8789,13 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(goliath){drawGoliath(t);return;}
     if(boss){drawBossArena(t);return;}
     if(fight){drawFight(t);return;}
-    if(sermonActive())bibleLandscape(t);else if(waterRide())arkLandscape(t);else if(bibleChapter())bibleLandscape(t);else if(elijahLevel())elijahLandscape(t);else if(moonActive())moonLandscape(t);else if(chapter())fantasyLandscape(t);else{
+    if(level===2)noahLandscape112(t,noahStage112(),d);else if(sermonActive())bibleLandscape(t);else if(waterRide())arkLandscape(t);else if(bibleChapter())bibleLandscape(t);else if(elijahLevel())elijahLandscape(t);else if(moonActive())moonLandscape(t);else if(chapter())fantasyLandscape(t);else{
     const sky=g.createLinearGradient(0,0,0,FLOOR);sky.addColorStop(0,'#77bde6');sky.addColorStop(1,'#edf7ff');rect(0,0,W,H,sky);
     ellipse(770,110,39,39,'#fff0ad');
     for(let i=0;i<7;i++){const x=((i*190-d*.21)%1100+1100)%1100-85;ellipse(x,115+(i%3)*58,48,15,'#fff');ellipse(x+20,102+(i%3)*58,27,22,'#fff');}
     for(let i=0;i<7;i++){const x=((i*220-d*.12)%1540+1540)%1540-120;ellipse(x,488,180,100,'#a2cbb5');}
     rect(0,FLOOR,W,H-FLOOR,'#6e9d71');rect(0,FLOOR,W,4,'#54825a');}
-    biblicalScene(t);
+    if(level!==2)biblicalScene(t);
     if(waterRide())drawWaterTracks(t);
     if(!sermonActive()&&(waterRide()||['flood','ocean'].includes(bibleChapter()?.style)))for(const a of items){const x=a.x-d;if(x+a.w>-100&&x<W+100&&itemAvailable(a)&&!a.destroyed&&!(a.used&&isPickup(a)))drawArkPlatform(a,x,t);}
     for(const route of secretRoutes)drawSecretRoute(route,t);
@@ -8626,7 +8816,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     for(const p of eagleDrops){ellipse(p.x,p.y,12,8,'#86512c');ellipse(p.x-4,p.y-5,7,6,'#a7743a');ellipse(p.x+3,p.y-2,4,3,'#d9a762');}
     for(const b of eagleBursts){g.save();g.globalAlpha=b.life/.55;ellipse(b.x,b.y,b.radius*(1-b.life/.7),b.radius*(1-b.life/.7),'#c89553');g.strokeStyle='#ffe793';g.lineWidth=5;g.beginPath();g.arc(b.x,b.y,b.radius*(1-b.life/.7),0,Math.PI*2);g.stroke();g.restore();text('SPLAT!',b.x,b.y-15,22,'#fff4ca','center');}
     for(const p of guardianShots)drawGuardianShot(p);
-    if(goal-d<W+240){if(waterRide()&&!sermonActive())drawArkIsland(goal-d+PX-180,360,FLOOR,0);drawStoryEnd(goal-d+PX,FLOOR,level,t,false);if(arkActive())drawDove(clamp(goal-d+PX+85,180,W-45),160+Math.sin(t/450)*12,t,1);}
+    if(goal-d<W+240){if(waterRide()&&!sermonActive())drawArkIsland(goal-d+PX-180,360,FLOOR,0);drawStoryEnd(goal-d+PX,FLOOR,level,t,false);if(arkActive())drawDove(clamp(goal-d+PX+85,180,W-45),160+Math.sin(t/450)*12,t,1,level!==2);}
     for(const p of shots)drawShot(p);
     for(const b of runnerBlasts){
       const x=b.worldX-d,q=1-b.life/.7,r=25+Math.min(1,q/.46)*105;
@@ -8635,7 +8825,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       text('BOOM!',x,b.y-r*.5,23,'#812e29','center');
     }
     for(const p of effects){g.globalAlpha=Math.min(1,p.life*3);if(level===1&&p.color==='#ed82b6')positiveArt('heart',p.x,p.y,.24);else if(level===1&&p.color==='#fff1a0')starArt(p.x,p.y,5,p.color);else ellipse(p.x,p.y,3,3,p.color);}g.globalAlpha=1;
-    vicar(t);drawHalo86(activeLoop?.screenX??PX,y-topExtent()-8,Math.min(48,halfWidth()));if(shieldCharges>0||shieldFlashTime>0)drawPlayerShield(t);drawWeaponBank();for(const b of bolts)drawBolt(b);drawWaterFlights();drawPickupLabels();drawLove();if(arkActive())drawArkRain(t);drawUpgradeNotice();
+    vicar(t);drawHalo86(activeLoop?.screenX??PX,y-topExtent()-8,Math.min(48,halfWidth()));if(shieldCharges>0||shieldFlashTime>0)drawPlayerShield(t);drawWeaponBank();for(const b of bolts)drawBolt(b);drawWaterFlights();drawPickupLabels();drawLove();if(level===2){drawNoahWeather112(t,noahStage112());}else if(arkActive())drawArkRain(t);drawUpgradeNotice();
     rect(0,0,W,TOP,'#f6f9fc');text('LEVEL '+levelNumber(),16,24,15);text((chapter()?'Magic vials: ':'Holy water: ')+holyWater,310,19,15,'#175b96');if(miniTime>0)text('FLOWERS + '+Math.ceil(miniTime)+'s',475,19,16,'#993a61','center');text('♥ '+lives+'/5',16,49,22,lives<=2?'#bf443c':'#344e6b');text(money(cash),118,49,20,'#226843');
     text(chapterName(),W-15,23,12,'#203047','right');
     const secs=Math.ceil((goal-d)/currentSpeed());text(secs+'s',W-15,48,21,'#203047','right');
@@ -8649,18 +8839,20 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       if(deadly){rect(292,138,316,10,'#594957');rect(292,138,316*clamp(1-wallTime/2,0,1),10,'#f1ac55');text(Math.max(0,2-wallTime).toFixed(1)+'s',635,148,15,'#fff','left');}
       else text('Fly through the open space',450,148,13,'#d9ebdf','center');
     }
+    if(level===2){rect(0,482,W,28,'#163746');text(['THE GATHERING','THE GREAT STORM','WILD WATER ADVENTURE','THE PROMISE'][noahStage112()]+' · '+Math.round(d/goal*100)+'%',450,502,17,'#fff0b3','center');}
     if(level===1){const sec=['GARDEN OF LIFE','HIDDEN WATERFALL','FORBIDDEN GROVE'][edenStage110()];rect(0,FLOOR+2,W,H-FLOOR-2,'#263d34');text(sec+'  ·  '+Math.min(100,Math.round(d/goal*100))+'%',450,500,16,'#fbe7ac','center');if(edenRewardFlash110>0){g.save();g.globalAlpha=Math.min(.17,edenRewardFlash110*.12);rect(0,TOP,W,FLOOR-TOP,'#ffeebb');g.restore();}}
     if(shortcutTime>0){rect(185,106,530,38,'#16494a');text(shortcutText,450,130,18,'#fff4bf','center');}
     if(venomTime>0){rect(315,FLOOR+3,270,23,'#305f3e');text('SNAKE BITE · SHAKY FLIGHT '+Math.ceil(venomTime)+'s',450,FLOOR+19,13,'#fff5ce','center');}
     if(noticeTime>0){rect(250,71,440,31,'#fff');text(notice,470,91,14,'#203047','center');}
     if(mode!=='play'){
-      if(mode==='ready'&&level===1){
+      if(mode==='ready'&&(level===1||level===2)){
         const veil=g.createLinearGradient(0,112,0,344);veil.addColorStop(0,'#142c4200');veil.addColorStop(.23,'#142c42d9');veil.addColorStop(.78,'#142c42d9');veil.addColorStop(1,'#142c4200');rect(0,112,W,232,veil);
       }else rect(0,0,W,H,'rgba(20,38,59,.67)');
       const title=mode==='ready'?('LEVEL '+levelNumber()+' · '+storyName(level).toUpperCase()):mode==='won'?'HALLELUJAH!':mode==='lost'?(notice.startsWith('Instant death')?'FATAL COLLISION!':notice.startsWith('Trapped')?'TRAPPED!':'OUT OF LIVES'):'PAUSED';
       text(title,W/2,211,Math.min(44,660/Math.max(1,title.length)*1.5),'white','center');
       text(mode==='ready'?(touchMode?'Tap anywhere to begin':'Press SPACE or tap to begin'):mode==='won'?'Story completed! SPACE or tap for the next level':mode==='lost'?'SPACE or tap to retry level '+level:'Press P or tap to resume',W/2,256,20,'white','center');
       if(mode==='ready'&&level===1)text('TAP TO FLY · COLLECT GOLD · UNLOCK VEHICLES',W/2,290,22,'#ffe4a4','center');
+      else if(mode==='ready'&&level===2)text('LOAD THE ARK · SURVIVE THE STORM · GUIDE THE DOVE',450,290,20,'#ffe4a4','center');
       else if(mode==='ready')text(waterRide()?'Tap to leap over islands · automatic weapons':chariotActive()?'Tap to fly · chariot weapons auto-fire':finalRide()?'Tap to fly · automatic weapons':horseActive()?'Tap or SPACE to jump from ground, roofs and ramps':touchMode?'Tap to flap · automatic weapons':'Shorter levels · 64+ seconds on foot · vehicles 20% faster · 5 lives max',W/2,290,16,'#e2edf8','center');
     }
   }
@@ -9084,6 +9276,8 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     function effect(kind, duration) {
       if (!ac || !enabled || ac.state!=='running') return;
       const t=ac.currentTime;
+      if(kind==='noahThunder112'){hiss(.92,.10,t,fx,260);tone(65,32,.85,.20,'triangle',t,fx);return;}
+      if(kind==='noahSplash112'){hiss(.55,.065,t,fx,1250);tone(125,55,.26,.09,'sine',t,fx);return;}
       if(kind==='edenDiscovery110'){notes([72,76,81,84],.085,'triangle',.16);return;}
       if(kind==='edenEngine110'){tone(65,145,.6,.16,'sawtooth');tone(130,56,.48,.13,'triangle',t+.25,fx);notes([60,67,72],.12,'triangle',.13);return;}
       if(kind==='edenNature110'){hiss(.55,.033,t,fx,1050);tone(1420,2030,.11,.036,'sine',t+.04,fx);tone(1900,1170,.16,.032,'sine',t+.21,fx);return;}
@@ -9498,17 +9692,19 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     let edenAudioIntro110=false,edenNextNature110=0;
     function musicTick() {
       if(!ac||ac.state!=='running')return;
-      const edenIntro=level===1&&mode==='intro';
+      const edenIntro=level===1&&mode==='intro',noahIntro=level===2&&mode==='intro';
       if(edenIntro&&!edenAudioIntro110&&enabled){edenAudioIntro110=true;sinaiVoice('Choose love. Choose courage. Your adventure begins.');}
       if(!edenIntro&&edenAudioIntro110){edenAudioIntro110=false;if(window.speechSynthesis)try{window.speechSynthesis.cancel();}catch(_){}}
+      if(level===2&&mode==='play'&&!specialCourse&&enabled&&ac.currentTime>=edenNextNature110){edenNextNature110=ac.currentTime+4.5+Math.random()*2;effect(noahStage112()===1?'noahThunder112':'noahSplash112');}
       if(level===1&&mode==='play'&&!boss&&!storyAim&&enabled&&ac.currentTime>=edenNextNature110){edenNextNature110=ac.currentTime+3.8+Math.random()*2;effect(edenStage110()===1?'edenWater110':'edenNature110');}
 
       const stage=level===34?10:level===33?24:level,fantasy=fantasyScores[stage],modern=stage!==1&&!fantasy?modernScoreFor(stage):null;
       eagleEntry105();battleCue106();
-      const desiredBattle=edenIntro?'cinematic':battleTrack106();
+      const noahStorm=level===2&&noahStage112()===1;
+      const desiredBattle=edenIntro||noahStorm?'cinematic':battleTrack106();
       const actualBattle=desiredBattle&&battleBuffers106.tracks[desiredBattle]?desiredBattle:null;
-      const recorded=!actualBattle&&vehicle>0&&ridingMain105()&&(customRide()||lowriderActive())&&customBuffers105.tracks.some(Boolean);
-      const upbeat=!desiredBattle&&!recorded?(level===1&&vehicle===0?'happy108':upbeatTrack108()):null;
+      const recorded=level!==2&&!actualBattle&&vehicle>0&&ridingMain105()&&(customRide()||lowriderActive())&&customBuffers105.tracks.some(Boolean);
+      const upbeat=!desiredBattle&&!recorded?(level===2?(noahStage112()===0?'kids108':'happy108'):level===1&&vehicle===0?'happy108':upbeatTrack108()):null;
       const battleTrack=actualBattle||(upbeat&&battleBuffers106.tracks[upbeat]?upbeat:null);
       const changed=stage!==lastMusicStage||vehicle!==lastMusicVehicle||rotationFor(upgradeEarnings)!==lastMusicRotation||recorded!==lastRecorded105||battleTrack!==lastBattleTrack106;
       if(changed){
@@ -9523,7 +9719,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
         step=0;next=ac.currentTime+.035;
       }
       const gain=battleTrack?(edenIntro?.27:battleTrack===upbeat?.37:.43):recorded?.52:activeVehicleScore?(activeVehicleScore.genre==='Heavy metal'?.36:.32):fantasy?.40:modern?.31:.22;
-      const shouldPlay=enabled&&(mode==='play'||edenIntro);
+      const shouldPlay=enabled&&(mode==='play'||edenIntro||noahIntro||level===2&&mode==='blessing');
       if(shouldPlay!==playing||changed){
         playing=shouldPlay;
         music.gain.setTargetAtTime(playing?gain:0,ac.currentTime,.045);
