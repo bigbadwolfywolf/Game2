@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V102 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V103 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
 html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
@@ -283,7 +283,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   </div>
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V102…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V103…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
@@ -367,7 +367,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V102: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V103: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -384,7 +384,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V102: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V103: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -5090,7 +5090,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     }[level];
     if(!data)return;
     runCourse=null;fight=null;goliath=null;storyAim=null;boss=null;items=[];shots=[];tunnels=[];ramps=[];loops=[];secretRoutes=[];
-    const q=adventure98={...data,t:0,dist:0,lane:1,laneX:1,objects:[],passes:0,collect:0,grace:0,flash:0,swing:0,cool:0,notice:'',noticeTime:0,fx:[],speed:0,encounter:null,beat:0,combo:0,bestCombo:0,guards:0,giant:false,pillarCollapse:0,pillarIntro:0,counter:0,gateTutorial:false,gateTutorialSeen:false,gateTap:0,gatePass:null};
+    const q=adventure98={...data,t:0,dist:0,lane:1,laneX:1,objects:[],passes:0,collect:0,grace:0,flash:0,swing:0,cool:0,notice:'',noticeTime:0,fx:[],speed:0,encounter:null,beat:0,combo:0,bestCombo:0,guards:0,giant:false,pillarCollapse:0,pillarIntro:0,counter:0,swingStyle:0,swingSerial:0,gateTutorial:false,gateTutorialSeen:false,gateTap:0,gatePass:null};
     if(q.kind==='fort'){
       q.goal=7660;
       for(let i=0;i<24;i++){
@@ -5157,13 +5157,15 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       q.gateTap=0;a.hp=0;q.combo++;q.bestCombo=Math.max(q.combo,q.bestCombo);
       soundEffect('gateOpen102');fortClear100(q,a,false);syncButtons();return;
     }
-    q.swing=.34;q.cool=.28;soundEffect(hand?'pillarPush100':q.giant?'giantSwing100':'swordSwing101');
+    q.swing=hand?.34:.42;q.cool=.28;
+    if(!hand){q.swingStyle=q.swingSerial++%3;soundEffect(q.giant?'giantSwing103':'swordSwing103',q.swingStyle);}
+    else soundEffect('pillarPush100');
     if(!a)return;
     if(!fortReady99(q)){fortMiss101(q,a);return;}
     a.hp=Math.max(0,a.hp-(q.giant&&a.kind==='foe'?2:1));q.combo++;q.bestCombo=Math.max(q.combo,q.bestCombo);
     if(a.kind==='foe'&&a.pair){adventureBurst98(q,350,302,'#8ce7ed');adventureBurst98(q,550,302,'#8ce7ed');}
     else adventureBurst98(q,450,302,hand?'#dbc5a0':'#f6d87c');
-    if(!hand)soundEffect('swordImpact101');
+    if(!hand)soundEffect(q.giant?'giantImpact103':'swordImpact103',q.swingStyle);
     if(a.hp>0){q.beat=0;adventureNotice98(q,hand?'ONE MORE PUSH':a.hp+' MORE STRIKE'+(a.hp===1?'':'S'));return;}
     fortClear100(q,a);
   }
@@ -5176,9 +5178,9 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       if(q.gatePass){
         const pass=q.gatePass;pass.age+=dt;
         if(pass.age>=.65&&!pass.horn){pass.horn=true;soundEffect('fortHorn101');}
-        q.dist=pass.a.at-125+155*clamp((pass.age-1.52)/.72,0,1);d=q.dist;
-        if(pass.age>=2.16&&!pass.roar){pass.roar=true;soundEffect('samsonRoar102');}
-        if(pass.age>=3.0){q.gatePass=null;adventureNotice98(q,'GATE OPEN · KEEP GOING!');syncButtons();}
+        q.dist=pass.a.at-125+155*clamp((pass.age-4.32)/.72,0,1);d=q.dist;
+        if(pass.age>=5.04&&!pass.roar){pass.roar=true;soundEffect('samsonRoar102');}
+        if(pass.age>=5.95){q.gatePass=null;adventureNotice98(q,'GATE OPEN · KEEP GOING!');syncButtons();}
         return;
       }
       if(q.gateTap>0){q.gateTap=Math.max(0,q.gateTap-dt);if(q.gateTap===0){q.beat=0;adventureNotice98(q,'DOUBLE TAP QUICKLY IN GREEN');}return;}
@@ -5280,6 +5282,19 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     g.restore();
     if(active){text(side===1?'Pride':a.name,xx,base-203*s,21,'#fff0c0','center');text(['SWORD','SPEAR','AXE','MACE','CLUB'][wi],xx,base+17*s,14,'#fff0c0','center');}
   }
+  // Three original attack gestures. Interpolated poses drive the sword and its trailing arc.
+  function fortPose103(q,u,bob=0){
+    const rest=[q.giant?716:766,460+bob,q.giant?.30:.41,1];
+    const styles=[
+      [[0,rest],[.20,[765,398,.94,1]],[.62,[386,352,-1.32,1]],[1,rest]],
+      [[0,rest],[.23,[315,385,-1.24,1]],[.65,[680,352,1.28,1]],[1,rest]],
+      [[0,rest],[.23,[450,216,-.16,.80]],[.58,[455,338,1.95,.95]],[.73,[472,430,2.40,.84]],[1,rest]]
+    ];
+    const frames=styles[q.swingStyle%3];u=clamp(u,0,1);
+    for(let i=1;i<frames.length;i++){if(u<=frames[i][0]){
+      const [a,p]=frames[i-1],[b,n]=frames[i];let t=(u-a)/(b-a);t=t*t*(3-2*t);return p.map((v,j)=>v+(n[j]-v)*t);
+    }}return rest;
+  }
   function fortHands99(q){
     const bob=q.encounter?Math.sin(q.t*3)*2:Math.sin(q.t*10)*5;
     g.save();g.translate(126,472+bob);g.rotate(-.16);
@@ -5288,8 +5303,19 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     poly([[-75,10],[-66,-44],[-39,-65],[18,-74],[48,-43],[54,10],[0,24]],'#527e80');
     rect(-9,-65,16,75,'#eac98b');rect(-41,-45,80,15,'#eac98b');ellipse(0,-29,9,9,'#fff2cb');
     g.restore();
-    const swing=q.swing>0?Math.sin((1-q.swing/.34)*Math.PI):0;
-    g.save();g.translate((q.giant?716:766)-260*swing,460-37*swing+bob);g.rotate((q.giant?.30:.41)-1.46*swing);
+    const u=q.swing>0?clamp(1-q.swing/.42,0,1):1;
+    const pose=fortPose103(q,u,bob);
+    if(q.swing>0&&u>.25&&u<.86){
+      // Trace the actual blade rather than reusing one decorative swipe arc.
+      g.save();g.lineCap='round';g.lineJoin='round';
+      const blade=q.giant?360:269;
+      for(let j=0;j<3;j++){
+        const len=blade*(1-j*.19);g.beginPath();
+        for(let i=0;i<=18;i++){const v=clamp(u-.26+i*.26/18,.20,.74),[x,y,a,z]=fortPose103(q,v,bob),xx=x+Math.sin(a)*len*z,yy=y-Math.cos(a)*len*z;if(i===0)g.moveTo(xx,yy);else g.lineTo(xx,yy);}
+        g.strokeStyle=q.giant?'rgba(132,246,242,'+(.58-j*.12)+')':'rgba(255,228,156,'+(.65-j*.16)+')';g.lineWidth=(q.giant?18:11)-j*3;g.stroke();
+      }g.restore();
+    }
+    g.save();g.translate(pose[0],pose[1]);g.rotate(pose[2]);g.scale(pose[3],pose[3]);
     poly([[-25,62],[-28,13],[-13,-14],[25,-16],[49,16],[76,64]],'#415d70');
     poly([[-15,17],[-25,-3],[-20,-38],[-7,-46],[19,-40],[29,-23],[24,15]],'#b98057');
     rect(-15,-42,30,51,'#71513b');for(let i=0;i<5;i++)rect(-15,-40+i*9,30,3,'#ba965b');
@@ -5308,7 +5334,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       rect(-3,-210,6,152,'#f7f5db');
     }
     g.restore();
-    if(swing>.1){g.strokeStyle=q.giant?'rgba(126,245,240,.86)':'rgba(255,238,166,.8)';g.lineWidth=q.giant?17:8;g.beginPath();g.arc(510,350,q.giant?325:190,-2.85,-.25);g.stroke();}
+
   }
   function fortPillars100(q,a,collapse=0){
     // Stylised temple interior. No people or injuries depicted during collapse.
@@ -5361,7 +5387,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(q.gatePass){
       const age=q.gatePass.age;
       if(age<.65){text('GATES OPENING!',450,108,26,'#fff3cf','center');}
-      else if(age<2.16){
+      else if(age<4.32){
         text('SAMSON SOUNDS HIS HORN',450,108,24,'#fff3cf','center');
         // First-person view of an original curved bronze war horn being raised.
         g.save();g.translate(435,420);g.rotate(-.28);
@@ -8585,18 +8611,50 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       const src=ac.createBufferSource(),amp=ac.createGain();src.buffer=bank85;src.connect(amp);amp.connect(fx);const t=ac.currentTime;
       amp.gain.setValueAtTime(1.7,t);amp.gain.setValueAtTime(1.7,t+clip[1]-.12);amp.gain.linearRampToValueAtTime(0,t+clip[1]);src.start(t,clip[0],clip[1]);return true;
     }
+    function warHorn103(freq,dur,t){
+      const mix=ac.createGain(),env=ac.createGain(),filter=ac.createBiquadFilter();
+      filter.type='lowpass';filter.Q.value=.75;filter.frequency.setValueAtTime(320,t);
+      filter.frequency.exponentialRampToValueAtTime(1150,t+.16);filter.frequency.exponentialRampToValueAtTime(520,t+dur);
+      env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(.32,t+.14);
+      env.gain.linearRampToValueAtTime(.29,t+dur*.66);env.gain.linearRampToValueAtTime(.21,t+dur*.86);env.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      mix.connect(filter);filter.connect(env);env.connect(fx);
+      const lfo=ac.createOscillator(),vib=ac.createGain();lfo.frequency.value=4.7;vib.gain.value=13;lfo.connect(vib);lfo.start(t);lfo.stop(t+dur+.02);
+      for(const [mul,kind,weight,detune] of [[1,'sawtooth',.58,-7],[1,'triangle',.40,7],[2,'triangle',.23,-3],[3,'sine',.11,5]]){
+        const o=ac.createOscillator(),a=ac.createGain();o.type=kind;o.detune.value=detune;
+        o.frequency.setValueAtTime(freq*mul*.92,t);o.frequency.exponentialRampToValueAtTime(freq*mul,t+.16);o.frequency.exponentialRampToValueAtTime(freq*mul*.97,t+dur);
+        a.gain.value=weight;vib.connect(o.detune);o.connect(a);a.connect(mix);o.start(t);o.stop(t+dur+.02);
+      }
+      hiss(Math.min(.25,dur),.035,t,fx,650);
+    }
+    function swordWhoosh103(giant,style,t){
+      const smash=style===2,back=style===1,dur=giant?.40:.32;
+      const n=ac.createBufferSource(),f=ac.createBiquadFilter(),env=ac.createGain();n.buffer=noise;
+      f.type='bandpass';f.Q.value=.65;
+      f.frequency.setValueAtTime(smash?950:back?1700:650,t);f.frequency.exponentialRampToValueAtTime(smash?2600:3900,t+.14);f.frequency.exponentialRampToValueAtTime(giant?210:570,t+dur);
+      env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(giant?.50:.38,t+.12);env.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      n.connect(f);f.connect(env);env.connect(fx);n.start(t);n.stop(t+dur+.01);
+      tone(giant?220:455,giant?34:74,dur,.15,'sawtooth',t,fx);
+      tone(smash?780:1160,smash?140:390,.18,.085,'triangle',t+.08,fx);
+      if(giant||smash)tone(95,30,.28,.18,'sine',t+.12,fx);
+    }
+    function swordClash103(giant,style,t){
+      const hit=t+.17,heavy=giant||style===2;
+      hiss(.16,.24,hit,fx,2350);
+      for(const [hz,vol,dur] of [[780,.14,.30],[1240,.12,.33],[2130,.065,.22],[3180,.035,.14]])tone(hz,hz*.97,dur,vol,'sine',hit,fx);
+      tone(heavy?105:155,heavy?27:49,.28,heavy?.30:.18,'sine',hit,fx);
+      if(giant){hiss(.20,.12,hit+.065,fx,900);tone(410,84,.24,.12,'triangle',hit+.025,fx);}
+    }
     function effect(kind, duration) {
       if (!ac || !enabled || ac.state!=='running') return;
       const t=ac.currentTime;
       if(playSfx85(kind))return;
       kind=({jump85:'flap',slide85:'waterSplash',ramp85:'bossLaunch',boom85:'bomb',treasure85:'buy',roll85:'tunnel'})[kind]||kind;
-      if(kind==='swordSwing101'){hiss(.26,.23,t,fx,2100);tone(340,80,.25,.13,'sawtooth',t,fx);tone(940,470,.12,.055,'triangle',t+.035,fx);return;}
-      if(kind==='giantSwing100'){hiss(.40,.27,t,fx,1250);tone(170,35,.38,.24,'sawtooth',t,fx);tone(750,145,.32,.12,'triangle',t+.025,fx);tone(85,28,.30,.22,'sine',t+.07,fx);return;}
-      if(kind==='swordImpact101'){tone(1350,640,.22,.09,'triangle',t,fx);hiss(.14,.21,t,fx,3500);tone(92,35,.18,.18,'sine',t,fx);return;}
+      if(kind==='swordSwing103'||kind==='giantSwing103'){swordWhoosh103(kind==='giantSwing103',duration,t);return;}
+      if(kind==='swordImpact103'||kind==='giantImpact103'){swordClash103(kind==='giantImpact103',duration,t);return;}
       if(kind==='guardStrike101'){hiss(.24,.20,t,fx,2000);tone(190,44,.27,.24,'sawtooth',t,fx);tone(85,33,.24,.24,'sine',t+.04,fx);return;}
       if(kind==='samsonRoar102'||kind==='guardCry102'){fortVoice102(kind==='samsonRoar102');return;}
       if(kind==='gateOpen102'){hiss(.52,.10,t,fx,290);tone(115,38,.55,.18,'triangle',t,fx);return;}
-      if(kind==='fortHorn101'){tone(67,61,1.65,.20,'sawtooth',t,fx);tone(69,62,1.52,.15,'triangle',t+.04,fx);tone(134,122,1.15,.09,'triangle',t+.07,fx);hiss(.60,.065,t,fx,550);return;}
+      if(kind==='fortHorn101'){warHorn103(78,.75,t);warHorn103(58,2.65,t+.97);return;}
       if(kind==='bladeUnlock100'){tone(180,720,.36,.16,'triangle');hiss(.28,.13,t,fx,3000);return;}
       if(kind==='pillarPush100'){tone(110,54,.22,.13,'triangle');hiss(.18,.11,t,fx,380);return;}
       if(kind==='pillarRumble100'){tone(78,26,.88,.25,'sine');hiss(.95,.19,t,fx,280);return;}
