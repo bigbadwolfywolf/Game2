@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V95 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flappy Vicar V96 – The Road to Salvation</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
 html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
@@ -246,6 +246,20 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   #flappy-vicar-v10 [data-learning-toast][data-style="weapon"]{width:33.33%;padding:4px 5px}
   #flappy-vicar-v10 [data-learning-toast][data-style="first"],#flappy-vicar-v10 [data-learning-toast][data-style="story"]{width:min(65%,280px);padding:6px 8px;font-size:11px}
 }
+/* V96: contextual question marks follow the relevant canvas item. */
+#flappy-vicar-v10 [data-context-markers],#flappy-vicar-v10 [data-context-modal]{position:absolute;inset:auto;pointer-events:none;overflow:hidden}
+#flappy-vicar-v10 [data-context-markers]{z-index:3}
+#flappy-vicar-v10 [data-context-markers] button{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;min-width:44px;min-height:44px;padding:0!important;border:0;background:transparent!important;display:grid;place-items:center;pointer-events:auto;cursor:help;touch-action:manipulation;color:#fff;font:900 16px/1 system-ui,sans-serif!important}
+#flappy-vicar-v10 [data-context-markers] button[hidden]{display:none!important}
+#flappy-vicar-v10 [data-context-markers] button span{display:grid;place-items:center;width:24px;height:24px;border:2px solid #fff9d7;border-radius:50%;background:#23485c;color:#fff9d7;box-shadow:0 2px 5px #172c3c99;pointer-events:none}
+#flappy-vicar-v10 [data-context-markers] button[data-pickup="true"] span{background:#13643f}
+#flappy-vicar-v10 [data-context-markers] button:focus-visible span{outline:3px solid #ffd867;outline-offset:3px}
+#flappy-vicar-v10 [data-context-modal]{z-index:9;pointer-events:auto;display:flex;align-items:center;justify-content:center;background:#152739a6;padding:6px;line-height:1.35;touch-action:auto}
+#flappy-vicar-v10 [data-context-modal][hidden],#flappy-vicar-v10 [data-context-markers][hidden]{display:none!important}
+#flappy-vicar-v10 .context-card96{width:min(92%,420px);max-height:100%;overflow:auto;text-align:left;color:#203747;background:#fffdf6;border:2px solid #dcbd71;border-radius:12px;padding:10px 13px;box-shadow:0 4px 15px #16293b88;touch-action:pan-y}
+#flappy-vicar-v10 .context-card96 h3{font-size:clamp(15px,2.3vw,21px);line-height:1.15;color:#20473c;margin:0 0 5px}
+#flappy-vicar-v10 .context-card96 p{font-size:clamp(12px,1.8vw,15px)!important;line-height:1.35;margin:0 0 8px!important}
+#flappy-vicar-v10 .context-card96 button{width:100%;min-height:44px;background:#285f4c;color:#fff;border:0;border-radius:7px;font:bold 14px system-ui,sans-serif;padding:6px 9px!important;cursor:pointer}
 </style></head><body style="margin:0;padding:6px;padding:6px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));background:#f0f4f8">
 <div id="flappy-vicar-v10" style="font-family:system-ui,sans-serif;text-align:center;color:#203047">
   <div class="play-frame">
@@ -267,11 +281,13 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   </div>
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V95…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V96…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
   <div data-learning-toast role="status" aria-live="polite" hidden><strong></strong><span></span></div>
+  <div data-context-markers aria-label="First-appearance learning tips"></div>
+  <div data-context-modal hidden role="dialog" aria-modal="true" aria-labelledby="context-title-v96" aria-describedby="context-body-v96"><div class="context-card96"><h3 id="context-title-v96"></h3><p id="context-body-v96"></p><button type="button" data-context-close>Back to game ▶</button></div></div>
   <div class="ability-controls">
     <button data-action="fire" type="button" hidden disabled aria-label="Love Bomb"><span data-fire-label>Love Bomb</span><small data-fire-hint>Ready</small><span class="hold-meter" aria-hidden="true"></span></button>
   </div>
@@ -326,7 +342,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     <p>Top 10 runs on this browser. Scores save automatically; retrying a level does not create another entry.</p>
     <button type="button" data-action="new-run">Start new run from level 1</button>
   </details>
-  <p class="rules" style="font-size:13px;margin:4px 0">Tap to skip an intro. One optional random maths power-up question appears during gameplay per level. Use Questions: On/Off above the screen to turn quiz questions off or back on. Story summaries and interactive challenges remain. Vehicle upgrades: every £12,500 of earnings; Gunship, Spitfire and Great Eagle last £25,000 each. Jonah’s Great Fish lasts £37,500, three times the standard upgrade window. Two new Bible-inspired mounts: Balaam’s Donkey and Caravan Camel. After the eagle, the custom vehicle rotation repeats with hip-hop, bigger wheels and automatic spears. No cash is spent on upgrades. Levels 1–28 follow the Western Bible, ordered by biblical book and Gospel narrative. Level 29 is a review quiz with 20 Bible and 4 healthy-relationship questions. Levels 30–31 explore 1 Enoch and Jubilees, canonical in the Ethiopian Orthodox tradition but not in most Western Bibles. Optional levels 32–34 are fantasy bonus adventures and are not Bible related. Jonathan’s Secret Signal and the Battle of Jericho feature original maths challenges: set angle and power, observe gravity and wind, and reach distant flags with five different projectiles and symbol-coated falling debris, then practise trumpet signals at Jericho or arrow signals with Jonathan using two timed aiming taps. These target challenges are invented, not events in the Bible. These challenges are fictional arcade games. Four attempts per target; close shots earn money and points, and misses have no penalty. The third vehicle upgrade at £37,500 is a hydraulic lowrider. Water vehicle upgrades are reserved for Noah, Jonah and Paul’s shipwreck; the new calming-the-storm story uses its own fishing boat; all other courses use land or flying vehicles. The vehicle rides, companion love weapons and shields, extra fighting moves and arcade hazards are fictional gameplay, not events described in the Bible. Each stage offers one maths power-up question, with a rotating reward: a one-hit halo, three love bazooka shots, or £10,000 plus 2,000 points. Rewards carry to eligible action stages. The Nazareth workshop is a fictional carpentry activity inspired by Mark 6:3; use hand tools to make a stool, door and yoke. The Walking on Water chapter uses a 12-step balance challenge inspired by Matthew 14. The Bethlehem Star Run is an original fast olive-grove course; double tap to queue a downhill roll. High ledges offer optional £10,000 treasure chests. The Noah, Jonah and Paul water levels include fictional arcade interludes: automatic high water slides and waterfalls, fishing and speedboat rides. Noah’s Ark launches love hearts, peace symbols, smiling missiles and forgiveness torpedoes. Escape runs and reaction tests are fictional challenges inspired by the stories; the historical narrative does not contain these minigames. David vs Goliath: align the arrow, then tap quickly in the green zone for stronger combos. The Ascension is an eagle-only flight. Another level follows Elijah through a raven, a fiery chariot and a whirlwind. Both flights automatically fire love, peace and joy at symbolic flying foes; dodge red enemy shots and stone gates. Pentecost is a one-way jumping adventure with tunnels, walls, ramps and a skateboard at halfway. Tap in the air to perform tricks and land for bonus points. All regular platform stages feature extra routes. Complete the Western Bible quiz, then explore the Ethiopian stories and choose optional fantasy levels. Older leaderboard scores keep their original level numbers.</p>
+  <p class="rules" style="font-size:13px;margin:4px 0">Tap ? beside a new obstacle or power-up to pause and read its story or effect. Close the card to resume. Tap to skip an intro. One optional random maths power-up question appears during gameplay per level. Use Questions: On/Off above the screen to turn quiz questions off or back on. Story summaries and interactive challenges remain. Vehicle upgrades: every £12,500 of earnings; Gunship, Spitfire and Great Eagle last £25,000 each. Jonah’s Great Fish lasts £37,500, three times the standard upgrade window. Two new Bible-inspired mounts: Balaam’s Donkey and Caravan Camel. After the eagle, the custom vehicle rotation repeats with hip-hop, bigger wheels and automatic spears. No cash is spent on upgrades. Levels 1–28 follow the Western Bible, ordered by biblical book and Gospel narrative. Level 29 is a review quiz with 20 Bible and 4 healthy-relationship questions. Levels 30–31 explore 1 Enoch and Jubilees, canonical in the Ethiopian Orthodox tradition but not in most Western Bibles. Optional levels 32–34 are fantasy bonus adventures and are not Bible related. Jonathan’s Secret Signal and the Battle of Jericho feature original maths challenges: set angle and power, observe gravity and wind, and reach distant flags with five different projectiles and symbol-coated falling debris, then practise trumpet signals at Jericho or arrow signals with Jonathan using two timed aiming taps. These target challenges are invented, not events in the Bible. These challenges are fictional arcade games. Four attempts per target; close shots earn money and points, and misses have no penalty. The third vehicle upgrade at £37,500 is a hydraulic lowrider. Water vehicle upgrades are reserved for Noah, Jonah and Paul’s shipwreck; the new calming-the-storm story uses its own fishing boat; all other courses use land or flying vehicles. The vehicle rides, companion love weapons and shields, extra fighting moves and arcade hazards are fictional gameplay, not events described in the Bible. Each stage offers one maths power-up question, with a rotating reward: a one-hit halo, three love bazooka shots, or £10,000 plus 2,000 points. Rewards carry to eligible action stages. The Nazareth workshop is a fictional carpentry activity inspired by Mark 6:3; use hand tools to make a stool, door and yoke. The Walking on Water chapter uses a 12-step balance challenge inspired by Matthew 14. The Bethlehem Star Run is an original fast olive-grove course; double tap to queue a downhill roll. High ledges offer optional £10,000 treasure chests. The Noah, Jonah and Paul water levels include fictional arcade interludes: automatic high water slides and waterfalls, fishing and speedboat rides. Noah’s Ark launches love hearts, peace symbols, smiling missiles and forgiveness torpedoes. Escape runs and reaction tests are fictional challenges inspired by the stories; the historical narrative does not contain these minigames. David vs Goliath: align the arrow, then tap quickly in the green zone for stronger combos. The Ascension is an eagle-only flight. Another level follows Elijah through a raven, a fiery chariot and a whirlwind. Both flights automatically fire love, peace and joy at symbolic flying foes; dodge red enemy shots and stone gates. Pentecost is a one-way jumping adventure with tunnels, walls, ramps and a skateboard at halfway. Tap in the air to perform tricks and land for bonus points. All regular platform stages feature extra routes. Complete the Western Bible quiz, then explore the Ethiopian stories and choose optional fantasy levels. Older leaderboard scores keep their original level numbers.</p>
   <p class="rules" style="font-size:13px">Platform levels: jump through raised city tunnels, gather growth mushrooms and golden feathers, defeat symbolic Anger and other negative feelings with love, and collect 10-second invincibility stars, ride the skateboard from halfway through Pentecost and perform automatic ramp tricks. Speed runs include full loops and a three-burst jetpack unlocked halfway. Descending Watchers, giants and falling Sinai rocks are symbolic arcade challenges, not literal story events.</p>
   <p style="font-size:12px;margin:6px 0">Chapters 18–19: Ethiopian Orthodox Bible tradition (1 Enoch and Jubilees). These books are not in most Western Bibles. <a href="https://academic.oup.com/book/57955/chapter-abstract/475817665" target="_blank" rel="noopener">About these books (Oxford Academic)</a>.</p>
   <p class="desktop-instructions" style="font-size:14px;margin:12px 0 6px">SPACE / tap to flap or jump • Double tap for vehicle tricks • Auto weapons • F: Love Bomb • P: pause</p>
@@ -349,7 +365,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V95: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V96: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -366,7 +382,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V95: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V96: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -4070,7 +4086,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(e.code==='KeyP'&&!e.repeat){e.preventDefault();pause();}
   });
   document.addEventListener('keyup',e=>{if(e.code==='KeyF')endFire();});
-  window.addEventListener('blur',()=>{endFire();if(mode==='play')pause();});
+  window.addEventListener('blur',()=>{endFire();if(mode==='play'&&!tipOpen96)pause();});
   function roundedPath(x,y,w,h,r){
     if(w<0){x+=w;w=-w;}if(h<0){y+=h;h=-h;}
     r=Math.max(0,Math.min(r,w/2,h/2));
@@ -7058,46 +7074,145 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     fallingRock:['Falling rock','Mount Sinai is the setting of the revelation in Jubilees; falling rocks are an imagined hazard.'],
     sinaiCrag:['Sinai crag','The mountain setting recalls Moses receiving revelation; the crag is an arcade obstacle.']
   };
-  function visibleObstacleFacts95(){
-    if(specialCourse||fight||goliath||storyAim||boss)return [];
-    if(sinaiCourse){
-      return sinaiCourse.phase==='climb'?[{key:'sinai:ledge',title:'Mountain ledges',body:'Exodus 19: Moses goes up Mount Sinai. The timed ledges are an imagined climbing challenge.'}]:[];
+  // All ordinary obstacles get a context card; themed pickups get their actual in-game effect.
+  const obstacleLabels96={station:'Obstacle',car:'Moving obstacle',whistle:'Armoured obstacle',officer:'Guard',exmember:'Patrol',bomber:'Explosive hazard',devil:'Dangerous hazard',rightsTunnel:'Sealed passage',hellHole:'Ground pit',stuntFire:'Fire jump',safeguardWall:'Stone wall',rainbowGate:'Rainbow gate',safeguarder:'Shielded guardian',reviewer:'Shielded watcher',snake:'Serpent'};
+  const hazardAdvice96={station:'Fly around the obstacle or use automatic love weapons.',car:'Avoid its path or clear it with automatic fire.',whistle:'Keep clear; a collision can cost two lives.',officer:'Avoid or clear this obstacle.',exmember:'Avoid or clear this obstacle.',bomber:'Stay clear of the incoming explosive hazard.',devil:'Avoid contact; this is a particularly dangerous hazard.',rightsTunnel:'Fly over the sealed tunnel. It cannot be shot through.',hellHole:'Stay above the pit; falling into it is dangerous.',stuntFire:'Jump over the flames using the nearby ramp.',safeguardWall:'Find the open route over, under or through the wall.',rainbowGate:'Fly through the rainbow-coloured opening.',safeguarder:'Weapons cannot clear this guardian. Avoid its projectiles.',reviewer:'Weapons cannot clear this guardian. Avoid its projectiles.',snake:'Watch for the serpent rising from the ground.'};
+  const pickupFacts96={
+    shieldPickup:['Shield','Absorbs one lost life.'],dust:['Life bonus','Restores one life, up to five.'],adults:['Support','Adds £4,000 and one life.'],family:['Family supplies','Adds £10,000 and one life.'],boy:['Special supplies','Adds £10,000.'],tithings:['Donation','Adds £5,000.'],political:['Power surge','Restores a life and unlocks temporary automatic fire.'],exorcism:['Light tokens','Restores a life and adds two lightning strikes.'],bentOfficer:['Life bonus','Restores one life.'],holyWater:['Water flask','Stores a water charge to clear an obstacle.'],minigun:['Flower minigun','Adds five seconds of automatic flower fire.'],baptism:['Purifying water','Adds £10,000 and six obstacle clears.'],turbo:['Nitro boost','Boosts bike speed for four seconds; Harley models also gain three smashes.'],teachingCloud:['Teaching cloud','Collect it for two lives.']
+  };
+  const runnerPickups96={life:['Life heart','Restores one life, up to five.'],shield:['Shield','Absorbs one lost life.'],mushroom:['Growth mushroom','Makes the vicar bigger and restores one life.'],invStar:['Invincibility star','Ten seconds of extra speed and protection.'],wing:['Golden feather','Short burst of speed and protection.'],power:['Light shield','Seven seconds of protection.'],treasure:['High-route treasure','Adds £10,000, 2,000 points and two shields.'],giftBlock:['Gift block','Jump into the block to reveal its hidden reward.'],spring:['Spring','Bounce up to the higher route.'],boost:['Speed pad','Gives a temporary speed boost.']};
+  const runnerStory96={23:'Luke 2: Mary and Joseph travel to Bethlehem; the road hazards are imagined.',24:'Mark 4: a storm threatens the disciples’ boat until Jesus calms it.',25:'John 6: Jesus feeds a crowd with five loaves and two fish; terrain hazards are imagined.',26:'Luke 10: the Samaritan helps a wounded traveller; this hazard is symbolic.',27:'Matthew 21: Jesus rides into Jerusalem; the road hazards are imagined.',28:'Luke 22: the disciples prepare the Passover meal; these hazards are imagined.'};
+  const powerStory96={
+    'Fig Leaves':'Genesis 3: Adam and Eve cover themselves with fig leaves.',
+    'Dove Feather':'Genesis 8: Noah sends out a dove to look for dry land.',
+    'Olive Branch':'Genesis 8: the dove returns to Noah with an olive leaf.',
+    'Smooth Stone':'1 Samuel 17: David chooses smooth stones for his sling.',
+    'David’s Sling':'1 Samuel 17: David faces Goliath with his sling.',
+    'Manna':'Exodus 16: the Israelites receive manna in the wilderness.',
+    'Moses’ Staff':'Exodus: Moses carries his staff as he leads the Israelites.',
+    'Star Fragment':'Matthew 2: a star guides the wise men towards Jesus.',
+    'Gift of Gold':'Matthew 2: the wise men offer gifts to Jesus.',
+    'Lily of the Field':'Matthew 6: Jesus speaks of the lilies of the field.',
+    'Honeycomb':'Judges 14: Samson finds honey in the lion’s carcass.',
+    'Shepherd’s Staff':'David was a shepherd before facing Goliath.'
+  };
+  function itemFact96(a){
+    if(isPickup(a)){
+      const base=pickupFacts96[a.type];if(!base)return null;
+      const title=themedPickupName(a.type)||base[0];
+      return {key:'pickup:'+a.type+':'+title,title,body:[powerStory96[title],base[1]].filter(Boolean).join(' '),pickup:true};
     }
-    if(mathCourse){
-      const r=mathCourse.rounds[mathCourse.index];
-      if(!r||r.type!=='flag'||mathCourse.finale)return [];
-      return [{key:level+':mathwall',title:mathCourse.jericho?'Jericho’s walls':'Signal practice',body:mathCourse.jericho?'Joshua 6: the walls of Jericho fall after the trumpets sound and the people shout. Ricocheting notes are an imaginary maths game.':'1 Samuel 20: Jonathan uses arrows to send David a warning. The maths targets and rubble are fictional.'}];
-    }
-    if(eagleCourse){
-      const e=eagleCourse,a=e.foes.find(o=>!o.used&&o.x-e.dist>=PX&&o.x-e.dist<W-30);
-      return a?[{key:level+':flightfoe',title:'Symbolic enemies',body:e.elijah?'The flight recalls Elijah’s journey in 2 Kings 2. These enemies represent negative feelings, not figures in the story.':'Acts 1 describes Jesus ascending; the flight gates and enemies are symbolic arcade challenges.'}]:[];
-    }
-    if(runCourse){
-      const q=runCourse;if(q.cfg.plagues){
-        // Each of the ten plagues gets one fact when its stage first starts.
-        const k=Math.max(0,q.plague);return [{key:'plague:'+k,title:'Plague '+(k+1)+' · '+PLAGUES[k][0],body:plagueFacts95[k]}];
+    const special=specialObstacleFacts95[a.special],title=special?.[0]||obstacleName(a.type)||obstacleLabels96[a.type]||'Course obstacle';
+    const story=special?.[1]||obstacleFacts95[level]?.[a.type]||(level===1&&a.type==='station'?'Genesis 3 describes the serpent’s temptation and thorns growing after disobedience. This thorn thicket is an imagined obstacle.':chapter()?'A fictional obstacle in the fantasy bonus stage.':'An imagined arcade obstacle inspired by '+storyName(level)+', not necessarily described in the Bible.');
+    return {key:'obstacle:'+level+':'+(a.special||a.type)+(a.type==='safeguardWall'?':'+(a.layout||'wall'):''),title,body:story+' '+(hazardAdvice96[a.type]||'Avoid contact.'),pickup:false};
+  }
+  function contextCandidates96(){
+    const out=[];
+    const add=(ref,x,y,info)=>{if(info&&Number.isFinite(x)&&Number.isFinite(y)&&x>=12&&x<=W-12&&y>=TOP-8&&y<=H-12)out.push({...info,ref,x,y});};
+    if(specialCourse){const q=specialCourse;if(q.kind==='escape'){
+      for(const a of q.hazards){const ahead=a.at-q.dist;if(a.passed||ahead<0||ahead>850)continue;const z=clamp(1-ahead/850,0,1)**2;add(a,450+15+z*118,145+z*305-21-z*53,{key:level+':escape-rock',title:'Escape route obstacle',body:'Jump to clear the rocks. The escape run is a fictional arcade illustration of '+storyName(level)+'.'});}
+    }return out;}
+    if(sinaiCourse){const q=sinaiCourse;if(q.phase==='climb'){const a=q.ledges[q.height+1];if(a)add(a,a.x+a.w/2,390-(a.y-q.camera)-18,{key:'sinai:ledge',title:'Mountain ledge',body:'Exodus 19: Moses goes up Mount Sinai. Time your jump onto the next ledge; this climbing challenge is imagined.'});}return out;}
+    if(mathCourse){const q=mathCourse,r=q.rounds[q.index];if(r&&r.type==='flag'&&!q.finale)for(const a of r.obstacles){if(a.broken)continue;add(a,a.x+a.w*.65,a.top-12,{key:level+':math:'+a.kind,title:a.kind,body:(q.jericho?'Joshua 6: Jericho’s walls fall after the trumpets sound and the people shout.':'1 Samuel 20: Jonathan uses arrows to warn David.')+' This obstacle is an imagined maths target hazard.'+(a.reflect?' The blue face reflects notes.':' Falling debris can hit the flag.')});}return out;}
+    if(eagleCourse){const e=eagleCourse;for(const a of e.gates){if(a.used||a.hit)continue;add(a,a.x-e.dist+50,a.center-a.half-12,{key:level+':flight-gate',title:'Flight gate',body:'Fly through the gap. These gates are a fictional arcade challenge inspired by '+storyName(level)+'.'});}
+      for(const a of e.foes){if(a.used)continue;add(a,a.x-e.dist+24,flightFoeY(e,a)-a.r-12,{key:level+':flight:'+a.name,title:a.name,body:'A symbolic negative emotion, not a figure in the Bible story. Avoid contact and use automatic love fire.'});}return out;}
+    if(fight||goliath||storyAim)return out;
+    if(boss){add(boss,boss.x+45,boss.y-75,{key:level+':boss',title:bossName(),body:'The final challenge is an arcade interpretation of '+storyName(level)+'. Avoid hazards and use your automatic weapons.'});for(const a of bossPickups)if(!a.used)add(a,a.x+a.w*.7,a.y-12,itemFact96(a));return out;}
+    if(runCourse){const q=runCourse;if(q.cfg.workshop||q.cfg.waterWalk||q.stop||q.seaOpening>0)return out;
+      const shift=q.cfg.exodus?200:0;
+      for(const a of q.objects){if(a.used||a.drop&&a.dropAge===null)continue;
+        const wx=runnerEnemy(a)?runnerEnemyX(q,a):a.x,x=wx-d+shift;
+        if(q.cfg.plagues&&a.kind==='hazard'){const k=a.plague;add(a,x+25,420-(a.h||40)-12,{key:'plague:'+k,title:'Plague '+(k+1)+' · '+PLAGUES[k][0],body:plagueFacts95[k]+' '+PLAGUES[k][1]});continue;}
+        const reward=runnerPickups96[a.kind];
+        if(reward){const yy=Number.isFinite(a.y)?a.y:runnerGround(wx)-18;add(a,x+17,yy-25,{key:'runner-pickup:'+a.kind,title:reward[0],body:reward[1],pickup:true});continue;}
+        if(a.kind==='token'&&q.cfg.gospel){add(a,x+15,a.y-23,{key:level+':token',title:q.cfg.plural,body:runnerStory96[level]+' Collect these as you travel.',pickup:true});continue;}
+        if(['hazard','anger','devil'].includes(a.kind)){
+          const yy=runnerEnemy(a)?runnerEnemyBase(a,wx):runnerGround(wx);
+          const title=a.name||(a.kind==='devil'?'Symbolic devil':q.cfg.hazard||'Road hazard');
+          const story=runnerStory96[level]||(q.cfg.exodus?'Exodus 14: Moses leads the Israelites away from Pharaoh. The jumping hazards are imagined.':q.cfg.sermon?'Matthew 5–7: Jesus teaches love, mercy and peace. These hazards are symbolic.':'An imagined obstacle in '+storyName(level)+'.');
+          add(a,x+17,yy-(a.h||40)-13,{key:level+':runner:'+a.kind+':'+title,title,body:story+(a.kind==='anger'?' Land on top to overcome it with love.':' Jump over it.')});
+        }
       }
-      if(q.cfg.workshop||q.cfg.waterWalk)return [];
-      if(q.cfg.exodus&&!seenObstacles95.has(level+':pharaoh'))return [{key:level+':pharaoh',title:'Pharaoh’s pursuit',body:'Exodus 14: Pharaoh’s army pursues the Israelites towards the sea. The car and love missiles are invented.'}];
-      const a=q.objects.find(o=>!o.used&&o.x-d>=PX&&o.x-d<W-30&&(o.kind==='hazard'||o.kind==='anger'||o.kind==='devil')&&!seenObstacles95.has(level+':runner:'+o.kind));
-      if(!a)return [];
-      const specific=q.cfg.gospel?({23:'Luke 2: Mary and Joseph travel to Bethlehem; the road hazards are imagined.',24:'Mark 4: a storm threatens the disciples’ boat until Jesus calms it.',25:'John 6: Jesus feeds a crowd with five loaves and two fish; terrain hazards are imagined.',26:'Luke 10: the Samaritan helps a wounded traveller; this hazard is symbolic.',27:'Matthew 21: Jesus rides into Jerusalem; these road hazards are imaginary.',28:'Luke 22: the disciples prepare the Passover meal; these hazards are imaginary.'}[level]):q.cfg.exodus?'Exodus 14: Moses leads the Israelites away from Pharaoh. The jumping hazards are imaginary.':level===12?'Matthew 5–7: Jesus teaches love, mercy and peace. Anger and other hazards are symbolic.':null;
-      return specific?[{key:level+':runner:'+a.kind,title:a.name||q.cfg.hazard||'Story obstacle',body:specific}]:[];
+      if(q.cfg.plagues&&q.plague===9){add(q,goal+PX-d+44,274,{key:'plague:9',title:'Plague 10 · Passover',body:plagueFacts95[9]+' Carry the child to the marked doorway.'});}
+      for(const a of q.gaps||[])add(a,a.x-d+shift+a.w/2,runnerGround(a.x)-24,{key:level+':gap',title:'Ground gap',body:'Jump across the gap. This obstacle is invented for the arcade challenge.'});
+      for(const a of q.walls||[])add(a,a.x-d+shift+a.w*.7,420-a.h-12,{key:level+':wall',title:'Wall',body:'Jump onto or over the wall. This is an imagined arcade obstacle.'});
+      for(const a of q.arches||[])add(a,a.x-d+shift+a.w*.7,a.top-12,{key:level+':arch',title:'Raised tunnel',body:'Jump through the opening in the tunnel. This is an imagined arcade obstacle.'});
+      if(q.cfg.exodus){
+        for(const a of q.hills||[])if(!a.done)add(a,a.x-d+shift+65,runnerGround(a.x)-156,{key:level+':steep-hill',title:'Steep hill',body:'Exodus 14 describes the Israelites leaving Egypt. The steep hills are an imagined challenge. Tap rapidly to climb, then enjoy the automatic descent.'});
+        for(const a of q.tunnels||[])add(a,a.x-d+shift+44,runnerGround(a.x)-165,{key:level+':rock-tunnel',title:'Rock tunnel',body:'Run through the tunnel. The Israelites’ real journey in Exodus 14 does not describe these arcade tunnels.'});
+        for(const a of q.pursuers||[])if(!a.down)add(a,PX-a.lag+shift,runnerGround(d+PX-a.lag)-110,{key:level+(a.pharaoh?':pharaoh':':soldier'),title:a.pharaoh?'Pharaoh’s pursuit':'Pharaoh’s soldiers',body:'Exodus 14: Pharaoh’s army pursues the Israelites towards the sea. The modern car and love missiles are imaginary.'});
+      }
+      return out;
     }
-    const list=[];
+    for(const a of waterEvents)if(a.kind!=='fish'&&!a.done&&waterRide())add(a,a.at+PX-d+(a.kind==='slide'?65:a.len*.38),a.kind==='slide'?190:192,{key:level+':water:'+a.kind,title:a.kind==='slide'?'Water slide':'Waterfall',body:'This is an imagined water adventure, not an event described in '+storyName(level)+'. '+(a.kind==='slide'?'Tap to leap onto the high slide, then ride down automatically.':'Ride the waterfall down automatically.')});
+    for(const a of tunnels)if(!a.entered)add(a,a.x-d+40,a.roof-15,{key:level+':bonus-tunnel',title:'Bonus tunnel',body:'Line up with the opening to enter the bonus passage. This is an imagined arcade feature.',pickup:true});
+    for(const a of secretRoutes)if(!a.used)add(a,a.x-d+40,a.top+20,{key:level+':secret-route',title:'Secret shortcut',body:'Enter the highlighted passage to earn bonus points and a shortcut. This is an imagined arcade feature.',pickup:true});
     for(const a of items){
-      if(a.used||a.destroyed||isPickup(a)||!itemAvailable(a)||a.x-d<PX||a.x-d>W-30)continue;
-      const fact=specialObstacleFacts95[a.special],label=bibleChapter()?.obstacles[a.type],body=obstacleFacts95[level]?.[a.type];
-      if(fact)list.push({key:level+':'+a.special,title:fact[0],body:fact[1]});
-      else if(!chapter()&&label&&body)list.push({key:level+':'+a.type,title:label,body});
-      else if(!chapter()&&label)list.push({key:level+':'+a.type,title:label,body:'A symbolic arcade obstacle inspired by '+storyName(level)+'. This hazard is not necessarily described in the Bible.'});
+      if(a.used||a.destroyed||!itemAvailable(a))continue;
+      const x=a.x-d;if(x+a.w<12||x>W-12)continue;
+      const info=itemFact96(a);if(info)add(a,clamp(x+a.w*.78,12,W-12),clamp(a.y-14,TOP+12,FLOOR-22),info);
     }
-    return list;
+    return out;
+  }
+  // Each marker belongs to the first visible instance of its type, not later copies.
+  const contextLayer96=root.querySelector('[data-context-markers]'),contextModal96=root.querySelector('[data-context-modal]'),contextClose96=root.querySelector('[data-context-close]');
+  const contextSeen96=new Set(),contextActive96=new Map();
+  let tipOpen96=false,tipFrozenT96=0,tipCurrent96=null,tipDismissClick96=false,contextBoundsKey96="";
+  function contextBounds96(){
+    const box=c.getBoundingClientRect(),parent=c.parentElement.getBoundingClientRect();
+    const left=box.left-parent.left,top=box.top-parent.top;
+    const key=[left,top,box.width,box.height].join(':');
+    if(key!==contextBoundsKey96){contextBoundsKey96=key;for(const el of [contextLayer96,contextModal96]){
+      el.style.left=left+'px';el.style.top=top+'px';el.style.width=box.width+'px';el.style.height=box.height+'px';
+    }}
+    return box;
+  }
+  function closeContext96(){
+    if(!tipOpen96)return;tipOpen96=false;tipCurrent96=null;contextModal96.hidden=true;
+    c.focus({preventScroll:true});
+  }
+  function openContext96(entry){
+    if(mode!=='play'||tipOpen96)return;
+    tipOpen96=true;tipCurrent96=entry.key;tipFrozenT96=performance.now();endFire();
+    contextModal96.querySelector('h3').textContent=entry.title;
+    contextModal96.querySelector('p').textContent=entry.body;
+    contextBounds96();contextModal96.hidden=false;
+    contextLayer96.hidden=true;paintToast95(null);contextClose96.focus({preventScroll:true});
+    const marker=contextActive96.get(entry.key);if(marker){marker.button.remove();contextActive96.delete(entry.key);}
+  }
+  contextClose96.addEventListener('click',closeContext96);
+  // A tap outside first closes the card; it must never also jump/fire/restart.
+  document.addEventListener('pointerdown',e=>{tipDismissClick96=false;if(tipOpen96&&!contextModal96.querySelector('.context-card96').contains(e.target)){e.preventDefault();e.stopImmediatePropagation();tipDismissClick96=true;closeContext96();}},true);
+  document.addEventListener('click',e=>{if(tipDismissClick96){tipDismissClick96=false;e.preventDefault();e.stopImmediatePropagation();return;}if(tipOpen96&&!contextModal96.querySelector('.context-card96').contains(e.target)){e.preventDefault();e.stopImmediatePropagation();closeContext96();}},true);
+  document.addEventListener('keydown',e=>{if(!tipOpen96)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeContext96();}else if(e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();contextClose96.focus();}else if(!['Enter',' '].includes(e.key)||document.activeElement!==contextClose96){e.preventDefault();e.stopImmediatePropagation();}},true);
+  function updateContext96(){
+    if(tipOpen96){contextBounds96();return;}
+    const playing=mode==='play';contextLayer96.hidden=!playing;if(!playing)return;
+    const box=contextBounds96();if(!box.width||!box.height)return;
+    const candidates=contextCandidates96(),byRef=new Map(candidates.map(a=>[a.ref,a]));
+    for(const [key,m] of contextActive96){const a=byRef.get(m.ref);if(!a||a.key!==key){m.button.remove();contextActive96.delete(key);}}
+    const occupied=[];
+    function place(a){
+      const x=a.x/W*box.width,y=a.y/H*box.height;
+      const offsets=[[0,0],[28,0],[-28,0],[0,-32],[0,32],[30,-30],[-30,-30],[30,30],[-30,30]];
+      for(const [dx,dy] of offsets){const xx=clamp(x+dx,22,Math.max(22,box.width-22)),yy=clamp(y+dy,22,Math.max(22,box.height-22));
+        if(!occupied.some(o=>Math.hypot(o.x-xx,o.y-yy)<43)){const p={x:xx,y:yy};occupied.push(p);return p;}}
+      return null;
+    }
+    function move(m,a){const p=place(a);m.button.hidden=!p;if(p){m.button.style.left=p.x+'px';m.button.style.top=p.y+'px';}return !!p;}
+    for(const m of contextActive96.values()){const a=byRef.get(m.ref);move(m,a);}
+    for(const a of candidates){if(contextSeen96.has(a.key)||contextActive96.has(a.key))continue;
+      const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Learn about '+a.title);b.dataset.pickup=String(!!a.pickup);
+      const span=document.createElement('span');span.textContent='?';span.setAttribute('aria-hidden','true');b.appendChild(span);
+      const m={ref:a.ref,button:b};if(!move(m,a))continue;
+      b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openContext96(a);});
+      contextLayer96.appendChild(b);contextActive96.set(a.key,m);contextSeen96.add(a.key);
+    }
   }
   // One non-blocking, readable overlay at a time. Details can be reopened via the vehicle name.
   const rideInfoBtn95=root.querySelector('[data-vehicle-info]'),rideDetails95=root.querySelector('[data-vehicle-details]'),toast95=root.querySelector('[data-learning-toast]');
-  const seenRides95=new Set(),seenObstacles95=new Set();
-  let currentRide95=undefined,lastPlayingRide95=null,storyToast95=null,storyToastTime95=0,obstacleLevel95=null,storyQueue95=[],manualRide95=false,toastSignature95='';
+  const seenRides95=new Set();
+  let currentRide95=undefined,lastPlayingRide95=null,storyToast95=null,storyToastTime95=0,obstacleLevel95=null,manualRide95=false,toastSignature95='';
   function updateRideInfo95(info){
     if(info===currentRide95||(info&&currentRide95&&info.key===currentRide95.key&&info.name===currentRide95.name))return;
     currentRide95=info;manualRide95=false;rideDetails95.hidden=true;rideInfoBtn95.setAttribute('aria-expanded','false');
@@ -7116,7 +7231,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   }
   function updateLearning95(dt){
     const info=currentRideFact95();updateRideInfo95(info);
-    if(level!==obstacleLevel95){obstacleLevel95=level;storyQueue95=[];storyToast95=null;storyToastTime95=0;lastPlayingRide95=null;}
+    if(level!==obstacleLevel95){obstacleLevel95=level;storyToast95=null;storyToastTime95=0;lastPlayingRide95=null;}
     if(mode!=='play'){paintToast95(null);return;}
     storyToastTime95=Math.max(0,storyToastTime95-dt);
     const playingKey=info?info.key+':'+info.name:null;
@@ -7128,14 +7243,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
         storyToastTime95=first?6:2.5;
       }
     }
-    for(const entry of visibleObstacleFacts95()){
-      if(seenObstacles95.has(entry.key))continue;
-      seenObstacles95.add(entry.key);storyQueue95.push({...entry,style:'story'});
-    }
-    if(storyToastTime95<=0){
-      storyToast95=storyQueue95.shift()||null;
-      if(storyToast95)storyToastTime95=4.5;
-    }
+    if(storyToastTime95<=0)storyToast95=null;
     if(storyToast95){paintToast95(storyToast95);return;}
     if(weaponNoticeTime>0&&!runCourse&&!mathCourse&&!sinaiCourse&&!eagleCourse&&!specialCourse){
       const w=chariotActive()&&chariotTier()>0?chariotWeapon():rideWeapon94();
@@ -7823,7 +7931,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   function frame(t){
     const dt=Math.min(.05,Math.max(0,(t-(last||t))/1000));last=t;
     try{
-      update(dt);draw(t);updateLearning95(dt);if(mode==='intro'){rect(W-194,8,186,34,'#203747');text('TAP TO SKIP ▶',W-101,31,17,'#fff1b5','center');}
+      if(!tipOpen96)update(dt);draw(tipOpen96?tipFrozenT96:t);if(!tipOpen96)updateLearning95(dt);updateContext96();if(mode==='intro'){rect(W-194,8,186,34,'#203747');text('TAP TO SKIP ▶',W-101,31,17,'#fff1b5','center');}
       if(root.dataset.gameReady!=='true'&&root.gameFrameReady)root.gameFrameReady();
       requestAnimationFrame(frame);
     }catch(err){
