@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Quest: The Greatest Stories · Flappy Vicar V124</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Quest: The Greatest Stories · Flappy Vicar V125</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
 html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
@@ -385,9 +385,41 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
 @keyframes sinaiGuide124{0%,100%{box-shadow:0 0 0 0 #ffb74300}50%{box-shadow:0 0 0 4px #ffb743}}
 @media(max-width:600px){#flappy-vicar-v10 .guide-banner124{font-size:12px;padding:3px 5px;gap:4px}#flappy-vicar-v10 .sinai-controls109 .sinai-buttons109 button{min-height:44px;font-size:13px!important;padding:6px 2px!important}}
 @media(prefers-reduced-motion:reduce){#flappy-vicar-v10 .sinai-controls109.guide-active124 .sinai-buttons109{animation:none}}
+/* V125: fullscreen theatre mode, with an accessible exit and landscape-side controls. */
+#flappy-vicar-v10 [data-fullscreen125]{background:#203747;color:#fff;border:2px solid #8fadb9;border-radius:9px;font-weight:800;cursor:pointer;min-height:44px;white-space:normal}
+#flappy-vicar-v10 [data-fullscreen125]:focus-visible{outline:3px solid #ffc654;outline-offset:2px}
+#flappy-vicar-v10 [data-fullscreen125] .fs-icon125{font-size:20px;vertical-align:middle;margin-right:4px}
+#flappy-vicar-v10.fullscreen125{position:fixed;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));background:#101d2a;color:#fff!important;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;z-index:2147483647}
+#flappy-vicar-v10.fullscreen125::backdrop{background:#101d2a}
+#flappy-vicar-v10.fullscreen125 > :not(.play-frame):not(.leaderboard):not(dialog){display:none!important}
+#flappy-vicar-v10.fullscreen125 > .leaderboard:not([open]){display:none!important}
+#flappy-vicar-v10.fullscreen125 .game-title-bar,#flappy-vicar-v10.fullscreen125 .quest114-settings,#flappy-vicar-v10.fullscreen125 .quest114-objectives{display:none!important}
+#flappy-vicar-v10.fullscreen125 .play-frame{display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-height:var(--full-height125,0px);gap:4px}
+#flappy-vicar-v10.fullscreen125 .game-ui125{width:100%;flex:none;min-width:0}
+#flappy-vicar-v10.fullscreen125 .main-controls{margin:0 auto 4px!important;gap:4px!important;padding:0}
+#flappy-vicar-v10.fullscreen125 .main-controls [data-fullscreen125]{order:-1;background:#334e60}
+#flappy-vicar-v10.fullscreen125 .game-screen > canvas{aspect-ratio:900/510!important;border-radius:5px!important}
+#flappy-vicar-v10.fullscreen125 .game-screen:not(.math-active):not(.answer-round117):not(.school-challenge117){aspect-ratio:900/510!important}
+#flappy-vicar-v10.fullscreen125.side125 .play-frame{display:grid;grid-template-columns:minmax(0,1fr) clamp(152px,23%,220px);align-items:center;justify-content:stretch;gap:6px}
+#flappy-vicar-v10.fullscreen125.side125 .game-screen{grid-column:1;grid-row:1;align-self:center}
+#flappy-vicar-v10.fullscreen125.side125 .game-ui125{grid-column:2;grid-row:1;align-self:start;display:flex;flex-direction:column;max-height:var(--full-height125);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y}
+#flappy-vicar-v10.fullscreen125.side125 .main-controls{grid-template-columns:repeat(2,minmax(0,1fr));flex:none}
+#flappy-vicar-v10.fullscreen125.side125 .main-controls button{font-size:12px!important;padding:4px!important;min-height:44px}
+#flappy-vicar-v10.fullscreen125.side125 [data-story-reader123]{flex:none;font-size:13px!important;padding:6px!important;margin:0 0 4px}
+#flappy-vicar-v10.fullscreen125.side125 .score-strip{flex:none;gap:3px 6px;font-size:11px;padding:5px}
+#flappy-vicar-v10.fullscreen125.side125 .sinai-controls109{order:0;flex:none;margin:0 0 4px;padding:5px}
+#flappy-vicar-v10.fullscreen125.side125 .sinai-controls109 .sinai-buttons109{grid-template-columns:repeat(2,minmax(0,1fr))}
+#flappy-vicar-v10.fullscreen125.side125 .game-ui125:has(.sinai-controls109:not([hidden])) .score-strip{order:1}
+#flappy-vicar-v10.fullscreen125.side125 .guide-arrow124{transform:rotate(90deg)}
+#flappy-vicar-v10.fullscreen125 .game-screen.answer-round117 > .round-panel{min-height:0}
+@media(max-width:600px) and (orientation:portrait){
+#flappy-vicar-v10.fullscreen125 .main-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+#flappy-vicar-v10.fullscreen125 .play-frame{justify-content:flex-start}
+}
 </style></head><body style="margin:0;padding:6px;padding:6px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));background:#f0f4f8">
 <div id="flappy-vicar-v10" style="font-family:system-ui,sans-serif;text-align:center;color:#203047">
   <div class="play-frame">
+  <div class="game-ui125">
   <div class="game-title-bar"><h2>Bible Quest: The Greatest Stories</h2><button data-questions-toggle type="button" role="switch" aria-label="Questions" aria-checked="true"><span>Questions</span><span class="questions-track" aria-hidden="true"></span></button><button data-context-toggle type="button" role="switch" aria-label="Show question-mark hints" aria-checked="true"><span>? Hints</span><span class="questions-track" aria-hidden="true"></span></button></div>
   <div class="quest114-settings" aria-label="Game mode">
     <label for="quest114-mode">Play mode <select id="quest114-mode"><option value="arcade">Arcade · full game</option><option value="school">School / church · learning</option></select></label>
@@ -399,6 +431,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   </div>
   <section data-objectives114 class="quest114-objectives" hidden aria-label="Learning objectives"></section>
   <div class="main-controls" aria-label="Game controls">
+    <button type="button" data-fullscreen125 aria-pressed="false" aria-label="Enter fullscreen"><span class="fs-icon125" aria-hidden="true">⛶</span><span data-fs-label125>Full screen</span></button>
     <button data-action="flap" type="button">FLAP ↑</button>
     <button data-action="start" type="button" style="background:#203047;color:white;border:0;border-radius:8px;padding:11px 22px;cursor:pointer;font:inherit">Start / restart level</button>
     <button data-noah-skip112 type="button" hidden style="background:#295b62;color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer">Skip fishing bonus</button>
@@ -412,6 +445,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     <span class="sinai-cta124">↓ TAP THE BUTTONS BELOW TO MOVE, TURN &amp; DROP ↓</span>
     <div class="sinai-buttons109"><button type="button" data-sinai109="left" aria-label="Move stone left">← Left</button><button type="button" data-sinai109="right" aria-label="Move stone right">Right →</button><button type="button" data-sinai109="rotate" aria-label="Turn stone">↻ Turn</button><button type="button" data-sinai109="drop" aria-label="Drop stone">↓ Drop</button></div>
   </div>
+  </div><!-- game-ui125 -->
   <div class="game-screen">
   <section data-quest114 class="quest114-activity" hidden aria-label="Interactive learning challenge">
     <h3 data-quest-title114></h3><p data-quest-prompt114></p>
@@ -427,7 +461,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   </div>
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V124…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V125…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
@@ -536,7 +570,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V124: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V125: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -553,7 +587,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V124: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V125: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -1612,9 +1646,11 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   const guideBanner124=root.querySelector('[data-guide124]'),guideText124=root.querySelector('[data-guide-text124]'),sinaiControls124=root.querySelector('.sinai-controls109');
   let edenGuideAge124=0,sinaiGuideAge124=0,sinaiGuideCourse124=null;
   function setGuide124(kind){
-    if(guideBanner124.dataset.kind===kind)return;
+    const sideways=root.classList.contains('side125');
+    if(guideBanner124.dataset.kind===kind&&guideBanner124.dataset.side===String(sideways))return;
+    guideBanner124.dataset.side=String(sideways);
     guideBanner124.dataset.kind=kind;
-    guideText124.textContent=kind==='eden'?'You Can Skip Any Game Using Orange Button Above':kind==='sinai'?'Tap LEFT, RIGHT, TURN or DROP above the game to fit the stone':'';
+    guideText124.textContent=kind==='eden'?(sideways?'You Can Skip Any Game Using Orange Button On The Right':'You Can Skip Any Game Using Orange Button Above'):kind==='sinai'?(sideways?'Tap LEFT, RIGHT, TURN or DROP on the right to fit the stone':'Tap LEFT, RIGHT, TURN or DROP above the game to fit the stone'):'';
     guideBanner124.hidden=!kind;
     sinaiControls124.classList.toggle('guide-active124',kind==='sinai');
   }
@@ -10414,15 +10450,82 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   }
   const playFrame=root.querySelector('.play-frame'),gameScreen=root.querySelector('.game-screen');
   const toolbar=root.querySelector('.main-controls'),scoreStrip=root.querySelector('.score-strip');
+  const fsButton125=root.querySelector('[data-fullscreen125]'),fsLabel125=root.querySelector('[data-fs-label125]'),gameUi125=root.querySelector('.game-ui125');
+  let fsFallback125=false,fsBusy125=false,fsSavedOverflow125='',fsSavedScroll125=0;
+  function nativeFullscreen125(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
+  function isFullscreen125(){return nativeFullscreen125()===root||fsFallback125;}
+  function syncFullscreen125(){
+    const active=isFullscreen125();
+    root.classList.toggle('fullscreen125',active);
+    if(!active){root.classList.remove('side125');root.style.removeProperty('--full-height125');}
+    fsButton125.setAttribute('aria-pressed',String(active));
+    fsButton125.setAttribute('aria-label',active?'Exit fullscreen':'Enter fullscreen');
+    fsLabel125.textContent=active?'Exit full screen':'Full screen';
+    queueSizeGame();
+  }
+  function enterTheatre125(){
+    fsSavedOverflow125=document.body.style.overflow;
+    fsSavedScroll125=window.scrollY;
+    fsFallback125=true;document.body.style.overflow='hidden';root.scrollTop=0;
+    syncFullscreen125();
+  }
+  function exitTheatre125(){
+    if(!fsFallback125)return;
+    fsFallback125=false;document.body.style.overflow=fsSavedOverflow125;
+    syncFullscreen125();window.scrollTo(0,fsSavedScroll125);
+  }
+  async function toggleFullscreen125(){
+    if(fsBusy125)return;
+    fsBusy125=true;
+    try{
+      if(fsFallback125){exitTheatre125();return;}
+      if(nativeFullscreen125()===root){
+        const exit=document.exitFullscreen||document.webkitExitFullscreen;
+        if(exit)await exit.call(document);
+        return;
+      }
+      const request=root.requestFullscreen||root.webkitRequestFullscreen;
+      if(request){
+        try{
+          await request.call(root);
+          // Older WebKit may return before its fullscreenchange event.
+          if(!root.requestFullscreen&&!nativeFullscreen125())await new Promise(resolve=>setTimeout(resolve,250));
+          if(nativeFullscreen125()===root)return;
+        }catch(_){/* Fallback for browsers or embedded frames denying fullscreen. */}
+      }
+      enterTheatre125();
+    }finally{fsBusy125=false;syncFullscreen125();if(mode==='play')c.focus({preventScroll:true});}
+  }
+  fsButton125.addEventListener('click',toggleFullscreen125);
+  document.addEventListener('fullscreenchange',syncFullscreen125);
+  document.addEventListener('webkitfullscreenchange',syncFullscreen125);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fsFallback125){e.preventDefault();e.stopImmediatePropagation();exitTheatre125();fsButton125.focus({preventScroll:true});}},true);
+
   function sizeGame(){
     const availableWidth=playFrame.clientWidth;
     if(!availableWidth)return;
-    const viewportHeight=window.visualViewport?.height||window.innerHeight||document.documentElement.clientHeight||H+120;
-    const top=playFrame.getBoundingClientRect().top;
-    const screenTop=gameScreen.getBoundingClientRect().top;
+    const fullscreen=isFullscreen125();
+    let viewportHeight=window.visualViewport?.height||window.innerHeight||document.documentElement.clientHeight||H+120;
     const panel=root.querySelector('.math-controls');const controlsHeight=(panel.hidden?0:panel.offsetHeight)+(questBox114.hidden?0:questBox114.offsetHeight);
-    const overhead=Math.max(0,screenTop-top)+controlsHeight+18;
-    const cssWidth=availableWidth<=600&&viewportHeight>availableWidth?availableWidth:calculatePlayWidth(availableWidth,viewportHeight,overhead);
+    let cssWidth;
+    if(fullscreen){
+      const style=getComputedStyle(root);
+      viewportHeight=Math.max(140,root.clientHeight-parseFloat(style.paddingTop||0)-parseFloat(style.paddingBottom||0));
+      root.style.setProperty('--full-height125',viewportHeight+'px');
+      // Keep maths and school activities in their original stacked layout with scroll access.
+      const side=availableWidth>viewportHeight*1.35&&viewportHeight<=620&&panel.hidden&&questBox114.hidden;
+      root.classList.toggle('side125',side);
+      const width=side?availableWidth-gameUi125.offsetWidth-6:availableWidth;
+      // The left playfield takes the whole remaining height; tall reading panels may scroll.
+      const height=side?viewportHeight:Math.max(250,viewportHeight-gameUi125.offsetHeight-controlsHeight-4);
+      cssWidth=Math.min(width,1600,Math.floor(height*W/H));
+    }else{
+      root.classList.remove('side125');
+      const top=playFrame.getBoundingClientRect().top;
+      const screenTop=gameScreen.getBoundingClientRect().top;
+      const overhead=Math.max(0,screenTop-top)+controlsHeight+18;
+      cssWidth=availableWidth<=600&&viewportHeight>availableWidth?availableWidth:calculatePlayWidth(availableWidth,viewportHeight,overhead);
+    }
     if(cssWidth<=0)return;
     root.style.setProperty('--play-width',cssWidth+'px');
     const dpr=Math.max(1,window.devicePixelRatio||1);
@@ -10441,7 +10544,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   if(window.visualViewport)window.visualViewport.addEventListener('resize',queueSizeGame,{passive:true});
   if(typeof ResizeObserver!=='undefined'){
     const watcher=new ResizeObserver(queueSizeGame);
-    watcher.observe(playFrame);watcher.observe(toolbar);watcher.observe(scoreStrip);watcher.observe(root.querySelector('.math-controls'));
+    watcher.observe(playFrame);watcher.observe(gameUi125);watcher.observe(toolbar);watcher.observe(scoreStrip);watcher.observe(root.querySelector('.math-controls'));
   }
   // Test runs are deliberately isolated from persistent unlocks and leaderboard records.
   const testPanel=root.querySelector('.test-panel'),testLevelEl=root.querySelector('[data-test-level]'),testVehicleEl=root.querySelector('[data-test-vehicle]'),testStageEl=root.querySelector('[data-test-stage]'),testStageLabel=root.querySelector('[data-test-stage-label]');
