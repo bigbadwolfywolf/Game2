@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Quest: The Greatest Stories · Flappy Vicar V120</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Quest: The Greatest Stories · Flappy Vicar V121</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
 html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
@@ -398,7 +398,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   </div>
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V120…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V121…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
@@ -506,7 +506,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V120: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V121: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -523,7 +523,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V120: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V121: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -6144,9 +6144,10 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     }
     if(mode==='blessing'){
       const before=blessingTime;
-      blessingTime=Math.min(BLESS_END,blessingTime+dt);
+      const endTime121=level===1&&!schoolSolo114?7.15:BLESS_END;
+      blessingTime=Math.min(endTime121,blessingTime+dt);
       if(before<BLESS_TOUCH&&blessingTime>=BLESS_TOUCH)message(storyEnding(level));
-      if(blessingTime>=BLESS_END)showSummary();
+      if(blessingTime>=endTime121)showSummary();
       return;
     }
     if(mode!=='play')return;
@@ -6953,6 +6954,54 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(ending){for(let i=0;i<4;i++)ellipse(-150+i*100,3,27,6,'#6f9c55');}
     g.restore();
   }
+  // Distinct, readable story illustration at the finish of the Garden of Eden.
+  function drawEdenKnowledge121(t,completed){
+    g.save();
+    const x=-108;
+    ellipse(x,2,225,12,'#324e36');
+    // Broad roots, thick old trunk and spreading branches.
+    const bark=g.createLinearGradient(x-62,0,x+63,0);
+    bark.addColorStop(0,'#513a2c');bark.addColorStop(.45,'#af8050');bark.addColorStop(1,'#59452f');
+    g.fillStyle=bark;g.beginPath();g.moveTo(x-90,0);
+    g.bezierCurveTo(x-33,-35,x-48,-129,x-25,-219);
+    g.lineTo(x-95,-280);g.lineTo(x-61,-282);g.lineTo(x,-230);
+    g.lineTo(x+74,-280);g.lineTo(x+101,-263);g.lineTo(x+32,-207);
+    g.bezierCurveTo(x+23,-148,x+37,-40,x+87,0);g.closePath();g.fill();
+    for(let i=0;i<7;i++){g.strokeStyle=i%2?'#664c34':'#d0a36c';g.lineWidth=3;g.beginPath();g.moveTo(x-31+i*10,-7);g.bezierCurveTo(x-19+i*5,-69,x-33+i*8,-145,x-18+i*6,-208);g.stroke();}
+    // Layered canopy with sunlit leaves; deterministic patterns avoid flicker.
+    const foliage=['#245a3d','#367b44','#4e9850','#70b45c','#92c86e'];
+    for(let i=0;i<24;i++){
+      const a=i*2.399,xx=x+Math.cos(a)*(61+i%5*31),yy=-238+Math.sin(a)*(25+i%3*21);
+      ellipse(xx,yy,51+i%3*12,31+i%4*6,foliage[i%foliage.length]);
+      ellipse(xx-8,yy-10,28+i%3*6,10,'rgba(231,255,182,.19)',-.3);
+    }
+    // Genesis does not identify the kind of fruit; depict generic glowing fruit.
+    const fruit=[[-157,-216],[-119,-252],[-77,-196],[-51,-267],[-11,-220],[25,-261],[62,-196],[95,-241],[140,-213],[34,-183],[-112,-181],[-5,-282]];
+    for(const [dx,yy] of fruit){
+      const xx=x+dx;
+      ellipse(xx,yy,16,18,'#644430');ellipse(xx,yy,13,15,'#ed8051');
+      ellipse(xx+3,yy+4,8,9,'#d64c41');ellipse(xx-4,yy-5,4,5,'#ffdda6');
+      rect(xx-1,yy-21,3,8,'#654529');ellipse(xx+7,yy-17,9,4,'#bce087',-.5);
+    }
+    // The serpent remains a visible part of the familiar illustration.
+    g.strokeStyle='#274b32';g.lineWidth=17;g.lineCap='round';g.beginPath();g.moveTo(x-12,-10);g.bezierCurveTo(x+48,-30,x+45,-65,x-10,-70);g.bezierCurveTo(x-68,-84,x-27,-118,x+23,-118);g.bezierCurveTo(x+57,-121,x+45,-151,x+6,-156);g.stroke();
+    g.strokeStyle='#76ae59';g.lineWidth=11;g.stroke();
+    ellipse(x+2,-158,18,12,'#8bbd63');ellipse(x-6,-161,4,4,'#ffdf7a');ellipse(x-6,-161,1.5,3,'#23382d');
+    edenFigure(-280,0,1.05,false,t);edenFigure(66,0,1.05,true,t);
+    // Main title and subtitle are on the canopy, below the ending HUD.
+    rect(x-173,-334,346,76,'#1d352a');rect(x-170,-331,340,70,'#e6c779');rect(x-166,-327,332,62,'#264e36');
+    text('TREE OF KNOWLEDGE',x,-300,25,'#fff8d9','center');
+    text('GOOD + EVIL',x,-273,24,'#ffdf8a','center');
+    // In-world wooden sign, using a child-friendly paraphrase of Genesis 2:16–17.
+    rect(233,-105,14,105,'#60452f');rect(237,-105,4,104,'#b58b59');
+    rect(100,-233,310,137,'#62462e');rect(105,-228,300,127,'#e3bc79');rect(110,-223,290,117,'#fff1cc');
+    for(let i=0;i<4;i++)ellipse(115+(i%2)*280,-218+Math.floor(i/2)*107,3,3,'#856645');
+    text('GOD’S COMMAND',255,-195,23,'#70472c','center');
+    text('Do not eat the fruit',255,-163,26,'#403222','center');
+    text('from this tree.',255,-132,26,'#403222','center');
+    text('Genesis 2:16–17',255,-113,17,'#62432d','center');
+    g.restore();
+  }
   function romanSoldier(x,base,s=1){
     g.save();g.translate(x,base);g.scale(s,s);rect(-12,-35,9,35,'#403e40');rect(5,-35,9,35,'#403e40');poly([[-21,-82],[22,-82],[27,-33],[-27,-33]],'#a45449');
     rect(-20,-78,40,30,'#a6a39a');for(let i=0;i<4;i++)rect(-17,-74+i*6,34,2,'#646b6c');ellipse(0,-94,14,16,'#d5a17c');ellipse(0,-102,18,12,'#929b9b');rect(-16,-100,33,6,'#c2c2b2');poly([[-10,-111],[1,-128],[13,-111]],'#b74d44');
@@ -7018,7 +7067,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     else if(n===20){drawRobeFigure(-72,0,1.1,t);drawRobeFigure(95,0,.8,t);rect(-12,-70,102,4,'#95603a');poly([[90,-70],[78,-77],[78,-63]],'#e4b85e');}
     else if(n===6){drawSinaiEnding(t,completed);}
     else if(n===4){drawEgyptIntro(t,completed);}
-    else if(th.style==='garden'){drawEdenScene(0,0,t,1.25,completed);}
+    else if(th.style==='garden'){drawEdenKnowledge121(t,completed);}
     else if(th.style==='flood'){poly([[-151,-15],[-30,-166],[65,-104],[160,-15]],'#9b9584');poly([[-53,-80],[74,-80],[54,-57],[-33,-57]],'#8b563d');rect(-27,-115,66,35,'#b88a5a');poly([[-36,-115],[6,-139],[48,-115]],'#694a38');if(completed){drawDove(-140+180*clamp((blessingTime-BLESS_TOUCH)/2,0,1),-168-9*Math.sin(t/200),t,1);for(let i=0;i<5;i++){g.strokeStyle=['#e98487','#f6bd86','#f8e7a0','#9fce99','#8fc9df'][i];g.lineWidth=5;g.beginPath();g.arc(15,-110,110-i*7,Math.PI,Math.PI*2);g.stroke();}}}
     else if(th.style==='ocean'){drawArkAnimal('whale',-18,-47,2.7,t/140);poly([[18,0],[110,-53],[175,0]],'#b3885e');if(completed)riderArt(20+94*clamp((blessingTime-BLESS_TOUCH)/1.6,0,1),-37,.7,false);}
     else if(th.style==='night'){poly([[-111,-92],[0,-160],[111,-92]],'#846747');rect(-92,-90,184,90,'#b3986c');rect(-49,-83,98,83,'#5c4638');ellipse(0,-23,31,11,'#e3bf78');starArt(0,-192,33,'#fff1a8');}
@@ -7043,7 +7092,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   }
   function drawStoryBlessing(t){
     if(level===2){drawNoahVictory112(t);return;}
-    if(level===1&&mode==='blessing'&&blessingTime>=3.05&&!schoolSolo114){drawEdenPreview110(t);return;}
+    if(level===1&&mode==='blessing'&&blessingTime>=5.10&&!schoolSolo114){drawEdenPreview110(t);return;}
     const changed=blessingTime>=BLESS_TOUCH;
     if(level===33){gospelBackdrop({cfg:gospelStories[24],calm:true},t);rect(0,456,W,H-456,'#297c99');}else if(gospelLevel(level)){gospelBackdrop({cfg:gospelStories[level],calm:true},t);rect(0,456,W,H-456,gospelStories[level].ground);}else if(bibleChapter())bibleLandscape(t,true,456);else fantasyLandscape(t,true);
     if(storyWaterLevel())arkLandscape(t,true,true,456);
@@ -7051,7 +7100,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     const a=clamp((blessingTime-.55)/.8,0,1);
     if(level===3&&blessingTime<BLESS_TOUCH)ellipse(408+a*88,345-a*42,5,5,'#b6b5ad');
     if(level===5&&changed)for(let i=0;i<3;i++)drawRobeFigure(400+i*34+(blessingTime-BLESS_TOUCH)*24,451,.38,t+i*60);
-    if(level===1&&changed)drawDove(290+(blessingTime-BLESS_TOUCH)*60,270,t,.75);
+    if(level===1&&changed)drawDove(40+(blessingTime-BLESS_TOUCH)*32,369,t,.65);
     if(level===10&&changed){starArt(450,264,34+7*Math.sin(t/160),'#fff4b1');for(let i=0;i<3;i++)drawRobeFigure(315+i*35+Math.min(1,blessingTime-BLESS_TOUCH)*48,452,.48,t+i*55);}
     if(level===7&&changed)positiveArt('peace',450,272,1.4);
     if(arkActive()&&level!==2)drawDove(90+Math.min(1,blessingTime/3)*700,130,t,1);
