@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Quest: The Greatest Stories · Flappy Vicar V123</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Quest: The Greatest Stories · Flappy Vicar V124</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
 html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
@@ -361,13 +361,30 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
 @media(prefers-reduced-motion:reduce){#flappy-vicar-v10 .answer-cta117.guide117 .answer-arrow117{animation:none;visibility:visible}#flappy-vicar-v10 .answer-grid117.guide117{animation:none}#flappy-vicar-v10 .answer-grid117 button{transition:none}}
 
 /* V123: story-only reading, with no fixed-height clipping on small screens. */
-#flappy-vicar-v10 [data-story-reader123]{display:block;width:min(100%,1000px);min-height:44px;margin:0 auto 6px;background:#fff4d9;color:#285446;border:2px solid #b69b55;border-radius:8px;font:800 14px/1.2 system-ui,sans-serif;padding:8px 10px;cursor:pointer;touch-action:manipulation}
+#flappy-vicar-v10 [data-story-reader123]{display:block;width:min(100%,1000px);min-height:44px;margin:0 auto 6px;background:#ffa51f;color:#241600;border:2px solid #d97b09;border-radius:24px;font:800 15px/1.2 system-ui,sans-serif;padding:10px 14px;box-shadow:0 2px 4px #52370924;cursor:pointer;touch-action:manipulation}
 #flappy-vicar-v10 [data-story-reader123]:disabled{display:none}
 #flappy-vicar-v10 [data-story-reader123]:focus-visible,#flappy-vicar-v10 [data-story-return123]:focus-visible{outline:3px solid #966417;outline-offset:2px}
 #flappy-vicar-v10 .story-reading123 [data-story-summary]{font-size:clamp(15px,1.9vw,18px);line-height:1.55;padding-left:24px}
 #flappy-vicar-v10 .story-reading123 [data-story-summary] li{margin:8px 0}
 #flappy-vicar-v10 .story-reading123 [data-story-return123]{background:#e5eee8;color:#285446;border:1px solid #9ab5a6;margin:3px}
 #flappy-vicar-v10 .story-reading123 [data-action="round-next"]{background:#285f4c}
+/* V124: clear skip and puzzle controls guidance */
+#flappy-vicar-v10 [data-story-reader123]:hover{background:#ffb53f}
+#flappy-vicar-v10 [data-story-reader123]:active{background:#ef8d14;box-shadow:none}
+#flappy-vicar-v10 .guide-banner124{position:absolute;left:0;right:0;bottom:12%;z-index:4;display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 9px;background:#ffab29;color:#201600;border-block:2px solid #fff0c5;box-shadow:0 3px 12px #13202a50;font:800 clamp(13px,2vw,20px)/1.25 system-ui,sans-serif;text-align:center;pointer-events:none}
+#flappy-vicar-v10 .guide-banner124[hidden]{display:none!important}
+#flappy-vicar-v10 .guide-banner124[data-kind="sinai"]{bottom:0}
+#flappy-vicar-v10 .guide-arrow124{flex:none;font-size:1.5em;line-height:1}
+#flappy-vicar-v10 .sinai-controls109{border:2px solid #f2ad43;background:#24374c;padding:7px}
+#flappy-vicar-v10 .sinai-controls109 .sinai-cta124{display:block;background:#ffb743;color:#241600;border-radius:5px;padding:5px 8px;margin:0 0 6px;font:800 clamp(13px,1.8vw,16px)/1.3 system-ui,sans-serif}
+#flappy-vicar-v10 .sinai-controls109 .sinai-buttons109{gap:6px}
+#flappy-vicar-v10 .sinai-controls109 .sinai-buttons109 button{background:#f3f7fb;color:#17334d;border:2px solid #9db7ca;border-bottom:4px solid #7997af;border-radius:8px;min-height:46px;font-weight:900}
+#flappy-vicar-v10 .sinai-controls109 .sinai-buttons109 [data-sinai109="drop"]{background:#a4edbc;color:#173d29;border-color:#65b786;border-bottom-color:#3e895b}
+#flappy-vicar-v10 .sinai-controls109 button:active{transform:translateY(2px);border-bottom-width:2px}
+#flappy-vicar-v10 .sinai-controls109.guide-active124 .sinai-buttons109{animation:sinaiGuide124 1s ease-in-out 2}
+@keyframes sinaiGuide124{0%,100%{box-shadow:0 0 0 0 #ffb74300}50%{box-shadow:0 0 0 4px #ffb743}}
+@media(max-width:600px){#flappy-vicar-v10 .guide-banner124{font-size:12px;padding:3px 5px;gap:4px}#flappy-vicar-v10 .sinai-controls109 .sinai-buttons109 button{min-height:44px;font-size:13px!important;padding:6px 2px!important}}
+@media(prefers-reduced-motion:reduce){#flappy-vicar-v10 .sinai-controls109.guide-active124 .sinai-buttons109{animation:none}}
 </style></head><body style="margin:0;padding:6px;padding:6px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));background:#f0f4f8">
 <div id="flappy-vicar-v10" style="font-family:system-ui,sans-serif;text-align:center;color:#203047">
   <div class="play-frame">
@@ -392,6 +409,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   <div id="vehicle-details-v95" data-vehicle-details hidden><strong data-vehicle-detail-title></strong><span data-vehicle-detail-body></span></div>
   <div class="sinai-controls109" hidden aria-label="Stone tablet puzzle controls. Match the falling stone to the gold space.">
     <strong data-sinai-command109>Fit the falling stone into its matching gold space.</strong>
+    <span class="sinai-cta124">↓ TAP THE BUTTONS BELOW TO MOVE, TURN &amp; DROP ↓</span>
     <div class="sinai-buttons109"><button type="button" data-sinai109="left" aria-label="Move stone left">← Left</button><button type="button" data-sinai109="right" aria-label="Move stone right">Right →</button><button type="button" data-sinai109="rotate" aria-label="Turn stone">↻ Turn</button><button type="button" data-sinai109="drop" aria-label="Drop stone">↓ Drop</button></div>
   </div>
   <div class="game-screen">
@@ -409,10 +427,11 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   </div>
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V123…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V124…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
+  <div class="guide-banner124" data-guide124 role="status" aria-live="polite" hidden><span class="guide-arrow124" aria-hidden="true">↑</span><span data-guide-text124></span><span class="guide-arrow124" aria-hidden="true">↑</span></div>
   <div data-learning-toast role="status" aria-live="polite" hidden><strong></strong><span></span></div>
   <div data-context-markers aria-label="First-appearance learning tips"></div>
   <div data-context-modal hidden role="dialog" aria-modal="true" aria-labelledby="context-title-v96" aria-describedby="context-body-v96"><div class="context-card96"><h3 id="context-title-v96"></h3><p id="context-body-v96"></p><button data-context-toggle type="button" role="switch" aria-label="Show question-mark hints" aria-checked="true"><span>Show ? hints</span><span class="questions-track" aria-hidden="true"></span></button><button type="button" data-context-close>Back to game ▶</button></div></div>
@@ -517,7 +536,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V123: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V124: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -534,7 +553,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V123: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V124: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -1590,6 +1609,29 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     shareScore.hidden=school114||!!testRun||readingUnranked123||score<=0;soundEffect('bossWin');syncButtons();
   }
   const readerButton123=root.querySelector('[data-story-reader123]'),readerReturnButton123=root.querySelector('[data-story-return123]');
+  const guideBanner124=root.querySelector('[data-guide124]'),guideText124=root.querySelector('[data-guide-text124]'),sinaiControls124=root.querySelector('.sinai-controls109');
+  let edenGuideAge124=0,sinaiGuideAge124=0,sinaiGuideCourse124=null;
+  function setGuide124(kind){
+    if(guideBanner124.dataset.kind===kind)return;
+    guideBanner124.dataset.kind=kind;
+    guideText124.textContent=kind==='eden'?'You Can Skip Any Game Using Orange Button Above':kind==='sinai'?'Tap LEFT, RIGHT, TURN or DROP above the game to fit the stone':'';
+    guideBanner124.hidden=!kind;
+    sinaiControls124.classList.toggle('guide-active124',kind==='sinai');
+  }
+  function updateGuide124(dt){
+    const stones=sinaiCourse?.phase==='stones';
+    if(sinaiGuideCourse124!==sinaiCourse||!stones){sinaiGuideAge124=0;sinaiGuideCourse124=sinaiCourse;}
+    if(tipOpen96||wisdomOpen116||mode!=='play'){setGuide124('');return;}
+    if(stones){
+      sinaiGuideAge124+=dt;
+      setGuide124(sinaiGuideAge124<8?'sinai':'');return;
+    }
+    if(level===1&&!specialCourse&&!quest114&&!boss&&!readerButton123.disabled){
+      edenGuideAge124+=dt;
+      setGuide124(edenGuideAge124>=2&&edenGuideAge124<9?'eden':'');return;
+    }
+    setGuide124('');
+  }
   function storyReaderEligible123(){return level!==FINAL_QUIZ&&!!storySummaries[level-1]&&['ready','intro','play','paused','lost'].includes(mode)&&!wisdomOpen116;}
   function markReadingRun123(){
     if(readingUnranked123)return;
@@ -1809,6 +1851,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     for(let i=0;i<28;i++){const a=i*Math.PI*2/28,speed=90+(i%4)*40;effects.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:.48+(i%5)*.09,color:i%2?'#fff1a0':'#ed82b6',edenSpark:true});}
   }
   function reset(keep=false,retry=false){
+    edenGuideAge124=0;sinaiGuideAge124=0;sinaiGuideCourse124=null;setGuide124('');
     quest114=null;root.querySelector('[data-quest114]').hidden=true;
     edenFriends114=[];edenButterflies114=[];noahRescues114=[];noahBalanceDone114=false;noahBuildDone114=false;
     if(!retry||level!==1)edenRewards110.clear();edenSection110=0;edenRewardFlash110=0;
@@ -9447,8 +9490,8 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   function frame(t){
     const dt=Math.min(.05,Math.max(0,(t-(last||t))/1000));last=t;
     try{
-      if(wisdomOpen116){requestAnimationFrame(frame);return;}
-      if(!tipOpen96)update(dt);draw(tipOpen96?tipFrozenT96:t);if(!tipOpen96)updateLearning95(dt);updateContext96();if(mode==='intro'){rect(W-194,8,186,34,'#203747');text('TAP TO SKIP ▶',W-101,31,17,'#fff1b5','center');}
+      if(wisdomOpen116){setGuide124('');requestAnimationFrame(frame);return;}
+      if(!tipOpen96)update(dt);draw(tipOpen96?tipFrozenT96:t);if(!tipOpen96)updateLearning95(dt);updateContext96();updateGuide124(dt);if(mode==='intro'){rect(W-194,8,186,34,'#203747');text('TAP TO SKIP ▶',W-101,31,17,'#fff1b5','center');}
       if(root.dataset.gameReady!=='true'&&root.gameFrameReady)root.gameFrameReady();
       requestAnimationFrame(frame);
     }catch(err){
