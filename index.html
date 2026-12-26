@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Quest: The Greatest Stories · Flappy Vicar V117</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Quest: The Greatest Stories · Flappy Vicar V118</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
 html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
@@ -398,7 +398,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   </div>
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V117…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V118…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
@@ -506,7 +506,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V117: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V118: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -523,7 +523,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V117: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V118: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -3355,8 +3355,20 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     ibis:['Ibis','Ibises are wading birds associated with the Nile region. This bird is an imagined obstacle. Leap over it without harming it.'],
     jackal:['Desert jackal','Jackals live in parts of Egypt and North Africa. This is an imagined wildlife obstacle. Jump past it without harming it.']
   };
+  // Level 3 only: speed targets are relative to the old 310 px/s pace.
+  const plagueWalkSpeed118=310*.8,plagueJogSpeed118=plagueWalkSpeed118*1.1,plagueSprintSpeed118=plagueJogSpeed118*1.1;
+  const plagueGait118=q=>q.rescued?'sprint':q.gaitTime118>=10?'jog':'walk';
+  const plaguePace118=q=>q.rescued?plagueSprintSpeed118:q.gaitTime118>=10?plagueJogSpeed118:plagueWalkSpeed118;
+  // Authored, distinct optional routes. All leave the ground path open and have reachable ledges.
+  const egyptLedges118={
+    1:{start:.15,kind:'reed',steps:[[0,180,350],[210,122,285],[375,235,335]]},
+    2:{start:.14,kind:'stone',steps:[[0,132,365],[160,166,295],[345,140,225],[510,176,178]]},
+    4:{start:.12,kind:'column',steps:[[0,232,336],[266,143,263],[435,198,320]]},
+    5:{start:.25,kind:'timber',steps:[[0,142,345],[170,230,275],[430,154,198]]},
+    7:{start:.16,kind:'awning',steps:[[0,146,360],[176,176,294],[385,120,219],[530,215,265]]}
+  };
   function preparePlagues(q){
-    q.rescued=false;q.delivered=false;q.plague=-1;q.rescueAt=goal*.5;q.rescuePause=0;q.speed=310;
+    q.rescued=false;q.delivered=false;q.plague=-1;q.rescueAt=goal*.5;q.rescuePause=0;q.speed=plagueWalkSpeed118;q.gaitTime118=0;q.gaitPhase118=0;
     q.pyramids115=[];q.slide115=null;q.slideCount115=0;
     const span=goal/10,rescue=q.rescueAt+PX;
     const safe=x=>Math.abs(x-rescue)>300&&x<PX+goal*.9-90;
@@ -3368,11 +3380,14 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
         q.pyramids115.push({x,w,up:w*.48,rise:(school114?118:146)+i%3*10,used:false});
         q.objects.push({kind:'shield',x:x-65,y:385});
       }else{
-        const x=base+span*.21;
-        const ledges=[{x,w:180,y:340},{x:x+190,w:185,y:258},{x:x+390,w:205,y:176}];
+        const route=egyptLedges118[i],x=base+Math.max(span*route.start,i===5?325:0);
+        const ledges=route.steps.map(([off,w,y])=>({x:x+off,w,y,egyptStyle118:route.kind}));
         if(ledges.every(l=>safe(l.x)&&safe(l.x+l.w))){
           q.platforms.push(...ledges);
-          q.objects.push({kind:'shield',x:x+92,y:313},{kind:'life',x:x+275,y:230},{kind:'treasure',x:x+515,y:148,ledge:ledges[2]});
+          const first=ledges[0],second=ledges[1],high=ledges.reduce((a,b)=>a.y<b.y?a:b);
+          q.objects.push({kind:'shield',x:first.x+first.w*.50,y:first.y-27});
+          if(second!==high)q.objects.push({kind:'life',x:second.x+second.w*.50,y:second.y-28});
+          q.objects.push({kind:'treasure',x:high.x+high.w*.63,y:high.y-28,ledge:high});
         }
       }
       const reserved=x=>q.pyramids115.some(p=>x>=p.x-100&&x<=p.x+p.w+100);
@@ -3389,11 +3404,11 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   }
   function startPlagueSlide115(q,p){
     p.used=true;q.slide115={p,slid:false};d=p.x+p.up-PX;q.foot=runnerGround(d+PX);q.grounded=false;q.vy=0;
-    q.notice='WHEEEE! PYRAMID BUM SLIDE';q.noticeTime=3;soundEffect('jump107');
+    q.notice='WHEEEE! PYRAMID SLIDE';q.noticeTime=3;soundEffect('jump107');
   }
   function stepPlagueSlide115(q,dt){
     const a=q.slide115,p=a.p,crest=p.x+p.up;
-    d=Math.min(p.x+p.w-PX,d+dt*475);
+    d=Math.min(p.x+p.w-PX,d+dt*475*plaguePace118(q)/310);
     const u=clamp((d+PX-crest)/(p.w-p.up),0,1);
     q.foot=runnerGround(d+PX)-48*Math.sin(Math.PI*clamp(u/.31,0,1));
     if(u>=.31&&!a.slid){a.slid=true;soundEffect('slide85');}
@@ -3404,7 +3419,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   function plagueRescue(q){
     if(q.rescued)return;
     q.rescued=true;q.rescuePause=1.6;q.grace=3;shield=Math.max(shield,3);q.foot=420;q.grounded=true;q.vy=0;
-    addPoints(500);awardCash(2500);q.notice='FIRSTBORN RESCUED! CARRY HIM TO SAFETY';q.noticeTime=3.7;soundEffect('pickup');
+    addPoints(500);awardCash(2500);q.notice='CHILD RESCUED! SPRINT TO SAFETY · +10% SPEED';q.noticeTime=3.7;soundEffect('pickup');
   }
   function plagueProgress(q){
     const k=Math.min(9,Math.floor(d/goal*10));
@@ -3519,7 +3534,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     g.strokeStyle='#ffdf95';g.lineWidth=7;g.beginPath();g.moveTo(x,base);g.lineTo(crest,peak);g.stroke();
     g.strokeStyle='#f6cb7a';g.lineWidth=10;g.beginPath();g.moveTo(crest,peak);g.lineTo(x+p.w,base);g.stroke();
     for(let i=1;i<4;i++){const u=i/4,xx=crest+(p.w-p.up)*u,yy=peak+p.rise*u;poly([[xx-9,yy-10],[xx+18,yy+4],[xx-9,yy+7],[xx-3,yy-1]],'#fff0b2');}
-    if(!p.used)text('BUM SLIDE →',crest+45,peak-20,19,'#633e28','center');
+    if(!p.used)text('PYRAMID SLIDE →',crest+45,peak-20,19,'#633e28','center');
   }
   function drawPlagueSlideVicar115(q,t){
     const a=q.slide115,p=a.p,u=clamp((d+PX-p.x-p.up)/(p.w-p.up),0,1),foot=q.foot;
@@ -3531,6 +3546,75 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(q.rescued)childArt(5,-18,.75);
     else{g.strokeStyle='#dfb18d';g.lineWidth=6;g.beginPath();g.moveTo(-12,-35);g.lineTo(-28,-24);g.stroke();}
     g.restore();
+  }
+  function drawEgyptLedge118(p){
+    const x=p.x-d,y=p.y,w=p.w,style=p.egyptStyle118||'stone';if(x>W||x+w<0)return;
+    if(style==='reed'){
+      for(let i=13;i<w;i+=Math.max(42,w/3)){rect(x+i-3,y+12,6,Math.max(0,420-y-12),'#816c45');}
+      rect(x,y,w,14,'#896e42');rect(x,y,w,5,'#e5cc87');
+      for(let j=0;j<w;j+=11)rect(x+j,y+3,3,10,'#bfa267');
+      rect(x,y+12,w,3,'#63583d');
+    }else if(style==='column'){
+      for(const offset of [25,w-35]){
+        rect(x+offset,y+16,23,Math.max(0,420-y-16),'#ae885c');rect(x+offset+5,y+20,4,Math.max(0,396-y),'#e5c48e');rect(x+offset-5,y+14,33,8,'#e0bc84');rect(x+offset-5,410,33,10,'#9a744e');
+      }
+      rect(x,y,w,19,'#c8a36b');rect(x,y,w,5,'#fff0b9');rect(x,y+16,w,4,'#926039');
+      for(let j=8;j<w-3;j+=28)rect(x+j,y+6,2,11,'#926c47');
+    }else if(style==='timber'){
+      rect(x+8,y+12,9,Math.max(0,420-y-12),'#826044');rect(x+w-17,y+12,9,Math.max(0,420-y-12),'#826044');
+      g.strokeStyle='#a7804d';g.lineWidth=4;g.beginPath();g.moveTo(x+12,y+15);g.lineTo(x+w-12,Math.min(418,y+95));g.moveTo(x+w-12,y+15);g.lineTo(x+12,Math.min(418,y+95));g.stroke();
+      rect(x,y,w,17,'#93613a');rect(x,y,w,5,'#ddae64');for(let j=10;j<w;j+=23){rect(x+j,y+5,2,11,'#5c422f');}
+    }else if(style==='awning'){
+      rect(x+8,y+10,7,Math.max(0,420-y-10),'#9c744a');rect(x+w-15,y+10,7,Math.max(0,420-y-10),'#9c744a');
+      rect(x,y,w,16,'#cf9255');for(let j=0;j<w;j+=24){rect(x+j,y,Math.min(14,w-j),16,'#438b89');}
+      rect(x,y,w,4,'#fff0c0');for(let j=0;j<w;j+=16)ellipse(x+j+7,y+15,7,4,'#ecd4a2');
+    }else{
+      rect(x,y,w,23,'#bd955e');rect(x,y,w,5,'#ffe0a0');rect(x,y+19,w,4,'#956740');
+      for(let j=0;j<w;j+=35){rect(x+j,y+5,2,14,'#946a40');rect(x+j+4,y+18,Math.min(24,w-j),3,'#caa26d');}
+    }
+  }
+  // Art-only gait: tracked stance and swing phases, articulated knees and elbows,
+  // an upright walk, forward-leaning jog and stronger sprint. Child is supported
+  // with one arm while the other pumps; physics and hitbox remain unchanged.
+  function drawPlagueRunner118(q,t){
+    const gait=plagueGait118(q),sprint=gait==='sprint',jog=gait==='jog';
+    const lean=sprint?.30:jog?.16:.035,phase=q.gaitPhase118||0,air=!q.grounded;
+    const stride=sprint?26:jog?21:14,stance=sprint?.40:jog?.46:.60;
+    const bob=air?0:(sprint?4:jog?3:1.5)*Math.abs(Math.sin(phase*Math.PI*2));
+    const hip={x:0,y:-34-bob},shoulder={x:lean*39,y:hip.y-25},head={x:shoulder.x+lean*16,y:shoulder.y-14};
+    const stroke=(a,b,c,width,color)=>{g.strokeStyle=color;g.lineWidth=width;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);if(c)g.lineTo(c.x,c.y);g.stroke();};
+    const knee=(hx,hy,fx,fy)=>{const dx=fx-hx,dy=fy-hy,dist=Math.max(.01,Math.hypot(dx,dy)),bend=Math.sqrt(Math.max(0,23*23-dist*dist/4));return{x:(hx+fx)/2+dy/dist*bend,y:(hy+fy)/2-dx/dist*bend};};
+    function leg(offset,far){
+      const u=(phase+offset)%1,swing=u>=stance,frac=swing?(u-stance)/(1-stance):u/stance;
+      const fx=air?(far?-16:20):swing?-stride+2*stride*frac:stride-2*stride*frac;
+      const fy=air?(far?-15:-8):swing?-Math.sin(Math.PI*frac)*(sprint?23:jog?16:7):0;
+      const foot={x:fx,y:fy-3},start={x:hip.x+(far?-3:3),y:hip.y+1},mid=knee(start.x,start.y,foot.x,foot.y);
+      stroke(start,mid,foot,far?8:10,far?'#435165':'#243247');stroke(foot,{x:foot.x+9,y:foot.y+1},null,5,far?'#39414c':'#19252e');
+    }
+    function arm(offset,far){
+      const swing=Math.cos((phase+offset)*Math.PI*2)*(sprint?19:jog?14:8),start={x:shoulder.x+(far?-3:4),y:shoulder.y+4};
+      const elbow={x:start.x-swing*.65-4,y:start.y+(sprint?14:17)},hand={x:elbow.x+(sprint?16:jog?12:5)-swing*.25,y:elbow.y-(sprint?14:jog?9:2)-Math.max(0,-swing)*.22};
+      if(air){elbow.x=start.x-7;hand.x=start.x+12;hand.y=start.y-6;}
+      stroke(start,elbow,hand,far?6:8,far?'#485367':'#26344a');ellipse(hand.x,hand.y,4,4,'#dfb18d');
+    }
+    ellipse(PX,runnerGround(d+PX)+3,27,5,'rgba(25,37,44,.24)');
+    g.save();g.translate(PX,q.foot);g.scale(1.12,1.12);
+    leg(.5,true);if(!q.rescued)arm(.5,true);
+    leg(0,false);
+    poly([[hip.x-13,hip.y+9],[hip.x+14,hip.y+9],[shoulder.x+13,shoulder.y-3],[shoulder.x-13,shoulder.y-3]],'#26344a');
+    poly([[shoulder.x-12,shoulder.y],[shoulder.x-6,shoulder.y+2],[hip.x-5,hip.y+8],[hip.x-13,hip.y+8]],'#35445a');
+    rect(shoulder.x-4,shoulder.y-3,10,5,'#fff');
+    ellipse(head.x,head.y,12,14,'#dfb18d');ellipse(head.x-1,head.y-9,12,6,'#795644');ellipse(head.x+7,head.y-2,2,2,'#252c37');
+    if(q.rescued){
+      // The child is held close to the chest, with the far forearm supporting them.
+      childArt(shoulder.x+19,hip.y+8,.70);
+      stroke({x:shoulder.x+1,y:shoulder.y+7},{x:shoulder.x+14,y:hip.y+5},{x:shoulder.x+28,y:hip.y+1},6,'#28364b');
+      ellipse(shoulder.x+28,hip.y+1,4,4,'#dfb18d');
+    }
+    arm(0,false);
+    if(shieldCharges>0||q.star>0){g.strokeStyle=q.star>0?'#ffe879':'#9beaff';g.lineWidth=2;g.beginPath();g.ellipse(8,-40,35,48,0,0,Math.PI*2);g.stroke();}
+    g.restore();
+    if(sprint&&q.grounded){for(let i=0;i<3;i++)ellipse(PX-25-i*12,q.foot-2-i*2,6+i*2,2,'rgba(231,205,157,.55)');}
   }
   function drawPlagueCourse(q,t){
     const k=Math.max(0,q.plague),stage=PLAGUES[k],night=k>=8,sky=g.createLinearGradient(0,0,0,420);
@@ -3548,7 +3632,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(k===7)for(let i=0;i<20;i++){const x=(i*107-d*.1+5000)%W;ellipse(x,190+i%5*26,4,2,'#526537');}
     if(night)for(let i=0;i<7;i++){const x=((i*215-d*.5)%1505+1505)%1505-100;ellipse(x,329,12,18,'rgba(255,218,120,.27)');ellipse(x,329,4,8,'#ffe3a0');}
     for(const p of q.pyramids115)drawPyramidRoute115(p,t);
-    for(const p of q.platforms){const x=p.x-d;if(x>W||x+p.w<0)continue;rect(x,p.y,p.w,21,'#bd955e');rect(x,p.y,p.w,5,'#ffe0a0');rect(x,p.y+17,p.w,4,'#956740');for(let j=0;j<p.w;j+=32)rect(x+j,p.y+5,2,12,'#946a40');}
+    for(const p of q.platforms)drawEgyptLedge118(p);
     for(const a of q.objects){if(a.used)continue;const x=a.x-d;if(x<-70||x>W+70)continue;
       if(a.kind==='hazard')plagueHazard(a,x,t);
       else if(a.kind==='shield')drawShieldArt(x,a.y,.5);
@@ -3557,8 +3641,8 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     }
     if(!q.rescued){const xx=q.rescueAt+PX-d;if(xx>-80&&xx<W+80){egyptDoor(xx,420,1.05,true);childArt(xx+9,419,1.12);text('RESCUE THE CHILD',xx,267,19,'#fff7d8','center');}}
     const exit=goal+PX-d;if(exit>-80&&exit<W+80){egyptDoor(exit,420,1.08,true);text('SAFE SHELTER',exit,260,20,'#fff','center');}
-    if(q.slide115)drawPlagueSlideVicar115(q,t);else{drawRunningVicar(q,t);if(q.rescued)childArt(PX+19,q.foot-37,.77);}
-    rect(0,0,W,TOP,'#203747');text('MOSES · THE TEN PLAGUES',450,24,23,'#ffe5ac','center');text('♥ '+lives+'/5',18,49,20,'#fff');text((k+1)+'/10 · '+stage[0],450,49,17,'#fff','center');text(q.rescued?'CHILD RESCUED':'RESCUE AHEAD',W-18,49,16,'#addfbc','right');
+    if(q.slide115)drawPlagueSlideVicar115(q,t);else drawPlagueRunner118(q,t);
+    rect(0,0,W,TOP,'#203747');text('MOSES · THE TEN PLAGUES',450,24,23,'#ffe5ac','center');text('♥ '+lives+'/5',18,49,20,'#fff');text((k+1)+'/10 · '+stage[0],450,49,17,'#fff','center');text(q.rescued?'CHILD RESCUED · SPRINT':plagueGait118(q)==='jog'?'JOGGING · RESCUE AHEAD':'WALKING · RESCUE AHEAD',W-18,49,15,'#addfbc','right');
     rect(14,TOP+4,W-28,6,'#405968');rect(14,TOP+4,(W-28)*clamp(d/goal,0,1),6,'#e8cc85');
     if(q.noticeTime>0){rect(105,80,690,36,'#26394a');text(q.notice,450,104,18,'#fff2c4','center');}
     rect(0,465,W,45,'#203747');text(stage[1],450,493,19,'#fff2cd','center');
@@ -3730,6 +3814,12 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     const q=runCourse;if(!q)return;if(q.cfg.workshop){updateWorkshop88(q,dt);return;}if(q.cfg.waterWalk){const b=q.balance;b.wait=Math.max(0,b.wait-dt);b.flash=b.flash>0?Math.max(0,b.flash-dt):Math.min(0,b.flash+dt);if(b.wait<=0)b.elapsed+=dt;return;}q.clock+=dt;q.noticeTime=Math.max(0,q.noticeTime-dt);q.grace=Math.max(0,q.grace-dt);shield=Math.max(0,shield-dt);
     if(q.cfg.gospel&&q.stop){const m=q.challenge;if(m){m.ready=Math.max(0,m.ready-dt);m.flash=Math.max(0,m.flash-dt);if(m.ready<=0)m.elapsed+=dt;}return;}
     if(q.cfg.plagues&&q.rescuePause>0){q.rescuePause=Math.max(0,q.rescuePause-dt);return;}
+    if(q.cfg.plagues){
+      const before=q.gaitTime118;q.gaitTime118+=dt;
+      const gait=plagueGait118(q),rate=gait==='walk'?1.25:gait==='jog'?2.05:2.8;
+      q.gaitPhase118=(q.gaitPhase118+dt*rate)%1;
+      if(before<10&&q.gaitTime118>=10&&!q.rescued){q.notice='JOGGING · +10% SPEED';q.noticeTime=2.8;}
+    }
     if(q.cfg.exodus&&q.seaOpening>0){
       q.seaOpening+=dt;
       if(q.seaOpening>=5.8){runCourse=null;y=clamp(245,TOP+topExtent(),FLOOR-bottomExtent());v=0;beginBoss();message('THE SEA IS OPEN · ESCAPE RUN');}
@@ -3748,7 +3838,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(q.cfg.exodus){const before=d;if(updateExodusClimb(q,dt)){updateExodusChase(q,dt,d-before);return;}}
     const prevX=d+PX,prevFoot=q.foot,wasGround=q.grounded;
     q.trick=Math.max(0,q.trick-dt);
-    q.boost=Math.max(0,q.boost-dt);q.power=Math.max(0,q.power-dt);const target=((q.cfg.gospel?(q.calm?258:278):q.cfg.plagues?310:q.cfg.exodus?(q.car?345:300):q.cfg.classic?(q.skate?280:235):q.cfg.woodland?(q.roll>0?650:480):395+(level-4)*6)+(q.boost>0?180:0))*(q.star>0?1.6:1);
+    q.boost=Math.max(0,q.boost-dt);q.power=Math.max(0,q.power-dt);const target=q.cfg.plagues?plaguePace118(q):((q.cfg.gospel?(q.calm?258:278):q.cfg.exodus?(q.car?345:300):q.cfg.classic?(q.skate?280:235):q.cfg.woodland?(q.roll>0?650:480):395+(level-4)*6)+(q.boost>0?180:0))*(q.star>0?1.6:1);
     q.speed+=(target-q.speed)*Math.min(1,dt*4);d+=q.speed*dt;
     const wx=d+PX,ground=runnerGround(wx);
     if(q.cfg.gospel){
