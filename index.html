@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Quest: The Greatest Stories · Flappy Vicar V115</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Quest: The Greatest Stories · Flappy Vicar V117</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
 html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
@@ -297,6 +297,67 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
 #flappy-vicar-v10 .quest114-teacher summary{font-weight:800;cursor:pointer}
 #flappy-vicar-v10 .quest114-teacher button{border:0;border-radius:7px;background:#285c49;color:white;padding:8px 13px;font-weight:700}
 @media print{body *{visibility:hidden!important}#quest114-teacher-guide,#quest114-teacher-guide *{visibility:visible!important}#quest114-teacher-guide{position:absolute;top:0;left:0;width:100%;color:black!important;background:white!important;font-size:12pt}#quest114-teacher-guide h4{break-after:avoid}}
+
+#flappy-vicar-v10 [data-wisdom-open]{background:#245f56;color:#fff;border:1px solid #3e8f7b;border-radius:8px;min-height:44px;padding:7px 13px;font-weight:800;cursor:pointer}
+#wisdom116{box-sizing:border-box;width:min(96vw,850px);max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;padding:clamp(10px,2vw,20px);border:2px solid #d8ba72;border-radius:16px;background:#fffbef;color:#203747;font:16px/1.4 system-ui,sans-serif;text-align:left}
+#wisdom116::backdrop{background:rgba(13,27,36,.82)}
+#wisdom116 .wisdom116-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#wisdom116 h2{margin:0;font-size:clamp(17px,3.2vw,26px);color:#20594b}
+#wisdom116 h3{margin:8px 0 2px;font-size:clamp(19px,3vw,25px);color:#20594b}
+#wisdom116 p{margin:5px 0}
+#flappy-vicar-v10 #wisdom116 canvas{display:block;width:100%;height:auto;aspect-ratio:900/340;border-radius:10px;background:#a2d9df;touch-action:pan-y}
+#wisdom116 [data-wisdom-progress]{font-weight:800;color:#265e55;font-size:14px}
+#wisdom116 [data-wisdom-source]{font-size:13px;color:#4f615b}
+#wisdom116 [data-wisdom-teaching]{font-weight:600;color:#34594f;border-left:3px solid #cfad5f;padding-left:10px}
+#wisdom116 [data-wisdom-question]{font-weight:800;margin:10px 0}
+#wisdom116 [data-wisdom-choices]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:7px}
+#wisdom116 button{min-height:44px;border:1px solid #b8d1c7;border-radius:8px;background:#eff6ee;color:#244e44;font:700 15px/1.3 system-ui,sans-serif;padding:9px 12px;cursor:pointer;touch-action:manipulation}
+#wisdom116 button:hover{background:#e0efdd}
+#wisdom116 button:focus-visible{outline:3px solid #bc7c13;outline-offset:2px}
+#wisdom116 button.wisdom116-jump{background:#256f50;color:white;border:2px solid #d8ba72;font-size:17px}
+#wisdom116 [data-wisdom-feedback]{min-height:24px;color:#34634f}
+#wisdom116 [data-wisdom-meter]{position:relative;height:24px;background:#7d8386;border-radius:8px;margin:12px 5px;overflow:hidden}
+#wisdom116 [data-wisdom-meter]::before{content:'';position:absolute;left:34%;width:32%;height:100%;background:#247b48;border:2px solid #b6f4b8;box-sizing:border-box}
+#wisdom116 [data-wisdom-marker]{position:absolute;width:8px;height:100%;background:#fff;box-shadow:0 0 0 2px #263747;transform:translateX(-50%);left:0}
+#wisdom116 [hidden]{display:none!important}
+#wisdom116 [data-wisdom-summary] ul{font-size:14px;padding-left:20px}
+#wisdom116 [data-wisdom-summary] li{margin:6px 0}
+@media(max-width:520px){#wisdom116{padding:10px}#wisdom116 [data-wisdom-choices]{grid-template-columns:1fr}#flappy-vicar-v10 #wisdom116 canvas{max-height:150px;object-fit:contain}#wisdom116 p{font-size:14px}#wisdom116 [data-wisdom-source]{font-size:12px}}
+
+
+/* V117: answers are full-size buttons, in the same visible area as the question. */
+#flappy-vicar-v10 .answer-cta117{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 6px;padding:8px 10px;border:2px solid #a26516;border-radius:9px;background:#ffe4a3;color:#223b42;font:850 clamp(14px,2vw,18px)/1.25 system-ui,sans-serif;text-align:center}
+#flappy-vicar-v10 .answer-cta117[hidden]{display:none!important}
+#flappy-vicar-v10 .answer-arrow117{display:inline-block;width:25px;flex:0 0 25px;font-size:26px;line-height:1;color:#1d4340;visibility:hidden}
+#flappy-vicar-v10 .answer-cta117.guide117 .answer-arrow117{visibility:visible;animation:answer-arrow-guide117 .75s ease-in-out 3,answer-arrow-end117 .35s 2.25s forwards}
+#flappy-vicar-v10 .answer-grid117.guide117{animation:answer-border-guide117 .75s ease-in-out 3}
+@keyframes answer-arrow-guide117{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(4px);opacity:.65}}
+@keyframes answer-arrow-end117{to{opacity:0;visibility:hidden}}
+@keyframes answer-border-guide117{0%,100%{box-shadow:0 0 0 2px #f1c266}50%{box-shadow:0 0 0 4px #bc731d}}
+#flappy-vicar-v10 .answer-grid117{border:2px solid #d6ad5e;border-radius:10px;padding:5px;gap:7px!important}
+#flappy-vicar-v10 .answer-grid117 button{min-width:0;min-height:52px!important;padding:10px 12px!important;font-size:clamp(14px,1.9vw,17px)!important;line-height:1.25;font-weight:800;cursor:pointer;white-space:normal;overflow-wrap:anywhere;border:2px solid #75b6a2;border-radius:9px;box-shadow:0 3px 0 #183f3a;background:#245e56;color:#fff;touch-action:manipulation;display:flex;justify-content:center;align-items:center;gap:8px;transition:background .12s,transform .12s}
+#flappy-vicar-v10 .answer-grid117 button::after{content:'›';font-size:22px;line-height:1;flex:0 0 auto;color:#e6f5d8}
+#flappy-vicar-v10 .answer-grid117 button:hover:not(:disabled){background:#337d68;border-color:#ffd883}
+#flappy-vicar-v10 .answer-grid117 button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #183f3a}
+#flappy-vicar-v10 .answer-grid117 button:focus-visible{outline:3px solid #a65f11;outline-offset:3px}
+#flappy-vicar-v10 .answer-grid117 button:disabled{opacity:.76;cursor:default;box-shadow:none}
+#flappy-vicar-v10 .answer-grid117 button.correct{background:#207746;border-color:#ffe5a1;opacity:1}
+#flappy-vicar-v10 .answer-grid117 button.incorrect{background:#a33d3d;border-color:#ffd6d2;opacity:1}
+#flappy-vicar-v10 .game-screen.answer-round117{display:grid;grid-template-columns:minmax(0,1fr);aspect-ratio:auto;min-height:0!important;line-height:normal;background:#203747;border-radius:12px}
+#flappy-vicar-v10 .game-screen.answer-round117 > canvas{grid-area:1/1;align-self:start}
+#flappy-vicar-v10 .game-screen.answer-round117 > .round-panel{position:relative;grid-area:1/1;inset:auto;min-width:0;overflow:visible;padding:8px;justify-content:center;align-items:center;background:rgba(23,38,56,.88)}
+#flappy-vicar-v10 .game-screen.answer-round117 .round-card{width:min(100%,690px);max-height:none;overflow:visible;padding:12px}
+#flappy-vicar-v10 .game-screen.answer-round117 [data-scroll-hint]{display:none!important}
+#flappy-vicar-v10 .game-screen.answer-round117 [data-round-prompt]{font-size:clamp(16px,2.2vw,21px)!important;font-weight:750;line-height:1.35}
+#flappy-vicar-v10 .game-screen.school-challenge117{aspect-ratio:auto;background:#203747;line-height:normal;scroll-margin-top:6px;border-radius:12px}
+#flappy-vicar-v10 .game-screen.school-challenge117 .quest114-activity{width:100%;margin:0;padding:12px;background:#203747;border:2px solid #b8d8c8;border-radius:12px 12px 0 0;line-height:1.35}
+#flappy-vicar-v10 .game-screen.school-challenge117 .quest114-activity [data-quest-prompt114]{font-size:clamp(16px,2.2vw,20px)!important;font-weight:700;line-height:1.35;margin:6px 0}
+#flappy-vicar-v10 .game-screen.school-challenge117 .quest114-options.answer-grid117{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+#flappy-vicar-v10 .game-screen.school-challenge117 .quest114-options button{min-height:52px!important;font-size:clamp(14px,1.9vw,17px)!important}
+#flappy-vicar-v10 .game-screen.school-challenge117 canvas{border-radius:0 0 12px 12px!important}
+@media(max-width:520px){#flappy-vicar-v10 .answer-grid117{grid-template-columns:1fr!important}#flappy-vicar-v10 .answer-grid117 button{min-height:48px!important;font-size:15px!important}#flappy-vicar-v10 .game-screen.answer-round117 .round-card{padding:9px}#flappy-vicar-v10 .game-screen.school-challenge117 .quest114-activity{padding:8px}}
+@media(prefers-reduced-motion:reduce){#flappy-vicar-v10 .answer-cta117.guide117 .answer-arrow117{animation:none;visibility:visible}#flappy-vicar-v10 .answer-grid117.guide117{animation:none}#flappy-vicar-v10 .answer-grid117 button{transition:none}}
+
 </style></head><body style="margin:0;padding:6px;padding:6px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));background:#f0f4f8">
 <div id="flappy-vicar-v10" style="font-family:system-ui,sans-serif;text-align:center;color:#203047">
   <div class="play-frame">
@@ -306,6 +367,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     <label data-school-lesson hidden for="quest114-lesson">Lesson <select id="quest114-lesson"><option value="all">First 3 adventures</option><option value="1">Eden</option><option value="2">Noah’s Ark</option><option value="4">Moses · Ten Plagues</option><option value="3">David &amp; Goliath</option></select></label>
     <button type="button" data-school-lesson data-lesson-start114 hidden>Start lesson</button>
     <label data-school-lesson hidden>Difficulty <select id="quest114-difficulty"><option value="gentle">Gentle</option><option value="standard">Standard</option></select></label>
+    <button type="button" data-wisdom-open>🌍 World Wisdom bonus</button>
     <label data-school-lesson hidden>Language <select id="quest114-language"><option value="uk">UK English</option><option value="us">US English</option></select></label>
   </div>
   <section data-objectives114 class="quest114-objectives" hidden aria-label="Learning objectives"></section>
@@ -321,10 +383,12 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     <strong data-sinai-command109>Fit the falling stone into its matching gold space.</strong>
     <div class="sinai-buttons109"><button type="button" data-sinai109="left" aria-label="Move stone left">← Left</button><button type="button" data-sinai109="right" aria-label="Move stone right">Right →</button><button type="button" data-sinai109="rotate" aria-label="Turn stone">↻ Turn</button><button type="button" data-sinai109="drop" aria-label="Drop stone">↓ Drop</button></div>
   </div>
-  <section data-quest114 class="quest114-activity" hidden aria-label="Interactive learning challenge">
-    <h3 data-quest-title114></h3><p data-quest-prompt114></p><div class="quest114-options"></div><p data-quest-feedback114 role="status" aria-live="polite"></p>
-  </section>
   <div class="game-screen">
+  <section data-quest114 class="quest114-activity" hidden aria-label="Interactive learning challenge">
+    <h3 data-quest-title114></h3><p data-quest-prompt114></p>
+    <div class="answer-cta117" data-quest-guide117 hidden><span class="answer-arrow117" aria-hidden="true">↓</span><span data-quest-guide-text117>Choose the correct answer below</span><span class="answer-arrow117" aria-hidden="true">↓</span></div>
+    <div class="quest114-options"></div><p data-quest-feedback114 role="status" aria-live="polite"></p>
+  </section>
   <div class="math-controls" hidden aria-label="Maths challenge controls">
     <div class="math-setting"><label for="math-angle-v72">Angle <strong data-math-angle-label>45°</strong></label><div class="math-step"><button type="button" data-math-adjust="angle:-1" aria-label="Decrease angle one degree">−</button><input id="math-angle-v72" data-math-angle type="range" min="15" max="75" step="1" value="45"><button type="button" data-math-adjust="angle:1" aria-label="Increase angle one degree">+</button></div></div>
     <div class="math-setting"><label for="math-power-v72">Power <strong data-math-power-label>70%</strong></label><div class="math-step"><button type="button" data-math-adjust="power:-1" aria-label="Decrease power one percent">−</button><input id="math-power-v72" data-math-power type="range" min="20" max="100" step="1" value="70"><button type="button" data-math-adjust="power:1" aria-label="Increase power one percent">+</button></div></div>
@@ -334,7 +398,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   </div>
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V115…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V117…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
@@ -350,9 +414,10 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       <h3 id="round-title"></h3>
       <p data-round-prompt></p>
       <ul data-story-summary hidden></ul>
+      <div class="answer-cta117" data-round-guide117 hidden><span class="answer-arrow117" aria-hidden="true">↓</span><span>Tap or click the correct answer below</span><span class="answer-arrow117" aria-hidden="true">↓</span></div>
       <div class="quiz-options"></div>
       <p data-round-feedback role="status" aria-live="polite"></p>
-      <button type="button" data-action="share-score" hidden>🏆 Publish high score</button> <button type="button" data-action="round-next" hidden>Continue</button> <button type="button" data-action="bonus-levels" hidden>Play optional fantasy bonus levels</button>
+      <button type="button" data-action="share-score" hidden>🏆 Publish high score</button> <button type="button" data-action="round-next" hidden>Continue</button> <button type="button" data-action="bonus-levels" hidden>Play optional fantasy bonus levels</button> <button type="button" data-action="wisdom-bonus" hidden>World Wisdom bonus</button>
     </div>
     <button data-scroll-hint hidden type="button"><span aria-hidden="true">↓</span> Scroll down to continue</button>
   </div>
@@ -419,6 +484,16 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     <p>For immediate danger in the UK, call 999. For non-emergency safeguarding concerns in Wales, contact local social services or police on 101.</p>
     <p><a href="https://www.gov.wales/report-suspected-abuse-neglect-or-harm-child-or-young-person" target="_blank" rel="noopener">Welsh Government: child safeguarding</a> · <a href="https://www.gov.wales/report-safeguarding-concern-about-person-aged-over-18-years" target="_blank" rel="noopener">Adult safeguarding</a> · <a href="https://learning.nspcc.org.uk/safeguarding-child-protection/grooming" target="_blank" rel="noopener">NSPCC: grooming and warning signs</a> · <a href="https://www.childline.org.uk/info-advice/friends-relationships-sex/sex-relationships/healthy-unhealthy-relationships/" target="_blank" rel="noopener">Childline: healthy and unhealthy relationships</a> · <a href="https://refuge.org.uk/i-need-help-now/coercive-control/" target="_blank" rel="noopener">Refuge: coercive control</a>.</p>
   </details>
+  <dialog id="wisdom116" aria-labelledby="wisdom116-heading">
+    <div class="wisdom116-head"><h2 id="wisdom116-heading">World Wisdom · Bridge of Kindness</h2><button type="button" data-wisdom-close aria-label="Close World Wisdom">Exit</button></div>
+    <p>A separate bonus adventure about shared values, not a Bible story. Choose kind actions and build a bridge together.</p>
+    <p data-wisdom-progress></p><canvas width="900" height="340" aria-label="A bridge grows across a river with each act of kindness"></canvas>
+    <h3 data-wisdom-title></h3><p data-wisdom-source></p><p data-wisdom-teaching></p><p data-wisdom-question></p>
+    <div data-wisdom-meter hidden role="img" aria-label="Timing meter: green centre is the perfect jump zone"><span data-wisdom-marker></span></div>
+    <div data-wisdom-choices></div><p data-wisdom-feedback role="status" aria-live="polite"></p>
+    <section data-wisdom-summary hidden></section>
+    <details><summary>Teaching references and classroom discussion</summary><p>Teachings are short paraphrases. Individual traditions have different beliefs and interpretations. Ask: What do these examples have in common? Where do they differ? How can respect be shown without agreeing with someone?</p><p><a href="https://www.interfaithweek.org/uploads/connect-web.pdf" target="_blank" rel="noopener">Shared Values · Inter Faith Network</a> · <a href="https://frasercentre.ca/sm-archive/www.scarboromissions.ca/golden-rule/thirteen-sacred-texts-multi-lingual-versions/thirteen-sacred-texts-english-version.html" target="_blank" rel="noopener">Golden Rule across traditions</a> · <a href="https://www.gutenberg.org/files/55317/55317-h/55317-h.htm" target="_blank" rel="noopener">Marcus Aurelius</a> · <a href="https://classics.mit.edu/Aristotle/nicomachaen.8.viii.html" target="_blank" rel="noopener">Aristotle</a> · <a href="https://humanists.international/policy/declaration-of-modern-humanism/" target="_blank" rel="noopener">Humanism</a>.</p></details>
+  </dialog>
 </div>
 <script>
 (function(){
@@ -431,7 +506,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V115: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V117: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -448,7 +523,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V115: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V117: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -986,13 +1061,37 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(scrollHint.hidden===show)scrollHint.hidden=!show;
   }
   function resetRoundScroll(){roundCard.scrollTop=0;scrollHint.hidden=true;}
+  function revealAnswers117(el){
+    requestAnimationFrame(()=>{
+      if(el.hidden||!el.isConnected)return;
+      const box=el.getBoundingClientRect(),vh=window.visualViewport?.height||window.innerHeight||document.documentElement.clientHeight||H;
+      if(box.top<8||box.bottom>vh-8)el.scrollIntoView?.({block:'start',behavior:'auto'});
+    });
+  }
+  function pulseAnswers117(cta,options){
+    cta.hidden=false;cta.classList.remove('guide117');options.classList.remove('guide117');
+    // Force a layout read so the short pulse restarts only for a new question.
+    void cta.offsetWidth;cta.classList.add('guide117');options.classList.add('guide117');
+  }
+  const roundGuide117=root.querySelector('[data-round-guide117]');
+  function activateRoundGuide117(){
+    gameScreen.classList.add('answer-round117');quizOptions.classList.add('answer-grid117');
+    pulseAnswers117(roundGuide117,quizOptions);roundCard.scrollTop=0;
+    requestAnimationFrame(()=>{if(!roundPanel.hidden&&mode==='quiz')revealAnswers117(roundCard);});
+  }
+  function clearRoundGuide117(){
+    roundGuide117.hidden=true;roundGuide117.classList.remove('guide117');quizOptions.classList.remove('guide117','answer-grid117');
+    gameScreen.classList.remove('answer-round117');
+  }
+  quizOptions.addEventListener('click',()=>{roundGuide117.classList.remove('guide117');quizOptions.classList.remove('guide117');});
+
   scrollHint.addEventListener('click',()=>roundCard.scrollBy({top:Math.max(80,roundCard.clientHeight*.8),behavior:'smooth'}));
   roundCard.addEventListener('scroll',refreshRoundScroll,{passive:true});
   if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(refreshRoundScroll);ro.observe(roundCard);}
   if(typeof MutationObserver!=='undefined'){const mo=new MutationObserver(()=>requestAnimationFrame(refreshRoundScroll));mo.observe(roundCard,{childList:true,subtree:true,characterData:true,attributes:true});mo.observe(roundPanel,{attributes:true,attributeFilter:['hidden']});}
   window.addEventListener('resize',refreshRoundScroll,{passive:true});
   let quizDelay=0,quizAdvance=null;
-  function hideRound(){shareScore.hidden=true;const bonus=root.querySelector('[data-action="bonus-levels"]');bonus.hidden=true;bonus.onclick=null;const summary=root.querySelector('[data-story-summary]');summary.hidden=true;clearChildren(summary);resetRoundScroll();quizDelay=0;quizAdvance=null;root.classList.remove('round-open');roundPanel.hidden=true;clearChildren(quizOptions);roundFeedback.textContent='';roundNext.hidden=true;roundNext.onclick=null;}
+  function hideRound(){clearRoundGuide117();root.querySelector('[data-action="wisdom-bonus"]').hidden=true;shareScore.hidden=true;const bonus=root.querySelector('[data-action="bonus-levels"]');bonus.hidden=true;bonus.onclick=null;const summary=root.querySelector('[data-story-summary]');summary.hidden=true;clearChildren(summary);resetRoundScroll();quizDelay=0;quizAdvance=null;root.classList.remove('round-open');roundPanel.hidden=true;clearChildren(quizOptions);roundFeedback.textContent='';roundNext.hidden=true;roundNext.onclick=null;}
   const quizBank=[
     {q:'A church has 8 pews with 6 seats each. How many seats are there?',a:['42','48','54','56'],correct:1},
     {q:'Which spelling is correct?',a:['Congegation','Congregasion','Congregation','Congrigation'],correct:2},
@@ -1177,7 +1276,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       });
       quizOptions.append(btn);
     });
-    syncButtons();roundCard.scrollTop=0;requestAnimationFrame(refreshRoundScroll);
+    syncButtons();activateRoundGuide117();requestAnimationFrame(refreshRoundScroll);
   }
   // Every story now has four questions. Remember a shuffled rotation on this browser
   // so replaying a level (even after reloading) never immediately repeats its story question.
@@ -1398,7 +1497,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
         soundEffect('treasure85');
       }
       syncButtons();roundFeedback.textContent=(correct?'Correct! '+warmupRewards86[i]:'Not quite — '+q.a[q.correct]+'.')+' · '+q.why;quizDelay=2;quizAdvance=resumeMath89;
-    });quizOptions.append(btn);});syncButtons();roundCard.scrollTop=0;requestAnimationFrame(refreshRoundScroll);
+    });quizOptions.append(btn);});syncButtons();activateRoundGuide117();requestAnimationFrame(refreshRoundScroll);
   }
   function mathsProgress89(){
     if(runCourse?.cfg.workshop){const m=runCourse.workshop,total=workshopJobs86.reduce((n,j)=>n+j.steps.length,0);return (workshopJobs86.slice(0,m.job).reduce((n,j)=>n+j.steps.length,0)+m.step)/total;}
@@ -1440,7 +1539,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       });
       quizOptions.append(btn);
     });
-    syncButtons();roundCard.scrollTop=0;requestAnimationFrame(refreshRoundScroll);
+    syncButtons();activateRoundGuide117();requestAnimationFrame(refreshRoundScroll);
   }
   let finalQuiz=null;
   function startFinalQuiz(){
@@ -1469,7 +1568,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
         roundNext.onclick=()=>{f.index++;showFinalQuestion();};
       });quizOptions.append(btn);
     });
-    syncButtons();
+    syncButtons();activateRoundGuide117();requestAnimationFrame(refreshRoundScroll);
   }
   function finishFinalQuiz(skipped=false){
     hideRound();mode='won';quizKind='';roundPanel.hidden=false;root.classList.add('round-open');recordHighScore(true);
@@ -1492,6 +1591,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     shareScore.hidden=school114||!!testRun||score<=0;
     roundNext.hidden=false;roundNext.textContent=done?(classDone?'Play lesson again':'Play again'):level===1?'Next adventure: Noah’s Ark ▶':nextStory()===FINAL_QUIZ?'Start final Bible quiz':'Next level';
     roundNext.onclick=()=>{if(done)newCampaign();else advanceLevel();c.focus({preventScroll:true});flap();};
+    root.querySelector('[data-action="wisdom-bonus"]').hidden=!done;
     if(bibleDone){const bonus=root.querySelector('[data-action="bonus-levels"]');bonus.hidden=false;bonus.onclick=()=>{mode='won';advanceLevel();c.focus({preventScroll:true});flap();};soundEffect('bossWin');}
     if([1,2,4,3].includes(level)){badge114(({1:'eden',2:'ark',4:'moses',3:'david'})[level]);const li=document.createElement('li');li.textContent='Achievement unlocked: '+badgeLabels114[({1:'eden',2:'ark',4:'moses',3:'david'})[level]];summary.append(li);}
     syncButtons();roundCard.scrollTop=0;requestAnimationFrame(refreshRoundScroll);
@@ -4441,7 +4541,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     flap();
   });
   document.addEventListener('keydown',e=>{
-    if(!root.contains(document.activeElement)||mode==='quiz'||tipOpen96)return;
+    if(wisdomOpen116||!root.contains(document.activeElement)||mode==='quiz'||tipOpen96)return;
     if(mode==='play'&&sinaiCourse?.phase==='stones'&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code)&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)){
       e.preventDefault();if(!e.repeat||['ArrowLeft','ArrowRight'].includes(e.code))stoneAction109(({ArrowLeft:'left',ArrowRight:'right',ArrowUp:'rotate',ArrowDown:'drop',Space:'drop'})[e.code]);return;
     }
@@ -9120,6 +9220,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   function frame(t){
     const dt=Math.min(.05,Math.max(0,(t-(last||t))/1000));last=t;
     try{
+      if(wisdomOpen116){requestAnimationFrame(frame);return;}
       if(!tipOpen96)update(dt);draw(tipOpen96?tipFrozenT96:t);if(!tipOpen96)updateLearning95(dt);updateContext96();if(mode==='intro'){rect(W-194,8,186,34,'#203747');text('TAP TO SKIP ▶',W-101,31,17,'#fff1b5','center');}
       if(root.dataset.gameReady!=='true'&&root.gameFrameReady)root.gameFrameReady();
       requestAnimationFrame(frame);
@@ -10045,7 +10146,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     const viewportHeight=window.visualViewport?.height||window.innerHeight||document.documentElement.clientHeight||H+120;
     const top=playFrame.getBoundingClientRect().top;
     const screenTop=gameScreen.getBoundingClientRect().top;
-    const panel=root.querySelector('.math-controls');const controlsHeight=panel.hidden?0:panel.offsetHeight;
+    const panel=root.querySelector('.math-controls');const controlsHeight=(panel.hidden?0:panel.offsetHeight)+(questBox114.hidden?0:questBox114.offsetHeight);
     const overhead=Math.max(0,screenTop-top)+controlsHeight+18;
     const cssWidth=availableWidth<=600&&viewportHeight>availableWidth?availableWidth:calculatePlayWidth(availableWidth,viewportHeight,overhead);
     if(cssWidth<=0)return;
@@ -10127,7 +10228,23 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     4:['Exodus 3–12','Recognise the ten plagues in sequence, explain Passover, and explore the journey toward freedom.'],
     3:['1 Samuel 17','Understand David’s courage, collect five stones and practise angles and percentages.']
   };
-  let objectiveKey114='';
+  let objectiveKey114='',questGuideKey117='';
+  const questGuide117=root.querySelector('[data-quest-guide117]'),questGuideText117=root.querySelector('[data-quest-guide-text117]');
+  function syncQuestGuide117(active){
+    const previous=gameScreen.classList.contains('school-challenge117');
+    gameScreen.classList.toggle('school-challenge117',active);
+    if(previous!==active)queueSizeGame();
+    if(!active){questGuideKey117='';questGuide117.hidden=true;questGuide117.classList.remove('guide117');questOptions114.classList.remove('guide117','answer-grid117');return;}
+    const q=quest114,key=q.type+':'+q.index;
+    if(key===questGuideKey117)return;
+    const first=!questGuideKey117||!questGuideKey117.startsWith(q.type+':');
+    questGuideKey117=key;const choice=!!cards114[q.type];
+    questOptions114.classList.toggle('answer-grid117',choice);
+    questGuideText117.textContent=choice?'Tap or click the correct answer below':q.type==='balance'?'Tap a button to move a crate and balance the ark':q.type==='shepherd'?'Tap Rescue sheep when the marker is green':'Adjust angle and power, then tap Launch';
+    pulseAnswers117(questGuide117,questOptions114);
+    if(first)revealAnswers117(questBox114);
+  }
+
   function syncQuestUI114(){
     // Called from the ordinary game loop, but DOM rebuilding only happens when a stage changes.
     if(!objective114)return;
@@ -10139,7 +10256,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       objective114.hidden=!obj||!['ready','intro','won','finished'].includes(mode);
       if(obj){objective114.textContent='';const b=document.createElement('strong');b.textContent='Learning goals · '+obj[0];objective114.append(b);const p=document.createElement('p');p.textContent=obj[1]+' Arcade challenges are imaginative, not part of the biblical account.';objective114.append(p);}}
     const active=!!quest114&&specialCourse?.kind==='quest114'&&['play','paused'].includes(mode);
-    questBox114.hidden=!active;
+    questBox114.hidden=!active;syncQuestGuide117(active);
     if(active){questFeedback114.textContent=quest114.feedback||'';for(const e of questOptions114.querySelectorAll('button,input'))e.disabled=mode!=='play'||quest114.wait>0;}
   }
   function loadScores114(){
@@ -10193,7 +10310,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     specialCourse={kind:'quest114',title:({build:'BUILD THE ARK',balance:'BALANCE THE ARK',choices:'CHOICES IN EDEN',plagues:'EXODUS DISCOVERY',shepherd:'DAVID THE SHEPHERD',sling:'ANGLE & POWER TRAINING'})[type],age:0};
     mode='play';renderQuest114();syncButtons();
   }
-  function questButton114(label,action){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>{if(mode==='play'&&quest114&&!quest114.wait)action();});questOptions114.append(b);return b;}
+  function questButton114(label,action){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>{if(mode==='play'&&quest114&&!quest114.wait){questGuide117.classList.remove('guide117');questOptions114.classList.remove('guide117');action();}});questOptions114.append(b);return b;}
   const targets114=[[30,40],[45,60],[60,80]],balanceLoads114=[[5,1],[2,6],[7,3]];
   function renderQuest114(){
     const q=quest114;if(!q)return;
@@ -10254,6 +10371,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(q.type==='build'||q.type==='balance'){
       noahLandscape112(t,q.type==='build'?0:1,0);
       if(q.type==='build'){
+        text('↑ TAP AN ANSWER TO BUILD THE ARK',450,102,24,'#203747','center');
         // Each solved building exercise visibly adds a section.
         g.save();g.translate(450,390);poly([[-245,-10],[245,-10],[182,52],[-182,52]],'#90613c');for(let i=0;i<6;i++)rect(-227+i*75,9,72,8,'#c89354');
         if(q.index>=1){rect(-148,-103,296,93,'#b17c49');for(let i=0;i<7;i++)rect(-148,-103+i*13,296,2,'#805439');}
@@ -10280,7 +10398,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     }else{
       if(q.type==='choices'){edenLandscape110(t,0,470,q.index);drawEdenScene(450,435,t,1.1,false);}
       else{rect(0,0,W,H,'#a9c3cc');egyptPyramid(690,390,300,240);egyptPyramid(235,390,230,185);rect(0,390,W,120,'#bc965e');drawMosesTraveller(450,415,t,1.4,true);}
-      rect(100,135,700,150,'rgba(28,53,61,.86)');text(cards114[q.type][q.index][0].toUpperCase(),450,192,31,'#ffe9af','center');text('Choose the answer in the controls above.',450,238,21,'#fff','center');
+      rect(100,135,700,150,'rgba(28,53,61,.86)');text(cards114[q.type][q.index][0].toUpperCase(),450,192,31,'#ffe9af','center');text('↑ Choose an answer using the large buttons',450,238,21,'#fff','center');
     }
     rect(0,0,W,TOP,'#203747');text(specialCourse.title,450,27,28,'#ffe8ac','center');text('Challenge '+(q.index+1)+' of '+q.total+' · no points lost for mistakes',450,51,17,'#fff','center');
     rect(0,480,W,30,'#203747');text('Imaginative learning activity · biblical references in learning goals',450,501,15,'#fff1b8','center');
@@ -10310,6 +10428,134 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(level===2){for(const a of noahRescues114){const x=a.x-d;if(a.got||a.passed||x< -75||x>W+75)continue;ellipse(x,a.y+15,43,13,'#90623d');rect(x-38,a.y+10,76,8,'#d6b17a');drawArkAnimal(a.kind,x,a.y-5,.68,t/180);text('RESCUE',x,a.y-49,17,'#fff4bb','center');}
       let i=0;for(const a of noahRescues114.filter(a=>a.got)){drawArkAnimal(a.kind,PX-50+i++*30,y-36,.36,t/180);}}
   }
+  // Optional standalone interfaith and philosophy adventure. Never modifies campaign scores,
+  // vehicles, lives, quiz progress or public submissions.
+  const wisdomCards116=[
+    ['Christianity','Jesus · Matthew 7:12','Treat people as you would wish to be treated.','A new pupil is sitting alone at lunch.','Invite them to sit with you.','Tell them to sit somewhere else.','Wait until somebody else helps.','A welcome can make someone feel they belong.'],
+    ['Judaism','Hillel · Talmud, Shabbat 31a','Do not do to another person what you would find hurtful.','Friends are laughing at a pupil’s accent.','Ask them to stop and include the pupil.','Copy the accent for a laugh.','Share a recording of it.','People deserve the same dignity you would want for yourself.'],
+    ['Islam','Forty Hadith of al-Nawawi, 13','Wish good for other people as you wish good for yourself.','Two teams need the same sports equipment.','Agree a fair way to share it.','Hide it from the other team.','Keep it all for your team.','Fairness means considering other people’s needs too.'],
+    ['Hinduism','Mahabharata · teaching on dharma','Avoid causing others the suffering you would not want yourself.','You accidentally damage someone’s project.','Apologise and offer to help repair it.','Blame a different pupil.','Pretend it never happened.','Taking responsibility helps rebuild trust.'],
+    ['Buddhism','Metta Sutta · loving-kindness','Practise goodwill and compassion towards living beings.','Someone in your class seems upset.','Ask kindly if they would like support.','Tell everyone their private problem.','Make fun of their feelings.','Compassion can mean listening and respecting privacy.'],
+    ['Sikhism','Guru Granth Sahib · Ang 1299','Treat others as friends rather than strangers or enemies.','A community meal welcomes people of different beliefs.','Help serve everyone fairly.','Serve only your friends.','Tell visitors they do not belong.','The Sikh tradition of langar brings people together through shared meals.'],
+    ['Jainism','Sutrakritanga 1.11.33 · ahimsa','Care for living beings and try to avoid causing harm.','An insect has flown into the classroom.','Ask an adult to help move it outside safely.','Hurt it for fun.','Encourage others to scare it.','Non-violence includes thoughtful care for other living beings.'],
+    ['Bahá’í Faith','Bahá’u’lláh · Gleanings, 128','Do not burden others in ways you would dislike yourself.','A group project has several jobs to finish.','Share the work fairly and offer help.','Make one pupil do everything.','Take all the credit without helping.','Fair cooperation respects everyone’s contribution.'],
+    ['Zoroastrianism','Shayast-na-Shayast 13:29','Avoid doing to others what you would find unpleasant.','A rumour about a friend appears online.','Do not spread it; check in with your friend.','Forward it to the whole class.','Invent an extra detail.','Truthfulness and care help prevent unnecessary harm.'],
+    ['Confucian philosophy','Confucius · Analects 15:24','Consider how your actions would affect you if roles were reversed.','You and a friend disagree about a game rule.','Listen and find a fair solution.','Insist you are always right.','Call your friend names.','Respectful disagreement makes cooperation possible.'],
+    ['Stoic philosophy','Marcus Aurelius · Meditations 2.1','People are made to cooperate; respond thoughtfully rather than with hatred.','A player is rude after losing a match.','Stay calm and set a respectful boundary.','Threaten them back.','Try to humiliate them online.','You can choose your response without accepting mistreatment.'],
+    ['Ancient Greek philosophy','Aristotle · Nicomachean Ethics, Book VIII','Good friendship involves wanting what is good for a friend for their own sake.','Your friend wins a prize you hoped to win.','Congratulate them sincerely.','Say they did not deserve it.','Stop being their friend.','Virtuous friendship is not just about what you gain.'],
+    ['Humanism','Amsterdam Declaration 2022 · Humanists International','Use reason, compassion and concern for human wellbeing to make ethical choices.','A classmate has a different belief from you.','Listen respectfully without demanding agreement.','Demand they change their belief.','Exclude them from the group.','People can disagree about beliefs and still work together.']
+  ];
+  const wisdomDialog116=root.querySelector('#wisdom116'),wisdomCanvas116=wisdomDialog116.querySelector('canvas'),wg116=wisdomCanvas116.getContext('2d');
+  const wisdomText116=k=>wisdomDialog116.querySelector('[data-wisdom-'+k+']');
+  let wisdomOpen116=false,wisdom116=null,wisdomRAF116=0,wisdomReturn116=null;
+  const wisdomReduced116=()=>!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  function wisdomState116(){return {index:0,score:0,bonus:0,phase:'choose',order:shuffled(wisdomCards116),start:0,marker:0,from:0,feedback:'',options:[]};}
+  function wisdomOpenGame116(e){
+    if(wisdomOpen116)return;
+    if(tipOpen96)closeContext96();
+    if(mode==='play')pause(); // Deliberately leave the main run paused when returning.
+    endFire();wisdomReturn116=e?.currentTarget||document.activeElement;
+    wisdom116=wisdomState116();wisdomOpen116=true;
+    if(typeof wisdomDialog116.showModal==='function')wisdomDialog116.showModal();else wisdomDialog116.setAttribute('open','');
+    wisdomPresent116();wisdomRAF116=requestAnimationFrame(wisdomFrame116);
+    wisdomText116('close').focus({preventScroll:true});
+  }
+  function wisdomClose116(){
+    if(!wisdomOpen116)return;
+    wisdomOpen116=false;cancelAnimationFrame(wisdomRAF116);
+    if(typeof wisdomDialog116.close==='function'&&wisdomDialog116.open)wisdomDialog116.close();else wisdomDialog116.removeAttribute('open');
+    if(wisdomReturn116?.isConnected!==false)wisdomReturn116?.focus({preventScroll:true});
+    wisdomReturn116=null;
+  }
+  function wisdomButton116(label,fn){
+    const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);wisdomText116('choices').append(b);return b;
+  }
+  function wisdomPresent116(){
+    const q=wisdom116,card=q.order[q.index],choices=wisdomText116('choices'),restore=choices.contains(document.activeElement);
+    clearChildren(choices);wisdomText116('progress').textContent=Math.min(q.index+1,q.order.length)+' / '+q.order.length+' wisdom stops · '+q.score.toLocaleString('en-GB')+' kindness points';
+    wisdomText116('meter').hidden=q.phase!=='timing';wisdomText116('feedback').textContent=q.feedback;
+    wisdomText116('source').hidden=q.phase==='done';wisdomText116('teaching').hidden=q.phase==='done';
+    wisdomText116('summary').hidden=q.phase!=='done';
+    if(q.phase==='done'){
+      wisdomText116('title').textContent='Bridge complete!';wisdomText116('question').textContent='You brought the village together. '+q.score.toLocaleString('en-GB')+' points · '+q.bonus+' perfect jumps.';
+      wisdomText116('progress').textContent=q.order.length+' / '+q.order.length+' wisdom stops completed';
+      const list=wisdomText116('summary');clearChildren(list);
+      const intro=document.createElement('p');intro.textContent='Many religious and philosophical traditions encourage compassion, fairness and respect. They are not identical, and this journey is a selection, not a list of every religion. Respect people whether they have a faith or not.';list.append(intro);
+      const ul=document.createElement('ul');for(const a of wisdomCards116){const li=document.createElement('li');li.textContent=a[0]+' — '+a[2]+' ('+a[1]+')';ul.append(li);}list.append(ul);
+      wisdomButton116('Play again',()=>{wisdom116=wisdomState116();wisdomPresent116();});
+      wisdomButton116('Return to Bible Quest',wisdomClose116);if(restore)choices.firstElementChild?.focus({preventScroll:true});return;
+    }
+    wisdomText116('title').textContent=card[0];wisdomText116('source').textContent=card[1];wisdomText116('teaching').textContent=card[2];
+    if(q.phase==='choose'){
+      wisdomText116('question').textContent=card[3];
+      q.options=shuffled([4,5,6]);
+      for(const i of q.options)wisdomButton116(card[i],()=>wisdomChoose116(i));
+    }else if(q.phase==='timing'){
+      wisdomText116('question').textContent='Jump to the next bridge stone! Tap when the marker is in the green centre.';
+      wisdomButton116('JUMP!  +50 perfect bonus',()=>wisdomJump116(false)).className='wisdom116-jump';
+      wisdomButton116('Cross without timing',()=>wisdomJump116(true));
+    }else{
+      wisdomText116('question').textContent='Bridge stone unlocked!';
+      wisdomButton116('Next wisdom stop',()=>{if(q.phase==='travel'){q.index++;q.phase=q.index===q.order.length?'done':'choose';q.feedback='';wisdomPresent116();}});
+    }
+    if(restore)choices.firstElementChild?.focus({preventScroll:true});
+  }
+  function wisdomChoose116(i){
+    const q=wisdom116;if(!wisdomOpen116||q.phase!=='choose')return;
+    if(i!==4){q.feedback='Try again. Think about how the other person would feel. No points lost.';wisdomText116('feedback').textContent=q.feedback;return;}
+    q.score+=100;q.phase='timing';q.marker=0;q.start=performance.now();q.feedback='Kind choice! +100. '+q.order[q.index][7];soundEffect('pickup');wisdomPresent116();
+  }
+  function wisdomJump116(skip){
+    const q=wisdom116;if(!wisdomOpen116||q.phase!=='timing')return;
+    const perfect=!skip&&Math.abs(q.marker-.5)<=.16;
+    q.score+=perfect?50:20;if(perfect)q.bonus++;
+    q.phase='travel';q.start=performance.now();q.feedback=perfect?'Perfect jump! +50 points.':'Safe crossing! +20 points. No penalty.';
+    soundEffect('jump107');wisdomPresent116();
+  }
+  function wisdomDraw116(t){
+    const q=wisdom116,ctx=wg116;if(!ctx||!q)return;const w=900,h=340;
+    const fill=(x,y,ww,hh,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,ww,hh);};
+    const oval=(x,y,rx,ry,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();};
+    const polygon=(pts,color)=>{ctx.fillStyle=color;ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();};
+    const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,'#9bdbec');grad.addColorStop(1,'#fff1bf');fill(0,0,w,h,grad);
+    oval(735,59,30,30,'#fff9bc');
+    polygon([[0,157],[120,57],[242,147],[367,72],[500,151],[615,52],[790,152],[900,79],[900,340],[0,340]],'#78aca4');
+    polygon([[0,185],[180,111],[310,180],[460,104],[645,172],[815,106],[900,160],[900,340],[0,340]],'#57948b');
+    fill(0,226,w,114,'#52a9bc');
+    for(let i=0;i<20;i++){const x=((i*67+(wisdomReduced116()?0:t*.035))%950)-35;oval(x,240+i%4*24,22+i%3*7,2,'#a8deda');}
+    polygon([[0,190],[83,173],[153,205],[170,282],[0,316]],'#8dbf70');polygon([[900,182],[820,167],[754,205],[733,280],[900,318]],'#8dbf70');
+    for(const x of [21,72,118,790,850,883]){fill(x-4,163,8,52,'#8b6046');oval(x,152,23,29,'#398263');oval(x-9,143,14,15,'#52a273');}
+    const travel=q.phase==='travel'?Math.min(1,(t-q.start)/650):0;
+    const progress=q.phase==='done'?q.order.length:q.index+(q.phase==='travel'?travel:0);
+    const built=q.phase==='done'?q.order.length:q.index+(q.phase==='travel'?1:0);
+    const total=q.order.length,step=570/total;
+    for(let i=0;i<total;i++){
+      const x=165+i*step;
+      if(i<built){fill(x,247,step-3,22,'#976643');fill(x,242,step-3,9,'#f2cb80');fill(x+step*.46,268,5,27,'#74543f');}
+      else {oval(x+step*.5,254,step*.41,8,'rgba(240,250,238,.43)');}
+    }
+    const tree=(x,y,i)=>{fill(x-3,y-20,6,20,'#825738');oval(x,y-29,12,15,'#36895a');oval(x+6,y-36,5,5,['#f5b0bb','#ffe078','#f9f0d2'][i%3]);};
+    for(let i=0;i<built;i++)tree(180+i*step,237,i);
+    const px=155+progress*step,py=244-(q.phase==='travel'&&!wisdomReduced116()?Math.sin(travel*Math.PI)*48:0);
+    oval(px,py+2,13,4,'#4f675c');
+    fill(px-8,py-26,16,23,'#29384a');fill(px-4,py-26,8,4,'#fff');oval(px,py-37,8,10,'#bd875d');oval(px,py-44,8,4,'#604330');
+    fill(px-7,py-5,5,6,'#27354b');fill(px+3,py-5,5,6,'#27354b');
+    for(let i=0;i<5;i++){const x=765+i*28,yy=228-(i%2)*7;oval(x,yy-28,7,9,['#bd875d','#e4b993','#865b45'][i%3]);fill(x-8,yy-19,16,19,['#ac6648','#427487','#a880ad','#daaa55','#5f8a74'][i]);}
+    if(q.phase==='done'){for(let i=0;i<40;i++){const x=(i*79+(wisdomReduced116()?0:t*.08))%900,y=(i*43+(wisdomReduced116()?0:t*.06))%340;fill(x,y,5,8,['#f4c451','#d477a6','#f7f7d3','#359275'][i%4]);}}
+    ctx.font='bold 24px system-ui,sans-serif';ctx.textAlign='center';ctx.fillStyle='#173c40';ctx.fillText(q.phase==='done'?'A VILLAGE UNITED':'BRIDGE OF KINDNESS',450,35);
+    ctx.font='bold 16px system-ui,sans-serif';ctx.fillText(built+' of '+total+' stones built',450,58);
+  }
+  function wisdomFrame116(t){
+    if(!wisdomOpen116)return;const q=wisdom116;
+    if(q.phase==='timing'){q.marker=.5+.5*Math.sin((t-q.start)/440-Math.PI/2);wisdomText116('marker').style.left=(q.marker*100)+'%';}
+    wisdomDraw116(t);wisdomRAF116=requestAnimationFrame(wisdomFrame116);
+  }
+  root.querySelector('[data-wisdom-open]').addEventListener('click',wisdomOpenGame116);
+  root.querySelector('[data-action="wisdom-bonus"]').addEventListener('click',wisdomOpenGame116);
+  wisdomText116('close').addEventListener('click',wisdomClose116);
+  wisdomDialog116.addEventListener('cancel',e=>{e.preventDefault();wisdomClose116();});
+  wisdomDialog116.addEventListener('close',()=>{if(wisdomOpen116)wisdomClose116();});
+
   renderBadges114();
 
   try{
