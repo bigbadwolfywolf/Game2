@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Quest: The Greatest Stories · Flappy Vicar V118</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Quest: The Greatest Stories · Flappy Vicar V119</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
 html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
@@ -398,7 +398,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   </div>
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V118…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V119…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
@@ -506,7 +506,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V118: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V119: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -523,7 +523,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V118: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V119: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -3433,7 +3433,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     poly([[x,base-h],[x+w/2,base],[x+2,base]],'#9a6d41');
     for(let i=1;i<9;i++){const yy=base-h+i*h/9,half=w*i/18;rect(x-half,yy,half*2,2,'rgba(255,224,169,.43)');}
   }
-  function egyptDoor(x,base,s=1,marked=true){
+  function egyptDoor(x,base,s=1,marked=true,cross=false){
     g.save();g.translate(x,base);g.scale(s,s);
     rect(-53,-132,106,132,'#c89a68');rect(-59,-139,118,12,'#efcb92');
     for(let j=0;j<5;j++){rect(-53,-120+j*22,106,2,'#9d704c');}
@@ -3441,6 +3441,11 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     for(let i=0;i<3;i++)rect(-25+i*17,-105,2,105,'#5c4236');
     ellipse(16,-55,4,4,'#e9c778');
     if(marked){rect(-36,-117,72,7,'#ac3b40');rect(-36,-117,7,110,'#ac3b40');rect(29,-117,7,110,'#ac3b40');}
+    // Fictional Passover cue; the doorway markings remain distinct.
+    if(cross){
+      rect(-7,-94,14,65,'#64282d');rect(-25,-77,50,16,'#64282d');
+      rect(-5,-92,10,61,'#f0454b');rect(-23,-75,46,12,'#f0454b');
+    }
     g.restore();
   }
   function childArt(x,base,s=1){
@@ -3625,7 +3630,8 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     poly([[0,362],[160,343],[320,370],[495,351],[700,369],[900,349],[900,420],[0,420]],night?'#4e5a6c':'#669c9d');
     for(let i=0;i<18;i++){const x=((i*72-d*.25)%1296+1296)%1296-40;ellipse(x,381+i%3*7,24,2,night?'#818c9c':'#bde0cf');}
     for(let i=0;i<5;i++){const x=((i*310-d*.35)%1550+1550)%1550-90;poly([[x-5,415],[x+7,415],[x+16,285],[x+7,285]],'#8b6641');for(let j=0;j<5;j++){const side=j<2?-1:1;poly([[x+11,285],[x+11+side*(30+j*7),267+j*4],[x+11+side*(43+j*5),294+j*4]],'#52774c');}}
-    for(let i=0;i<7;i++){const x=((i*215-d*.5)%1505+1505)%1505-100;egyptDoor(x,420,.74,k===9&&i%3===0);}
+    const finalThird=d>=goal*2/3;
+    for(let i=0;i<7;i++){const x=((i*215-d*.5)%1505+1505)%1505-100;egyptDoor(x,420,.74,finalThird||(k===9&&i%3===0),finalThird);}
     rect(0,420,W,90,night?'#71604c':'#be9566');rect(0,420,W,5,'#f2d3a0');
     if(k===0){rect(0,390,W,17,'#b44a4d');for(let i=0;i<20;i++)ellipse((i*72-d*.2+5000)%W,398,22,2,'#ec9790');}
     if(k===6)for(let i=0;i<22;i++){const x=(i*87+t*.03)%W,yy=75+(i*53+t*.2)%295;ellipse(x,yy,4,5,'#e5f1fc');}
@@ -3640,7 +3646,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       else if(a.kind==='treasure'){ellipse(x,a.y,25,25,'rgba(255,222,113,.42)');rect(x-19,a.y-11,38,23,'#a46731');rect(x-20,a.y-13,40,8,'#f5cc69');rect(x-3,a.y-7,6,12,'#ffe49c');text('£10K',x,a.y-25,16,'#633e28','center');}
     }
     if(!q.rescued){const xx=q.rescueAt+PX-d;if(xx>-80&&xx<W+80){egyptDoor(xx,420,1.05,true);childArt(xx+9,419,1.12);text('RESCUE THE CHILD',xx,267,19,'#fff7d8','center');}}
-    const exit=goal+PX-d;if(exit>-80&&exit<W+80){egyptDoor(exit,420,1.08,true);text('SAFE SHELTER',exit,260,20,'#fff','center');}
+    const exit=goal+PX-d;if(exit>-80&&exit<W+80){egyptDoor(exit,420,1.08,true,true);text('SAFE SHELTER',exit,260,20,'#fff','center');}
     if(q.slide115)drawPlagueSlideVicar115(q,t);else drawPlagueRunner118(q,t);
     rect(0,0,W,TOP,'#203747');text('MOSES · THE TEN PLAGUES',450,24,23,'#ffe5ac','center');text('♥ '+lives+'/5',18,49,20,'#fff');text((k+1)+'/10 · '+stage[0],450,49,17,'#fff','center');text(q.rescued?'CHILD RESCUED · SPRINT':plagueGait118(q)==='jog'?'JOGGING · RESCUE AHEAD':'WALKING · RESCUE AHEAD',W-18,49,15,'#addfbc','right');
     rect(14,TOP+4,W-28,6,'#405968');rect(14,TOP+4,(W-28)*clamp(d/goal,0,1),6,'#e8cc85');
