@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Quest: The Greatest Stories · Flappy Vicar V125</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Quest: The Greatest Stories · Flappy Vicar V126</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
 html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
@@ -416,6 +416,16 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
 #flappy-vicar-v10.fullscreen125 .main-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
 #flappy-vicar-v10.fullscreen125 .play-frame{justify-content:flex-start}
 }
+/* V126: standard fullscreen glyph on the video/game corner. */
+#flappy-vicar-v10 .game-screen > [data-fullscreen125]{position:absolute;right:5px;bottom:5px;z-index:8;width:44px;height:44px;min-width:44px;min-height:44px;padding:0!important;background:rgba(12,23,36,.84);color:white;border:1px solid #ffffff65;border-radius:7px;display:grid;place-items:center;line-height:1;touch-action:manipulation;box-shadow:0 1px 4px #0005}
+#flappy-vicar-v10 .game-screen > [data-fullscreen125]:hover{background:#132a3e}
+#flappy-vicar-v10 [data-fullscreen125] svg{display:block;pointer-events:none}
+#flappy-vicar-v10 [data-fullscreen125] .fs-shrink126,#flappy-vicar-v10 [data-fullscreen125][aria-pressed="true"] .fs-expand126{display:none}
+#flappy-vicar-v10 [data-fullscreen125][aria-pressed="true"] .fs-shrink126{display:inline}
+#flappy-vicar-v10 .fs-sr126{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#flappy-vicar-v10 .ability-controls{right:55px}
+#flappy-vicar-v10 .guide-banner124[data-kind="sinai"]{padding-right:54px}
+#flappy-vicar-v10 .game-screen.answer-round117 > .round-panel{padding-bottom:54px}
 </style></head><body style="margin:0;padding:6px;padding:6px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));background:#f0f4f8">
 <div id="flappy-vicar-v10" style="font-family:system-ui,sans-serif;text-align:center;color:#203047">
   <div class="play-frame">
@@ -431,7 +441,6 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   </div>
   <section data-objectives114 class="quest114-objectives" hidden aria-label="Learning objectives"></section>
   <div class="main-controls" aria-label="Game controls">
-    <button type="button" data-fullscreen125 aria-pressed="false" aria-label="Enter fullscreen"><span class="fs-icon125" aria-hidden="true">⛶</span><span data-fs-label125>Full screen</span></button>
     <button data-action="flap" type="button">FLAP ↑</button>
     <button data-action="start" type="button" style="background:#203047;color:white;border:0;border-radius:8px;padding:11px 22px;cursor:pointer;font:inherit">Start / restart level</button>
     <button data-noah-skip112 type="button" hidden style="background:#295b62;color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer">Skip fishing bonus</button>
@@ -460,14 +469,15 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     <div data-math-feedback role="status" aria-live="polite"></div>
   </div>
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
+  <button type="button" data-fullscreen125 aria-pressed="false" aria-label="Enter fullscreen" title="Full screen"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path class="fs-expand126" d="M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6"/><path class="fs-shrink126" d="M3 9h6V3 M15 3v6h6 M21 15h-6v6 M9 21v-6H3"/></svg><span data-fs-label125 class="fs-sr126">Full screen</span></button>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V125…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V126…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
   <div class="guide-banner124" data-guide124 role="status" aria-live="polite" hidden><span class="guide-arrow124" aria-hidden="true">↑</span><span data-guide-text124></span><span class="guide-arrow124" aria-hidden="true">↑</span></div>
   <div data-learning-toast role="status" aria-live="polite" hidden><strong></strong><span></span></div>
-  <div data-context-markers aria-label="First-appearance learning tips"></div>
+  <div data-context-markers aria-label="Second-appearance learning tips"></div>
   <div data-context-modal hidden role="dialog" aria-modal="true" aria-labelledby="context-title-v96" aria-describedby="context-body-v96"><div class="context-card96"><h3 id="context-title-v96"></h3><p id="context-body-v96"></p><button data-context-toggle type="button" role="switch" aria-label="Show question-mark hints" aria-checked="true"><span>Show ? hints</span><span class="questions-track" aria-hidden="true"></span></button><button type="button" data-context-close>Back to game ▶</button></div></div>
   <div class="ability-controls">
     <button data-action="fire" type="button" hidden disabled aria-label="Love Bomb"><span data-fire-label>Love Bomb</span><small data-fire-hint>Ready</small><span class="hold-meter" aria-hidden="true"></span></button>
@@ -570,7 +580,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V125: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V126: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -587,7 +597,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V125: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V126: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -970,7 +980,24 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(testRun||school114)return;
     try{window.localStorage.setItem(progressSaveKey,String(upgradeEarnings));window.localStorage.setItem(vehicleSaveKey,String(ownedModern));}catch(e){}
   }
-  const firstPickupAppearance=new Map();
+  const firstPickupAppearance=new Map(),obstacleAppearance126=new Map(),hintAppearance126=new Map();
+  function secondAppearance126(tracker,key,ref){
+    if(!ref||!key)return false;
+    let seen=tracker.get(key);
+    if(!seen){tracker.set(key,{first:ref,second:null});return false;}
+    if(seen.first===ref)return false;
+    if(!seen.second)seen.second=ref;
+    return seen.second===ref;
+  }
+  function obstacleLabel126(a,center,key=null){
+    if(mode!=='play'||a.used||a.destroyed||center<12||center>W-12)return false;
+    const type=key||a.special||a.noah112||a.wildlife115||(a.kind==='hazard'&&a.plague!=null?'plague:'+a.plague:null)||a.name||a.type||a.kind;
+    return secondAppearance126(obstacleAppearance126,type,a);
+  }
+  function pickupLabel126(a,center){
+    if(mode!=='play'||a.used||a.destroyed||center<12||center>W-12)return false;
+    return secondAppearance126(firstPickupAppearance,a.special||a.noah112||a.type||a.kind,a);
+  }
   let missiles=0,autoMissileCooldown=0,runnerBlasts=[],shotIndex=0,soundEffect=()=>{},sinaiVoice=()=>{};
   const money=n=>(school114&&language114==='us'?'$':'£')+n.toLocaleString(school114&&language114==='us'?'en-US':'en-GB');
   let upgradeNoticeTime=0,upgradeNotice='',weaponNoticeTime=0;
@@ -1887,6 +1914,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     for(let i=0;i<28;i++){const a=i*Math.PI*2/28,speed=90+(i%4)*40;effects.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:.48+(i%5)*.09,color:i%2?'#fff1a0':'#ed82b6',edenSpark:true});}
   }
   function reset(keep=false,retry=false){
+    firstPickupAppearance.clear();obstacleAppearance126.clear();hintAppearance126.clear();contextSeen96.clear();for(const m of contextActive96.values())m.button.remove();contextActive96.clear();
     edenGuideAge124=0;sinaiGuideAge124=0;sinaiGuideCourse124=null;setGuide124('');
     quest114=null;root.querySelector('[data-quest114]').hidden=true;
     edenFriends114=[];edenButterflies114=[];noahRescues114=[];noahBalanceDone114=false;noahBuildDone114=false;
@@ -2795,7 +2823,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       ellipse(-7,-3,3.4,4.2,'#fff6cb');ellipse(7,-3,3.4,4.2,'#fff6cb');ellipse(-6,-3,1.4,2,'#372a35');ellipse(6,-3,1.4,2,'#372a35');
       g.strokeStyle='#faafae';g.lineWidth=2;g.beginPath();g.moveTo(-6,9);g.quadraticCurveTo(0,3,6,9);g.stroke();
       if(a.maxHp>1){rect(-r,24,r*2,5,'#472b40');rect(-r,24,r*2*a.hp/a.maxHp,5,'#f5cf82');}
-      rect(-38,-r-27,76,19,'#672c41');text(a.name.toUpperCase(),0,-r-13,12,'#fff','center');g.restore();
+      if(obstacleLabel126(a,x)){rect(-38,-r-27,76,19,'#672c41');text(a.name.toUpperCase(),0,-r-13,12,'#fff','center');}g.restore();
     }
     for(const b of e.bolts){const x=b.x-e.dist;ellipse(x-11,b.y,11,3,'rgba(255,219,229,.65)');positiveArt(b.symbol,x,b.y,b.bazooka?1.8:.73);}
     for(const b of e.hostile){const x=b.x-e.dist;ellipse(x+8,b.y,15,5,'#ed9694');ellipse(x,b.y,10,10,'#a93045');ellipse(x,b.y,6,6,'#ff8b86');text('!',x,b.y+4,11,'white','center');}
@@ -3773,7 +3801,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       if(a.kind==='hazard')plagueHazard(a,x,t);
       else if(a.kind==='shield')drawShieldArt(x,a.y,.5);
       else if(a.kind==='life'){ellipse(x,a.y,16,16,'#e5a96d');text('♥',x,a.y+7,21,'#a02e48','center');}
-      else if(a.kind==='treasure'){ellipse(x,a.y,25,25,'rgba(255,222,113,.42)');rect(x-19,a.y-11,38,23,'#a46731');rect(x-20,a.y-13,40,8,'#f5cc69');rect(x-3,a.y-7,6,12,'#ffe49c');text('£10K',x,a.y-25,16,'#633e28','center');}
+      else if(a.kind==='treasure'){ellipse(x,a.y,25,25,'rgba(255,222,113,.42)');rect(x-19,a.y-11,38,23,'#a46731');rect(x-20,a.y-13,40,8,'#f5cc69');rect(x-3,a.y-7,6,12,'#ffe49c');if(pickupLabel126(a,x))text('£10K',x,a.y-25,16,'#633e28','center');}
     }
     if(!q.rescued){const xx=q.rescueAt+PX-d;if(xx>-80&&xx<W+80){egyptDoor(xx,420,1.05,true);childArt(xx+9,419,1.12);text('RESCUE THE CHILD',xx,267,19,'#fff7d8','center');}}
     const exit=goal+PX-d;if(exit>-80&&exit<W+80){egyptDoor(exit,420,1.08,true,true);text('SAFE SHELTER',exit,260,20,'#fff','center');}
@@ -4450,18 +4478,18 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
         if(a.dropAge<.4){rect(x-34,80,68,24,'#8d3345');text('LOOK UP!',x,97,13,'#fff2d1','center');g.restore();continue;}
         g.restore();
       }
-      if(a.kind==='treasure'){ellipse(x,a.y,33,27,'rgba(255,223,102,.24)');rect(x-23,a.y-13,46,27,'#935825');rect(x-23,a.y-13,46,8,'#ffd676');rect(x-4,a.y-13,8,27,'#e5b84b');rect(x-7,a.y-4,14,9,'#fff1a6');text('£10,000',x,a.y-25,15,'#fff4b0','center');}
+      if(a.kind==='treasure'){ellipse(x,a.y,33,27,'rgba(255,223,102,.24)');rect(x-23,a.y-13,46,27,'#935825');rect(x-23,a.y-13,46,8,'#ffd676');rect(x-4,a.y-13,8,27,'#e5b84b');rect(x-7,a.y-4,14,9,'#fff1a6');if(pickupLabel126(a,x))text('£10,000',x,a.y-25,15,'#fff4b0','center');}
       else if(a.kind==='token')drawRunnerToken(x,a.y,q.cfg.kind,t);
       else if(a.kind==='shield')drawShieldArt(x, a.y,.55);
       else if(a.kind==='giftBlock'){rect(x-19,a.y-18,38,38,'#b27b42');rect(x-16,a.y-15,32,32,'#f1cc71');text('✦',x,a.y+8,26,'#76522d','center');}
       else if(a.kind==='mushroom'){ellipse(x,a.y+4,7,13,'#f0d7b6');ellipse(x,a.y-7,18,12,'#325b9d');for(const off of [-10,0,10])ellipse(x+off,a.y-9+(off?4:0),4,3,'#ffe58d');text('+',x,a.y+9,12,'#5e854d','center');}
-      else if(a.kind==='invStar'){ellipse(x,a.y,24,24,'rgba(255,229,112,.35)');starArt(x,a.y,19,'#ffd149');ellipse(x-5,a.y-2,2,3,'#534a39');ellipse(x+5,a.y-2,2,3,'#534a39');text('10s',x,a.y-25,13,'#fff5bb','center');}
+      else if(a.kind==='invStar'){ellipse(x,a.y,24,24,'rgba(255,229,112,.35)');starArt(x,a.y,19,'#ffd149');ellipse(x-5,a.y-2,2,3,'#534a39');ellipse(x+5,a.y-2,2,3,'#534a39');if(pickupLabel126(a,x))text('10s',x,a.y-25,13,'#fff5bb','center');}
       else if(a.kind==='wing'){positiveArt('heart',x,a.y,.7);poly([[x-12,a.y+12],[x-8,a.y-10],[x+15,a.y-19],[x+8,a.y-1]],'#efd578');}
       else if(a.kind==='life'||a.kind==='power'){ellipse(x,a.y,17,17,a.kind==='life'?'#d75c80':'#e7bb55');text(a.kind==='life'?'♥':'✦',x,a.y+7,22,'#fff','center');}
       else if(runnerEnemy(a)){const bounce=Math.sin(t/120+x*.02)*2;ellipse(x-11,yy-3+bounce,10,5,'#633b54');ellipse(x+11,yy-3-bounce,10,5,'#633b54');ellipse(x,yy-20,18,22,a.kind==='anger'?'#9b5265':'#9c3847');poly([[x-16,yy-37],[x-24,yy-54],[x-4,yy-40]],'#c74a46');poly([[x+16,yy-37],[x+24,yy-54],[x+4,yy-40]],'#c74a46');ellipse(x-6,yy-25,3,3,'#fff4c4');ellipse(x+6,yy-25,3,3,'#fff4c4');}
       else if(a.kind==='hazard'){if(level===29){rect(x-24,yy-31,48,30,'#705239');ellipse(x-24,yy-16,12,15,'#a6814c');ellipse(x-24,yy-16,6,8,'#63472b');}else{poly([[x-24,yy],[x-15,yy-24],[x+8,yy-34],[x+24,yy-15],[x+28,yy]],'#776d66');poly([[x-15,yy-24],[x+8,yy-34],[x+15,yy-20]],'#bbab95');} }
       else{rect(x-25,yy-8,50,8,a.kind==='spring'?'#e1b454':'#3eb7b1');if(a.kind==='spring'){rect(x-15,yy-18,30,5,'#fff2a5');for(let i=0;i<3;i++)rect(x-12+i*11,yy-13,4,5,'#72563d');}else text('»',x,yy-11,23,'#e7ffec','center');}
-      if(runnerEnemy(a)||a.kind==='hazard'){g.strokeStyle='#d92335';g.lineWidth=3;g.strokeRect(x-25,yy-a.h-4,50,a.h+4);if(runnerEnemy(a)){rect(x-35,yy-a.h-25,70,19,'#672c41');text(a.name||'Fear',x,yy-a.h-11,13,'#fff','center');}}
+      if(runnerEnemy(a)||a.kind==='hazard'){g.strokeStyle='#d92335';g.lineWidth=3;g.strokeRect(x-25,yy-a.h-4,50,a.h+4);if(runnerEnemy(a)&&obstacleLabel126(a,x)){rect(x-35,yy-a.h-25,70,19,'#672c41');text(a.name||'Fear',x,yy-a.h-11,13,'#fff','center');}}
     }
     for(const p of q.lovePuffs){const age=1-p.life/1.05,xx=p.x-d;g.save();g.globalAlpha=clamp(p.life/.4,0,1);for(let i=0;i<9;i++){const a=i*Math.PI*2/9;positiveArt('heart',xx+Math.cos(a)*age*70,p.y+Math.sin(a)*age*55,.7);}text('LOVE WINS!',xx,p.y-10-age*40,17,'#f8c7d2','center');g.restore();}
     if(q.cfg.exodus){
@@ -6990,9 +7018,9 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     g.save();
     if(level===2&&a.noah112){drawNoahObstacle112(a,x,t);g.restore();return;}
     if(a.special){
-      if(a.special==='watcher'){watcherArt(cx,cy,Math.min(w/110,h/84),t);fantasyBadge('DESCENDING WATCHER',cx,yy-26,'#ffe3b0');}
-      else if(a.special==='giant'){giantArt(cx,cy,Math.min(w/94,h/190),t);fantasyBadge('NEPHILIM GIANT',cx,yy-26,'#ffe3b0');}
-      else if(a.special==='fallingRock'||a.special==='sinaiCrag'){poly([[x,yy+h],[x+w*.1,yy+h*.22],[cx,yy],[x+w*.86,yy+h*.25],[x+w,yy+h]],'#786659');poly([[x+w*.1,yy+h*.22],[cx,yy],[x+w*.62,yy+h*.49]],'#b99e82');poly([[cx,yy+h*.5],[x+w*.68,yy+h*.58],[x+w*.55,yy+h]],'#544d4e');fantasyBadge(a.special==='fallingRock'?'FALLING ROCK':'SINAI CRAG',cx,yy-26,'#ffe3b0');}
+      if(a.special==='watcher'){watcherArt(cx,cy,Math.min(w/110,h/84),t);if(obstacleLabel126(a,cx))fantasyBadge('DESCENDING WATCHER',cx,yy-26,'#ffe3b0');}
+      else if(a.special==='giant'){giantArt(cx,cy,Math.min(w/94,h/190),t);if(obstacleLabel126(a,cx))fantasyBadge('NEPHILIM GIANT',cx,yy-26,'#ffe3b0');}
+      else if(a.special==='fallingRock'||a.special==='sinaiCrag'){poly([[x,yy+h],[x+w*.1,yy+h*.22],[cx,yy],[x+w*.86,yy+h*.25],[x+w,yy+h]],'#786659');poly([[x+w*.1,yy+h*.22],[cx,yy],[x+w*.62,yy+h*.49]],'#b99e82');poly([[cx,yy+h*.5],[x+w*.68,yy+h*.58],[x+w*.55,yy+h]],'#544d4e');if(obstacleLabel126(a,cx))fantasyBadge(a.special==='fallingRock'?'FALLING ROCK':'SINAI CRAG',cx,yy-26,'#ffe3b0');}
       else{ellipse(cx,cy,23,23,'#267558');ellipse(cx,cy,18,18,'#f3d37e');if(a.special==='visionStar')starArt(cx,cy,13,'#fff6bb');else{rect(cx-11,cy-13,22,26,'#fff2cf');for(let i=0;i<4;i++)rect(cx-7,cy-8+i*5,14,2,'#ba915b');}}
       g.restore();return;
     }
@@ -7028,7 +7056,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     else if(st==='garden'){g.save();g.translate(cx,cy);const s=Math.min(w/68,h/65);g.scale(s,s);g.strokeStyle='#426c37';g.lineWidth=12;g.lineCap='round';g.beginPath();g.moveTo(-27,22);g.bezierCurveTo(28,25,26,-7,3,0);g.bezierCurveTo(-14,7,-12,-26,8,-24);g.stroke();ellipse(8,-24,14,9,'#8bbd59');ellipse(2,-27,3,3,'#ffe27a');ellipse(2,-27,1,2,'#263427');g.restore();}
     else{ellipse(cx,yy+16,12,13,'#e4b183');poly([[cx-12,yy+28],[cx+12,yy+28],[cx+w*.37,yy+h-12],[cx-w*.37,yy+h-12]],'#775854');rect(cx-10,yy+h-16,7,16,'#443a36');rect(cx+3,yy+h-16,7,16,'#443a36');ellipse(cx+13,cy,14,20,'#ad8653');ellipse(cx+13,cy,8,12,'#d6bd86');}
     g.restore();
-    if(!isPickup(a)){const note=a.type==='whistle'?'−2 LIVES · IMMUNE':a.type==='rightsTunnel'?'ALL CASH · −1 LIFE':a.type==='devil'?'INSTANT DEATH':a.type==='snake'?'SHAKY FLIGHT':null;fantasyBadge(obstacleName(a.type)||'Story obstacle',cx,yy-(note?54:30),'#ffe3b0',note);}
+    if(!isPickup(a)&&obstacleLabel126(a,cx)){const note=a.type==='whistle'?'−2 LIVES · IMMUNE':a.type==='rightsTunnel'?'ALL CASH · −1 LIFE':a.type==='devil'?'INSTANT DEATH':a.type==='snake'?'SHAKY FLIGHT':null;fantasyBadge(obstacleName(a.type)||'Story obstacle',cx,yy-(note?54:30),'#ffe3b0',note);}
   }
   // Three illustrated story beats appear at distinct intervals during each biblical course.
   const storyBeats=[
@@ -7327,7 +7355,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(a.type==='rightsTunnel'){
       const y=a.y,w=a.w,h=a.h;g.fillStyle=level===31?'#342637':'#45565c';g.beginPath();roundedPath(x,y,w,h,14);g.fill();
       for(let i=0;i<5;i++){const inset=i*14+9;g.strokeStyle=i%2?'#889186':'#242f36';g.lineWidth=9;g.beginPath();g.moveTo(x+inset,y+h);g.lineTo(x+inset,y+72);g.quadraticCurveTo(x+inset,y+inset*.2,cx,y+inset*.48+8);g.quadraticCurveTo(x+w-inset,y+inset*.2,x+w-inset,y+72);g.lineTo(x+w-inset,y+h);g.stroke();}
-      fantasyBadge(obstacleName(a.type),cx,y+15,accent,a.used?'DRAINED':'ALL CASH · −1 LIFE');fantasyBadge('FLY OVER',cx,y-39,'#ffe0a3','IMMUNE TO WEAPONS');return;
+      if(obstacleLabel126(a,cx)){fantasyBadge(obstacleName(a.type),cx,y+15,accent,a.used?'DRAINED':'ALL CASH · −1 LIFE');fantasyBadge('FLY OVER',cx,y-39,'#ffe0a3','IMMUNE TO WEAPONS');}return;
     }
     if(a.type==='station'){
       const {y,w,h}=a;
@@ -7349,7 +7377,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       if(a.type==='bomber'){ellipse(cx+18,cy+4,11,11,'#44352e');ellipse(cx+20,cy-9,4+Math.sin(t/80)*2,4,'#ffab55');if(a.running)fantasyBadge('AAAH!',cx,a.y-65,'#ffdc9f');}
     }
     const special=a.type==='devil'?'INSTANT DEATH':a.type==='whistle'?'−2 LIVES':a.type==='snake'?'SHAKY FLIGHT':null;
-    fantasyBadge(obstacleName(a.type),cx,a.y-((special?55:33)),a.type==='devil'?'#ffde80':accent,special);
+    if(obstacleLabel126(a,cx))fantasyBadge(obstacleName(a.type),cx,a.y-((special?55:33)),a.type==='devil'?'#ffde80':accent,special);
   }
   function fantasyBoss(b,t){
     g.save();g.translate(b.x,b.y);g.scale(b.scale,b.scale);
@@ -7413,7 +7441,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     rect(-23,40,17,23,'#32404b');rect(7,40,17,23,'#32404b');
     rect(18,-14,25,11,'#e6d193');poly([[39,-18],[53,-25],[53,11],[39,2]],'#efd48a');
     text('✓',-3,21,35,'#fff3d9','center');g.restore();
-    fantasyBadge('Whistleblower',cx,a.y-40,'#b4efe1','WEAPON IMMUNE');
+    if(obstacleLabel126(a,cx))fantasyBadge('Whistleblower',cx,a.y-40,'#b4efe1','WEAPON IMMUNE');
   }
   function person(a,x){
     const yy=a.y, officer=a.type==='officer';
@@ -7627,7 +7655,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     function overlaps(a,b){return a.x<b.x+b.w+5&&a.x+a.w+5>b.x&&a.y<b.y+b.h+5&&a.y+a.h+5>b.y;}
     function overlapCost(box){let area=0;for(const a of avoid)area+=Math.max(0,Math.min(a.x+a.w,box.x+box.w)-Math.max(a.x,box.x))*Math.max(0,Math.min(a.y+a.h,box.y+box.h)-Math.max(a.y,box.y));return 1200*area/(box.w*box.h);}
     for(const a of visible){
-      const info=pickupLabelInfo(a);if(!info)continue;
+      const info=pickupLabelInfo(a);if(!info||!pickupLabel126(a,a.x-offset+a.w/2))continue;
       const cx=a.x-offset+a.w/2,fs=Math.min(base,218/Math.max(1,width(info.title,base)/base));
       const w=Math.max(95,width(info.title,fs)+26),h=fs+16,y0=a.y-h-34,y1=a.y+a.h+15,candidates=[];
       for(let row=0;row<6;row++)for(const shift of [0,-.4,.4,-.8,.8]){
@@ -8065,7 +8093,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       poly([[cx-7,FLOOR],[cx-2,FLOOR-fl*.61],[cx+3,FLOOR-fl*.31],[cx+6,FLOOR]],'#ffbc42');
       ellipse(cx,FLOOR-5,7,5,'#ffe8a1');
     }
-    const cx=x+a.w/2;rect(cx-63,a.y-33,126,25,'#822b2c');text('FIRE JUMP',cx,a.y-15,15,'#fff5e9','center');
+    const cx=x+a.w/2;if(obstacleLabel126(a,cx)){rect(cx-63,a.y-33,126,25,'#822b2c');text('FIRE JUMP',cx,a.y-15,15,'#fff5e9','center');}
   }
   function drawStuntRamp(r,t){
     if(r.bikeOnly&&!bikeActive())return;
@@ -8246,9 +8274,9 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     for(let i=0;i<4;i++){g.strokeStyle=['#b44fd7','#ec5a71','#ffe59a','#6d53b3'][i];g.lineWidth=6;g.beginPath();g.arc(0,0,w*.12+i*w*.08,t/350+i,Math.PI*1.4+t/350+i);g.stroke();}
     g.restore();
     for(let i=0;i<7;i++){const xx=x+20+i*(w-40)/6,fl=8+13*Math.abs(Math.sin(t/120+i));poly([[xx-8,cy+6],[xx,cy-fl],[xx+8,cy+6]],'#ed825b');}
-    rect(cx-107,cy-79,214,52,'#34223c');
+    if(obstacleLabel126(a,cx)){rect(cx-107,cy-79,214,52,'#34223c');
     text('DARK PIT · PORTAL',cx,cy-57,17,'#fff1e4','center');
-    text('↑ FLY OVER · INSTANT DEATH',cx,cy-39,13,'#ffaca8','center');
+    text('↑ FLY OVER · INSTANT DEATH',cx,cy-39,13,'#ffaca8','center');}
   }
   function drawSafeguardingWall(a,x,t){
     const b=a.y+a.h,cx=x+a.w/2,active=blockedTerrain&&blockedTerrain.x===a.x;
@@ -8261,7 +8289,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     rect(x+4,a.y,6,a.h,'#e9c36b');rect(x+a.w-10,a.y,6,a.h,'#e9c36b');
     text('◆',cx,a.y+a.h/2+9,30,'#f7e7b7','center');g.restore();
     // A single label per gate, so a paired wall doesn't obscure its opening.
-    if(a.layout!=='gap'||a.y===TOP){
+    if((a.layout!=='gap'||a.y===TOP)&&obstacleLabel126(a,cx)){
       const yy=a.layout==='under'?b-48:a.layout==='gap'?Math.max(TOP+4,b-48):a.y+4;
       const lab=a.layout==='over'?'↑ LAND ON TOP':a.layout==='under'?'↓ FLY UNDER':'LAND OR FLY THROUGH';
       rect(cx-108,yy,216,44,'#203948');
@@ -8281,7 +8309,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       rect(xx,a.gapBottom,bw,FLOOR-a.gapBottom,rainbowColors[i]);
     }
     rect(x,TOP,w,6,'#f9fbf6');rect(x,a.gapTop-5,w,5,'#f9fbf6');rect(x,a.gapBottom,w,5,'#f9fbf6');
-    rect(cx-71,a.gapTop-51,142,43,'#273d49');text('Rainbow Passage',cx,a.gapTop-30,14,'#fff','center');text('LAND OR FLY THROUGH',cx,a.gapTop-13,10,'#c9f0dd','center');
+    if(obstacleLabel126(a,cx)){rect(cx-71,a.gapTop-51,142,43,'#273d49');text('Rainbow Passage',cx,a.gapTop-30,14,'#fff','center');text('LAND OR FLY THROUGH',cx,a.gapTop-13,10,'#c9f0dd','center');}
     if(!a.passed){
       text('›',cx,(a.gapTop+a.gapBottom)/2+11,36,'#f5f9ec','center');
     }
@@ -8304,6 +8332,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     poly([[cx-19,yy+54],[cx+19,yy+54],[cx+23,yy+79],[cx-23,yy+79]],'#be343b');
     rect(cx-18,yy+77,12,16,'#472637');rect(cx+6,yy+77,12,16,'#472637');
     g.restore();
+    if(!obstacleLabel126(a,cx))return;
     const fs=clamp(12/(c.clientWidth||W)*W,17,29),w=fs*8.5,h=fs*2+8;
     const lx=clamp(cx-w/2,5,W-w-5),ly=yy-h-5>TOP?yy-h-5:Math.min(FLOOR-h,yy+a.h+5);
     g.fillStyle='#351b23';g.strokeStyle='#ffd84c';g.lineWidth=3;g.beginPath();roundedPath(lx,ly,w,h,7);g.fill();g.stroke();
@@ -8567,7 +8596,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     }
     return out;
   }
-  // Each marker belongs to the first visible instance of its type, not later copies.
+  // A marker belongs to the second distinct visible instance of its type per level.
   const contextLayer96=root.querySelector('[data-context-markers]'),contextModal96=root.querySelector('[data-context-modal]'),contextClose96=root.querySelector('[data-context-close]');
   const contextSeen96=new Set(),contextActive96=new Map();
   let tipOpen96=false,tipFrozenT96=0,tipCurrent96=null,tipDismissClick96=false,contextBoundsKey96="";
@@ -8579,8 +8608,8 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     for(const b of contextToggles122)b.setAttribute('aria-checked',String(contextEnabled122));
     if(!contextEnabled122){
       contextLayer96.hidden=true;
-      // Unread, currently visible hints may appear again after opting back in.
-      for(const [key,m] of contextActive96){m.button.remove();contextSeen96.delete(key);}
+      // Keep previously displayed hints counted when the toggle is switched off.
+      for(const m of contextActive96.values())m.button.remove();
       contextActive96.clear();
     }
   }
@@ -8665,19 +8694,20 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(tipOpen96){contextBounds96();return;}
     const playing=contextEnabled122&&mode==='play';contextLayer96.hidden=!playing;if(!playing)return;
     const box=contextBounds96();if(!box.width||!box.height)return;
-    const candidates=contextCandidates96(),byRef=new Map(candidates.map(a=>[a.ref,a]));
+    const candidates=contextCandidates96(),eligible=candidates.filter(a=>secondAppearance126(hintAppearance126,a.key,a.ref)),byRef=new Map(candidates.map(a=>[a.ref,a]));
     for(const [key,m] of contextActive96){const a=byRef.get(m.ref);if(!a||a.key!==key){m.button.remove();contextActive96.delete(key);}}
     const occupied=[];
     function place(a){
       const x=a.x/W*box.width,y=a.y/H*box.height;
       const offsets=[[0,0],[84,0],[-84,0],[0,-78],[0,78],[82,-76],[-82,-76],[82,76],[-82,76]];
       for(const [dx,dy] of offsets){const xx=clamp(x+dx,58,Math.max(58,box.width-58)),yy=clamp(y+dy,58,Math.max(58,box.height-58));
+        if(xx>box.width-110&&yy>box.height-102)continue;
         if(!occupied.some(o=>Math.hypot(o.x-xx,o.y-yy)<117)){const p={x:xx,y:yy};occupied.push(p);return p;}}
       return null;
     }
     function move(m,a){const p=place(a);m.button.hidden=!p;if(p){m.button.style.left=p.x+'px';m.button.style.top=p.y+'px';}return !!p;}
     for(const m of contextActive96.values()){const a=byRef.get(m.ref);move(m,a);}
-    for(const a of candidates){if(contextActive96.size>=(box.width<700?1:2))break;if(contextSeen96.has(a.key)||contextActive96.has(a.key))continue;
+    for(const a of eligible){if(contextActive96.size>=(box.width<700?1:2))break;if(contextSeen96.has(a.key)||contextActive96.has(a.key))continue;
       const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Learn about '+a.title);b.dataset.pickup=String(!!a.pickup);b.dataset.contextTip=a.key;
       const span=document.createElement('span');span.textContent='?';span.setAttribute('aria-hidden','true');b.appendChild(span);
       const m={ref:a.ref,button:b,entry:a};if(!move(m,a))continue;
@@ -9010,7 +9040,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     }else{
       ellipse(cx,yy+h*.5,35,30,'#eecf7e44');rect(x+6,yy+15,w-12,h-15,'#8e5b39');rect(x+5,yy+11,w-10,11,'#e8b85d');rect(cx-4,yy+19,8,12,'#ffe2a0');starArt(cx,yy-1,6+Math.sin(t/180)*2,'#ffe79a');return;
     }
-    fantasyBadge(a.noah112==='wave'?'BIG WAVE':a.noah112==='log'?'FLOATING LOG':'ROCK',cx,yy-27,'#ffc5a4');
+    if(obstacleLabel126(a,cx))fantasyBadge(a.noah112==='wave'?'BIG WAVE':a.noah112==='log'?'FLOATING LOG':'ROCK',cx,yy-27,'#ffc5a4');
   }
   function drawNoahSpecial112(q,t){
     if(q.kind==='noahGather'){
@@ -9404,13 +9434,13 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(a.charge>0&&!a.fired){ellipse(x+12,cy-10,13+Math.sin(t/60)*4,13,'#faffed');
       if(a.type==='safeguarder'){const lane=a.y+a.h*.42;g.save();g.globalAlpha=.65;g.strokeStyle='#a6f7dc';g.lineWidth=3;g.setLineDash([9,8]);g.beginPath();g.moveTo(Math.max(0,x-420),lane);g.lineTo(x+12,lane);g.stroke();g.setLineDash([]);text('FLY ABOVE',clamp(x-100,95,W-90),lane-15,13,'#205e51','center');g.restore();}
     }
-    fantasyBadge(guardianName(a),cx,a.y-36,clr,'WEAPON IMMUNE');g.restore();
+    if(obstacleLabel126(a,cx))fantasyBadge(guardianName(a),cx,a.y-36,clr,'WEAPON IMMUNE');g.restore();
   }
   function drawGuardianShot(p){
     const clr=p.type==='safeguarder'?'#ff785f':'#9a70ad';
     const r=p.r||17;ellipse(p.x+r*.85,p.y,r*2,r*.65,'#e6fbf0');ellipse(p.x,p.y,r+3,r+3,'#b91f32');ellipse(p.x,p.y,r,r,clr);
     text(p.type==='safeguarder'?'!':'✦',p.x,p.y+r*.40,r*1.15,'#fff','center');
-    fantasyBadge(p.type==='safeguarder'?'Anger':'Evil',p.x,p.y-48,clr);
+    if(obstacleLabel126(p,p.x,'guardian-shot:'+p.type))fantasyBadge(p.type==='safeguarder'?'Anger':'Evil',p.x,p.y-48,clr);
   }
   function draw(t){
     if(mode==='reading'){rect(0,0,W,H,'#203747');return;}
@@ -10460,7 +10490,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(!active){root.classList.remove('side125');root.style.removeProperty('--full-height125');}
     fsButton125.setAttribute('aria-pressed',String(active));
     fsButton125.setAttribute('aria-label',active?'Exit fullscreen':'Enter fullscreen');
-    fsLabel125.textContent=active?'Exit full screen':'Full screen';
+    fsLabel125.textContent=active?'Exit full screen':'Full screen';fsButton125.title=fsLabel125.textContent;
     queueSizeGame();
   }
   function enterTheatre125(){
