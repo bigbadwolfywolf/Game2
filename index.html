@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Quest: The Greatest Stories · Flappy Vicar V121</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Quest: The Greatest Stories · Flappy Vicar V123</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
 html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
@@ -179,16 +179,16 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
 #flappy-vicar-v10 .game-title-bar [data-questions-toggle]{margin-left:auto}
 #flappy-vicar-v10 .game-title-bar h2{flex:1;min-width:0;margin:0!important;font-size:clamp(15px,2vw,25px)}
 /* V92: accessible two-position switch, matching the same setting in the header and quiz. */
-#flappy-vicar-v10 [data-questions-toggle]{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:transparent;color:#203047;border:0;border-radius:10px;font:800 13px/1.05 system-ui,sans-serif;padding:4px!important;min-height:44px;cursor:pointer;touch-action:manipulation}
-#flappy-vicar-v10 [data-questions-toggle] .questions-track{display:block;position:relative;flex:none;width:76px;height:34px;border-radius:20px;background:#dce5df;border:2px solid #8ea99b;transition:background .2s,border-color .2s}
-#flappy-vicar-v10 [data-questions-toggle] .questions-track::after{content:"";position:absolute;left:42px;top:3px;width:24px;height:24px;border-radius:50%;background:#25833f;box-shadow:0 1px 3px #132e3540;transition:transform .2s,background .2s}
-#flappy-vicar-v10 [data-questions-toggle] .questions-track::before{content:"ON";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#244d36;font-size:12px;font-weight:900;letter-spacing:.5px}
-#flappy-vicar-v10 [data-questions-toggle][aria-checked="false"] .questions-track{background:#e5e9ee;border-color:#a0aab5}
-#flappy-vicar-v10 [data-questions-toggle][aria-checked="false"] .questions-track::after{transform:translateX(-39px);background:#657486}
-#flappy-vicar-v10 [data-questions-toggle][aria-checked="false"] .questions-track::before{content:"OFF";left:auto;right:8px;color:#455365}
-#flappy-vicar-v10 [data-questions-toggle]:focus-visible{outline:3px solid #376c98;outline-offset:2px}
-@media(max-width:420px){#flappy-vicar-v10 [data-questions-toggle]{flex-direction:column;gap:3px;justify-content:center;font-size:11px!important}}
-@media(prefers-reduced-motion:reduce){#flappy-vicar-v10 [data-questions-toggle] .questions-track,#flappy-vicar-v10 [data-questions-toggle] .questions-track::after{transition:none}}
+#flappy-vicar-v10 :is([data-questions-toggle],[data-context-toggle]){flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:transparent;color:#203047;border:0;border-radius:10px;font:800 13px/1.05 system-ui,sans-serif;padding:4px!important;min-height:44px;cursor:pointer;touch-action:manipulation}
+#flappy-vicar-v10 :is([data-questions-toggle],[data-context-toggle]) .questions-track{display:block;position:relative;flex:none;width:76px;height:34px;border-radius:20px;background:#dce5df;border:2px solid #8ea99b;transition:background .2s,border-color .2s}
+#flappy-vicar-v10 :is([data-questions-toggle],[data-context-toggle]) .questions-track::after{content:"";position:absolute;left:42px;top:3px;width:24px;height:24px;border-radius:50%;background:#25833f;box-shadow:0 1px 3px #132e3540;transition:transform .2s,background .2s}
+#flappy-vicar-v10 :is([data-questions-toggle],[data-context-toggle]) .questions-track::before{content:"ON";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#244d36;font-size:12px;font-weight:900;letter-spacing:.5px}
+#flappy-vicar-v10 :is([data-questions-toggle],[data-context-toggle])[aria-checked="false"] .questions-track{background:#e5e9ee;border-color:#a0aab5}
+#flappy-vicar-v10 :is([data-questions-toggle],[data-context-toggle])[aria-checked="false"] .questions-track::after{transform:translateX(-39px);background:#657486}
+#flappy-vicar-v10 :is([data-questions-toggle],[data-context-toggle])[aria-checked="false"] .questions-track::before{content:"OFF";left:auto;right:8px;color:#455365}
+#flappy-vicar-v10 :is([data-questions-toggle],[data-context-toggle]):focus-visible{outline:3px solid #376c98;outline-offset:2px}
+@media(max-width:420px){#flappy-vicar-v10 :is([data-questions-toggle],[data-context-toggle]){flex-direction:column;gap:3px;justify-content:center;font-size:11px!important}}
+@media(prefers-reduced-motion:reduce){#flappy-vicar-v10 :is([data-questions-toggle],[data-context-toggle]) .questions-track,#flappy-vicar-v10 :is([data-questions-toggle],[data-context-toggle]) .questions-track::after{transition:none}}
 #flappy-vicar-v10 .question-dialog-toolbar{display:flex;justify-content:flex-end;margin-bottom:5px}
 #flappy-vicar-v10 .question-dialog-toolbar[hidden]{display:none}
 @media(max-height:540px) and (orientation:landscape){#flappy-vicar-v10 .game-title-bar{margin-bottom:4px}#flappy-vicar-v10 .game-title-bar [data-questions-toggle]{min-height:36px}}
@@ -260,7 +260,9 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
 #flappy-vicar-v10 .context-card96{width:min(94%,440px);max-height:100%;overflow:auto;text-align:left;color:#203747;background:#fffdf6;border:2px solid #dcbd71;border-radius:12px;padding:10px 13px;box-shadow:0 4px 15px #16293b88;touch-action:pan-y}
 #flappy-vicar-v10 .context-card96 h3{font-size:clamp(15px,2.3vw,21px);line-height:1.15;color:#20473c;margin:0 0 5px}
 #flappy-vicar-v10 .context-card96 p{font-size:clamp(12px,1.8vw,15px)!important;line-height:1.35;margin:0 0 8px!important}
-#flappy-vicar-v10 .context-card96 button{width:100%;min-height:44px;background:#285f4c;color:#fff;border:0;border-radius:7px;font:bold 14px system-ui,sans-serif;padding:6px 9px!important;cursor:pointer}
+#flappy-vicar-v10 .context-card96 [data-context-close]{width:100%;min-height:44px;background:#285f4c;color:#fff;border:0;border-radius:7px;font:bold 14px system-ui,sans-serif;padding:6px 9px!important;cursor:pointer}
+#flappy-vicar-v10 .context-card96 [data-context-toggle]{width:100%;justify-content:space-between;flex-direction:row;gap:8px;border:1px solid #b2c8bc;background:#edf5ef;margin:3px 0 8px;padding:6px 9px!important;font-size:13px!important}
+#flappy-vicar-v10 .game-title-bar [data-context-toggle]{margin-left:0}
 #flappy-vicar-v10.lane-active99 [data-action="flap"]{display:none!important}
 #flappy-vicar-v10 .sinai-controls109{margin:4px auto;max-width:1000px;padding:8px;background:#26374a;color:#fff;border:2px solid #e9c67c;border-radius:10px;line-height:1.3}
 #flappy-vicar-v10 .sinai-controls109[hidden]{display:none!important}
@@ -358,10 +360,18 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
 @media(max-width:520px){#flappy-vicar-v10 .answer-grid117{grid-template-columns:1fr!important}#flappy-vicar-v10 .answer-grid117 button{min-height:48px!important;font-size:15px!important}#flappy-vicar-v10 .game-screen.answer-round117 .round-card{padding:9px}#flappy-vicar-v10 .game-screen.school-challenge117 .quest114-activity{padding:8px}}
 @media(prefers-reduced-motion:reduce){#flappy-vicar-v10 .answer-cta117.guide117 .answer-arrow117{animation:none;visibility:visible}#flappy-vicar-v10 .answer-grid117.guide117{animation:none}#flappy-vicar-v10 .answer-grid117 button{transition:none}}
 
+/* V123: story-only reading, with no fixed-height clipping on small screens. */
+#flappy-vicar-v10 [data-story-reader123]{display:block;width:min(100%,1000px);min-height:44px;margin:0 auto 6px;background:#fff4d9;color:#285446;border:2px solid #b69b55;border-radius:8px;font:800 14px/1.2 system-ui,sans-serif;padding:8px 10px;cursor:pointer;touch-action:manipulation}
+#flappy-vicar-v10 [data-story-reader123]:disabled{display:none}
+#flappy-vicar-v10 [data-story-reader123]:focus-visible,#flappy-vicar-v10 [data-story-return123]:focus-visible{outline:3px solid #966417;outline-offset:2px}
+#flappy-vicar-v10 .story-reading123 [data-story-summary]{font-size:clamp(15px,1.9vw,18px);line-height:1.55;padding-left:24px}
+#flappy-vicar-v10 .story-reading123 [data-story-summary] li{margin:8px 0}
+#flappy-vicar-v10 .story-reading123 [data-story-return123]{background:#e5eee8;color:#285446;border:1px solid #9ab5a6;margin:3px}
+#flappy-vicar-v10 .story-reading123 [data-action="round-next"]{background:#285f4c}
 </style></head><body style="margin:0;padding:6px;padding:6px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));background:#f0f4f8">
 <div id="flappy-vicar-v10" style="font-family:system-ui,sans-serif;text-align:center;color:#203047">
   <div class="play-frame">
-  <div class="game-title-bar"><h2>Bible Quest: The Greatest Stories</h2><button data-questions-toggle type="button" role="switch" aria-label="Questions" aria-checked="true"><span>Questions</span><span class="questions-track" aria-hidden="true"></span></button></div>
+  <div class="game-title-bar"><h2>Bible Quest: The Greatest Stories</h2><button data-questions-toggle type="button" role="switch" aria-label="Questions" aria-checked="true"><span>Questions</span><span class="questions-track" aria-hidden="true"></span></button><button data-context-toggle type="button" role="switch" aria-label="Show question-mark hints" aria-checked="true"><span>? Hints</span><span class="questions-track" aria-hidden="true"></span></button></div>
   <div class="quest114-settings" aria-label="Game mode">
     <label for="quest114-mode">Play mode <select id="quest114-mode"><option value="arcade">Arcade · full game</option><option value="school">School / church · learning</option></select></label>
     <label data-school-lesson hidden for="quest114-lesson">Lesson <select id="quest114-lesson"><option value="all">First 3 adventures</option><option value="1">Eden</option><option value="2">Noah’s Ark</option><option value="4">Moses · Ten Plagues</option><option value="3">David &amp; Goliath</option></select></label>
@@ -377,6 +387,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     <button data-noah-skip112 type="button" hidden style="background:#295b62;color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer">Skip fishing bonus</button>
     <button data-action="pause" type="button" style="background:#e5eaf1;color:#203047;border:0;border-radius:8px;padding:11px 22px;cursor:pointer;font:inherit">Pause</button>
   </div>
+  <button type="button" data-story-reader123>📖 Skip game / read story summary</button>
   <div class="score-strip" aria-label="Score and upgrade progress"><span data-test-mode hidden>TEST MODE · Not saved</span><span>Level score <strong data-level-score>0</strong></span><span>Total points <strong data-total-score>0</strong></span><span class="vehicle-progress"><button class="vehicle-info-button" type="button" data-vehicle-info aria-controls="vehicle-details-v95" aria-expanded="false"><strong data-vehicle-name>On foot</strong><span data-vehicle-info-icon aria-hidden="true">ⓘ</span></button> · <span data-next-upgrade>£12,500 to Car</span></span><span data-maths-inventory hidden style="color:#ffe6a0;font-weight:800"></span><span data-fire-rate></span><span data-shield-count hidden></span><span hidden data-baptism-count></span><span hidden data-turbo-count></span><span style="display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap"><span style="font-weight:800;color:#a9ffd0">✚ COLLECT</span><span style="font-weight:800;color:#ffc3e0">♥ LIFE</span><span style="font-weight:800;color:#ffb2a9">▲ AVOID</span></span></div>
   <div id="vehicle-details-v95" data-vehicle-details hidden><strong data-vehicle-detail-title></strong><span data-vehicle-detail-body></span></div>
   <div class="sinai-controls109" hidden aria-label="Stone tablet puzzle controls. Match the falling stone to the gold space.">
@@ -398,13 +409,13 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   </div>
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V121…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V123…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
   <div data-learning-toast role="status" aria-live="polite" hidden><strong></strong><span></span></div>
   <div data-context-markers aria-label="First-appearance learning tips"></div>
-  <div data-context-modal hidden role="dialog" aria-modal="true" aria-labelledby="context-title-v96" aria-describedby="context-body-v96"><div class="context-card96"><h3 id="context-title-v96"></h3><p id="context-body-v96"></p><button type="button" data-context-close>Back to game ▶</button></div></div>
+  <div data-context-modal hidden role="dialog" aria-modal="true" aria-labelledby="context-title-v96" aria-describedby="context-body-v96"><div class="context-card96"><h3 id="context-title-v96"></h3><p id="context-body-v96"></p><button data-context-toggle type="button" role="switch" aria-label="Show question-mark hints" aria-checked="true"><span>Show ? hints</span><span class="questions-track" aria-hidden="true"></span></button><button type="button" data-context-close>Back to game ▶</button></div></div>
   <div class="ability-controls">
     <button data-action="fire" type="button" hidden disabled aria-label="Love Bomb"><span data-fire-label>Love Bomb</span><small data-fire-hint>Ready</small><span class="hold-meter" aria-hidden="true"></span></button>
   </div>
@@ -417,7 +428,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       <div class="answer-cta117" data-round-guide117 hidden><span class="answer-arrow117" aria-hidden="true">↓</span><span>Tap or click the correct answer below</span><span class="answer-arrow117" aria-hidden="true">↓</span></div>
       <div class="quiz-options"></div>
       <p data-round-feedback role="status" aria-live="polite"></p>
-      <button type="button" data-action="share-score" hidden>🏆 Publish high score</button> <button type="button" data-action="round-next" hidden>Continue</button> <button type="button" data-action="bonus-levels" hidden>Play optional fantasy bonus levels</button> <button type="button" data-action="wisdom-bonus" hidden>World Wisdom bonus</button>
+      <button type="button" data-action="share-score" hidden>🏆 Publish high score</button> <button type="button" data-action="round-next" hidden>Continue</button> <button type="button" data-story-return123 hidden>Back to game</button> <button type="button" data-action="bonus-levels" hidden>Play optional fantasy bonus levels</button> <button type="button" data-action="wisdom-bonus" hidden>World Wisdom bonus</button>
     </div>
     <button data-scroll-hint hidden type="button"><span aria-hidden="true">↓</span> Scroll down to continue</button>
   </div>
@@ -506,7 +517,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V121: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V123: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -523,7 +534,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V121: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V123: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -794,10 +805,10 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     const fact=f?['Fantasy bonus',f]:(rideFacts95[vehicle]||rideFacts95[0]);
     return {key:(f?'fantasy:':'ride:')+vehicle,name,fact,foot:vehicle===0};
   }
-  function advanceLevel(){
+  function advanceLevel(reading=false){
     if(level===FINAL_LEVEL||school114&&(schoolSolo114||level===4)){showSummary();return;}
     if(testRun){testRun.lockedVehicle=null;testRun.stage='normal';}
-    const wasFantasy=!!chapter();level=nextStory();
+    const wasFantasy=!!chapter();level=nextStory();if(reading&&level===FINAL_QUIZ)level=nextStory(FINAL_QUIZ);
     if(chapter()&&!wasFantasy&&!customRide()){fantasyEarnings=12500;vehicle=1;}
     else if(!chapter()&&wasFantasy){fantasyEarnings=null;vehicle=modernTierFor(upgradeEarnings);}
     if(moonActive()){fantasyEarnings=null;vehicle=13;}
@@ -945,7 +956,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   const levelScoreEl=root.querySelector('[data-level-score]'),totalScoreEl=root.querySelector('[data-total-score]');
   const roundPanel=root.querySelector('.round-panel'),roundTitle=root.querySelector('#round-title'),roundPrompt=root.querySelector('[data-round-prompt]'),roundFeedback=root.querySelector('[data-round-feedback]'),roundNext=root.querySelector('[data-action="round-next"]'),quizOptions=root.querySelector('.quiz-options');
   let scoreKey=school114?'bible-quest-school-scores114':'flappy-vicar-high-scores-v61';const scoreRows=root.querySelector('[data-score-rows]'),personalBestEl=root.querySelector('[data-personal-best]');
-  let highScores=[],runId='',scoreDirty=true,scoreRefresh=0;
+  let highScores=[],runId='',scoreDirty=true,scoreRefresh=0,readingUnranked123=false,readerResume123=null;
   const publicEndpoint='https://blackbeltwhitehat.com/wp-json/flappy-vicar/v1/scores';
   const leaderboard=root.querySelector('.leaderboard'),publicRows=root.querySelector('[data-public-rows]'),publicStatus=root.querySelector('[data-public-status]'),publicForm=root.querySelector('[data-public-form]'),publicName=root.querySelector('[data-public-name]'),publicSubmit=root.querySelector('[data-public-submit]'),publicMessage=root.querySelector('[data-public-message]'),publicCurrent=root.querySelector('[data-public-current]'),shareScore=root.querySelector('[data-action="share-score"]');
   let publicPeriod='all',publicSequence=0,publicRunToken='',publicBusy=false,publicPublished=0;
@@ -957,8 +968,8 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     return {points:Math.max(score,prev?.points||0),level:Math.max(levelNumber(),prev?.level||1),completed:!!(mode==='finished'||prev?.finished)};
   }
   function syncPublicRun(){
-    const p=publicSnapshot(),eligible=!school114&&!testRun&&!!publicRunToken&&p.points>0;
-    publicCurrent.textContent=testRun?'Testing mode: scores cannot be published.':'Best this run: '+points(p.points)+' points · Level '+p.level+(publicPublished?' · Published '+points(publicPublished):'');
+    const p=publicSnapshot(),eligible=!school114&&!testRun&&!readingUnranked123&&!!publicRunToken&&p.points>0;
+    publicCurrent.textContent=readingUnranked123?'Story reading run: not eligible for new high scores.':testRun?'Testing mode: scores cannot be published.':'Best this run: '+points(p.points)+' points · Level '+p.level+(publicPublished?' · Published '+points(publicPublished):'');
     publicSubmit.disabled=!eligible||publicBusy;
   }
   function clearPublicTable(){clearChildren(publicRows);}
@@ -997,7 +1008,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     }
   }
   async function publishPublicScore(){
-    if(school114||testRun||publicBusy||!publicRunToken)return;
+    if(school114||testRun||readingUnranked123||publicBusy||!publicRunToken)return;
     const snapshot=publicSnapshot(),nickname=publicName.value.trim(),token=publicRunToken;
     if(snapshot.points<=0){publicMessage.textContent='Earn some points before publishing.';return;}
     if(!/^[A-Za-z0-9][A-Za-z0-9 _-]{1,19}$/.test(nickname)){publicMessage.textContent='Choose a nickname with 2–20 letters, numbers, spaces, underscores or hyphens.';return;}
@@ -1037,7 +1048,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       for(const value of [i+1,points(a.points),a.level,a.finished?'Completed':a.id===runId?'Current run':'Best attempt']){const td=document.createElement('td');td.textContent=String(value);tr.append(td);}scoreRows.append(tr);});
   }
   function recordHighScore(finished=false){
-    if(testRun||!runId)return;
+    if(testRun||readingUnranked123||!runId)return;
     const old=highScores.find(a=>a.id===runId);
     if(!old&&score<=0&&!finished)return;
     const entry={id:runId,points:Math.max(score,old?.points||0),level:Math.max(levelNumber(),old?.level||1),finished:!!(finished||old?.finished)};
@@ -1091,7 +1102,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   if(typeof MutationObserver!=='undefined'){const mo=new MutationObserver(()=>requestAnimationFrame(refreshRoundScroll));mo.observe(roundCard,{childList:true,subtree:true,characterData:true,attributes:true});mo.observe(roundPanel,{attributes:true,attributeFilter:['hidden']});}
   window.addEventListener('resize',refreshRoundScroll,{passive:true});
   let quizDelay=0,quizAdvance=null;
-  function hideRound(){clearRoundGuide117();root.querySelector('[data-action="wisdom-bonus"]').hidden=true;shareScore.hidden=true;const bonus=root.querySelector('[data-action="bonus-levels"]');bonus.hidden=true;bonus.onclick=null;const summary=root.querySelector('[data-story-summary]');summary.hidden=true;clearChildren(summary);resetRoundScroll();quizDelay=0;quizAdvance=null;root.classList.remove('round-open');roundPanel.hidden=true;clearChildren(quizOptions);roundFeedback.textContent='';roundNext.hidden=true;roundNext.onclick=null;}
+  function hideRound(){root.querySelector('[data-story-return123]').hidden=true;root.querySelector('[data-story-return123]').onclick=null;gameScreen.classList.remove('story-reading123');clearRoundGuide117();root.querySelector('[data-action="wisdom-bonus"]').hidden=true;shareScore.hidden=true;const bonus=root.querySelector('[data-action="bonus-levels"]');bonus.hidden=true;bonus.textContent='Play optional fantasy bonus levels';bonus.onclick=null;const summary=root.querySelector('[data-story-summary]');summary.hidden=true;clearChildren(summary);resetRoundScroll();quizDelay=0;quizAdvance=null;root.classList.remove('round-open');roundPanel.hidden=true;clearChildren(quizOptions);roundFeedback.textContent='';roundNext.hidden=true;roundNext.onclick=null;}
   const quizBank=[
     {q:'A church has 8 pews with 6 seats each. How many seats are there?',a:['42','48','54','56'],correct:1},
     {q:'Which spelling is correct?',a:['Congegation','Congregasion','Congregation','Congrigation'],correct:2},
@@ -1576,8 +1587,48 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     roundPrompt.textContent=skipped?'Question review skipped. You can turn questions back on at any time.':'Bible knowledge: '+finalQuiz.bibleCorrect+'/20 · Respect & online influence: '+finalQuiz.respectCorrect+'/4';
     roundFeedback.textContent=(skipped?'Points already earned are kept. ':'Total quiz score: '+(finalQuiz.bibleCorrect+finalQuiz.respectCorrect)+'/24 · ')+'Total game points: '+points(score)+'. Next: two stories from the Ethiopian Orthodox canon.';
     roundNext.hidden=false;roundNext.textContent='Continue to 1 Enoch';roundNext.onclick=()=>{advanceLevel();c.focus({preventScroll:true});flap();};
-    shareScore.hidden=school114||!!testRun||score<=0;soundEffect('bossWin');syncButtons();
+    shareScore.hidden=school114||!!testRun||readingUnranked123||score<=0;soundEffect('bossWin');syncButtons();
   }
+  const readerButton123=root.querySelector('[data-story-reader123]'),readerReturnButton123=root.querySelector('[data-story-return123]');
+  function storyReaderEligible123(){return level!==FINAL_QUIZ&&!!storySummaries[level-1]&&['ready','intro','play','paused','lost'].includes(mode)&&!wisdomOpen116;}
+  function markReadingRun123(){
+    if(readingUnranked123)return;
+    // Preserve points already legitimately recorded before switching to story reading.
+    recordHighScore(false);readingUnranked123=true;syncPublicRun();
+  }
+  function openStoryReader123(){
+    if(!storyReaderEligible123()||tipOpen96)return;
+    readerResume123=mode;endFire();hideRound();mode='reading';
+    if(window.speechSynthesis)try{window.speechSynthesis.cancel();}catch(_){}
+    roundPanel.hidden=false;root.classList.add('round-open');gameScreen.classList.add('answer-round117','story-reading123');
+    roundTitle.textContent=storyName(level);
+    roundPrompt.textContent=isFantasyStory(level)?'Fantasy story · not Bible related':(level===18||level===19?'Ethiopian Orthodox Bible story · ':'Bible story · ')+storySummaries[level-1][0];
+    const list=root.querySelector('[data-story-summary]');list.hidden=false;
+    for(const line of storySummaries[level-1].slice(1)){const li=document.createElement('li');li.textContent=line;list.append(li);}
+    if(!isFantasyStory(level)){const li=document.createElement('li');li.textContent='Golden Rule (Matthew 7:12): Treat others as you would like to be treated.';li.style.fontWeight='bold';list.append(li);}
+    const classDone=school114&&(schoolSolo114||level===4),bibleDone=level===BIBLE_FINAL,final=level===FINAL_LEVEL,done=classDone||bibleDone||final;
+    const next=nextStory()===FINAL_QUIZ?nextStory(FINAL_QUIZ):nextStory();
+    readerReturnButton123.hidden=false;readerReturnButton123.textContent=readerResume123==='ready'?'Play this story':'Return to game';
+    readerReturnButton123.onclick=closeStoryReader123;
+    roundFeedback.textContent=done?'Return to gameplay or finish reading.':'Next: '+storyName(next)+' · No gameplay required. Skipping switches this run to unranked reading.';
+    roundNext.hidden=false;roundNext.textContent=done?'Finish reading':nextStory()===FINAL_QUIZ?'Next story (skip final quiz) ▶':'Next story ▶';
+    roundNext.onclick=()=>{
+      if(mode!=='reading')return;
+      markReadingRun123();readerResume123=null;hideRound();
+      if(done){newCampaign();return;}
+      advanceLevel(true);openStoryReader123();
+    };
+    if(bibleDone){const bonus=root.querySelector('[data-action="bonus-levels"]');bonus.hidden=false;bonus.textContent='Read optional fantasy stories';bonus.onclick=()=>{markReadingRun123();readerResume123=null;hideRound();advanceLevel(true);openStoryReader123();};}
+    syncButtons();roundCard.scrollTop=0;revealAnswers117(roundCard);
+  }
+  function closeStoryReader123(){
+    if(mode!=='reading')return;
+    const prior=readerResume123||'ready';readerResume123=null;hideRound();
+    mode=prior==='play'?'paused':prior;syncButtons();
+    c.focus({preventScroll:true});
+  }
+  readerButton123.addEventListener('click',openStoryReader123);
+  document.addEventListener('keydown',e=>{if(mode==='reading'&&e.key==='Escape'){e.preventDefault();closeStoryReader123();}},true);
   function showSummary(){
     hideRound();const classDone=school114&&(schoolSolo114||level===4),bibleDone=level===BIBLE_FINAL,final=level===FINAL_LEVEL,done=classDone||bibleDone||final;mode=done?'finished':'won';recordHighScore(done);
     roundPanel.hidden=false;root.classList.add('round-open');
@@ -1588,7 +1639,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     for(const line of storySummaries[level-1].slice(1)){const li=document.createElement('li');li.textContent=line;summary.append(li);}
     if(!isFantasyStory(level)){const li=document.createElement('li');li.textContent='Remember the Golden Rule (Matthew 7:12): Treat others how you want to be treated yourself.';li.style.fontWeight='bold';summary.append(li);}
     roundFeedback.textContent=(classDone?'Classroom challenge complete · Private score on this device':bibleDone?'28 Western Bible stories and 2 Ethiopian Orthodox story levels completed! The optional Lord of the Rings fantasy levels are NOT Bible related.':final?'Fantasy bonus adventure complete.':'Next: '+storyName(nextStory()))+' · '+points(levelScore)+' level points · Balance '+money(cash);
-    shareScore.hidden=school114||!!testRun||score<=0;
+    shareScore.hidden=school114||!!testRun||readingUnranked123||score<=0;
     roundNext.hidden=false;roundNext.textContent=done?(classDone?'Play lesson again':'Play again'):level===1?'Next adventure: Noah’s Ark ▶':nextStory()===FINAL_QUIZ?'Start final Bible quiz':'Next level';
     roundNext.onclick=()=>{if(done)newCampaign();else advanceLevel();c.focus({preventScroll:true});flap();};
     root.querySelector('[data-action="wisdom-bonus"]').hidden=!done;
@@ -1769,7 +1820,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     noahStartTier=level===2?modernTierFor(upgradeEarnings):null;
     vehicle=level===2?14:level===27?24:level===5||gospelLevel(level)?0:contextVehicle(testRun?.lockedVehicle??(fantasyEarnings!==null?fantasyTierFor(fantasyEarnings):modernTierFor(upgradeEarnings)));
     fight=null;goliath=null;storyAim=null;runCourse=null;eagleCourse=null;mathCourse=null;sinaiCourse=null;autoMissileCooldown=0;introRemaining=0;deathWait=0;shieldFlashTime=0;if(!keep)shieldCharges=0;
-    hideRound();if(!keep){runId=newRunId();publicRunToken=testRun||school114?'':newPublicToken();publicPublished=0;publicMessage.textContent='';renderHighScores();}
+    hideRound();readerResume123=null;if(!keep){readingUnranked123=false;runId=newRunId();publicRunToken=testRun||school114?'':newPublicToken();publicPublished=0;publicMessage.textContent='';renderHighScores();}
     if(retry)recordHighScore();
     secretRoutes=[];activeSecret=null;shortcutTime=0;shortcutText='';tapTimes=[];stuntClock=0;stuntPending=0;stuntAnim=0;stuntKind='';stuntLock=0;jumpFlight=null;
     blockedTerrain=null;wallTime=0;wallSupport=null;horseRoofSupport=null;eagleDrops=[];eagleBursts=[];peckFlash=0;ramps=[];activeRamp=null;rampLock=0;loops=[];activeLoop=null;nitroTime=0;sidecarFlash=0;
@@ -4358,7 +4409,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     syncQuestions89();start.textContent=mode==='intro'?'Skip intro ▶':'Start / restart level';
     root.querySelector('[data-test-mode]').hidden=!testRun;root.querySelector('[data-action="exit-test"]').hidden=!testRun;
     const inv=root.querySelector("[data-maths-inventory]");inv.textContent=(mathHalo?"◉ Halo "+mathHalo:"")+(mathHalo&&bazookaAmmo?" · ":"")+(bazookaAmmo?"♥ Bazooka "+bazookaAmmo+" shots":"");inv.hidden=!mathHalo&&!bazookaAmmo;
-    start.disabled=level===FINAL_QUIZ;pauseBtn.disabled=level===FINAL_QUIZ;
+    readerButton123.disabled=!storyReaderEligible123();start.disabled=level===FINAL_QUIZ||mode==='reading';pauseBtn.disabled=level===FINAL_QUIZ||mode==='reading';
     if(adventure98){const q=adventure98;fireBtn.hidden=true;fireBtn.disabled=true;root.querySelector('[data-action="flap"]').textContent=q.kind==='fort'?(q.gateTutorial||q.encounter?.kind==='story'?'CONTINUE':q.encounter?.kind==='gate'?'DOUBLE TAP GATE':q.encounter?.kind==='pillars'?'PUSH PILLARS':q.encounter?.kind==='lion'?'BARE HANDS':q.encounter?.kind==='rope'?'BREAK ROPES':q.giant?'SWING BLADE':q.jawbone?'SWING JAWBONE':'BARE HANDS'):'MOVE LEFT / RIGHT';vehicleNameEl.textContent=q.kind==='fort'?(q.encounter?.kind==='pillars'?'Samson’s strength':q.giant?'Radiant Blade':q.jawbone?'Donkey’s jawbone':'Bare hands'):level===27?'Donkey · road run':'Road runner';nextUpgradeEl.textContent=Math.round(q.dist/q.goal*100)+'% · '+(q.kind==='fort'?q.passes+' cleared':q.collect+' collected');for(const sel of ['[data-fire-rate]','[data-baptism-count]','[data-turbo-count]','.arena-help'])root.querySelector(sel).hidden=true;const sh=root.querySelector('[data-shield-count]');sh.textContent='Shields: '+shieldCharges;sh.hidden=shieldCharges<=0;pauseBtn.textContent=mode==='paused'?'Resume':'Pause';syncMathControls();return;}
     const fishSkip=root.querySelector('[data-noah-skip112]');fishSkip.hidden=!(level===2&&specialCourse?.kind==='fish');
     if(specialCourse?.kind==='quest114'){fireBtn.hidden=true;fireBtn.disabled=true;root.querySelector('[data-action="flap"]').textContent=quest114?.type==='shepherd'?'RESCUE SHEEP':'USE CHALLENGE CONTROLS';vehicleNameEl.textContent='Learning challenge';nextUpgradeEl.textContent=(quest114?.index+1)+'/'+quest114?.total;for(const sel of ['[data-fire-rate]','[data-baptism-count]','[data-turbo-count]','.arena-help'])root.querySelector(sel).hidden=true;pauseBtn.textContent=mode==='paused'?'Resume':'Pause';syncMathControls();return;}
@@ -4401,7 +4452,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   function skipIntro89(){if(mode!=='intro')return;introRemaining=0;mode='play';if(level===2){startQuest114('build');return;}if(level===3&&testRun?.stage!=='goliath'&&testRun?.stage!=='course'){goliath=null;startQuest114('shepherd');return;}if(!fight&&!goliath&&!rideRampActive()&&!waterRide())v=-230;syncButtons();}
   function flap(direction=0){
     if(mode==='intro'){skipIntro89();return;}
-    if(mode==='blessing'||mode==='quiz'||mode==='finished')return;
+    if(mode==='reading'||mode==='blessing'||mode==='quiz'||mode==='finished')return;
     if(mode==='lost'){retryNearDeath();return;}
     if(mode==='paused'){mode='play';syncButtons();return;}
     if(storyAim){if(mode==='ready'){mode='intro';introRemaining=5.5;syncButtons();return;}tapStoryAim();return;}
@@ -4595,7 +4646,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     for(const b of loveBursts)b.age+=dt;
     loveBursts=loveBursts.filter(b=>b.age<b.duration);
   }
-  function pause(){if(mode==='quiz'||mode==='blessing'||mode==='won'||mode==='finished')return;if(mode==='play'){mode='paused';if(specialCourse?.kind==='reaction'&&specialCourse.phase==='signal'){specialCourse.phase='wait';specialCourse.timer=rnd(1.3,3.8);}}else if(mode==='paused')mode='play';endFire();syncButtons();}
+  function pause(){if(mode==='reading'||mode==='quiz'||mode==='blessing'||mode==='won'||mode==='finished')return;if(mode==='play'){mode='paused';if(specialCourse?.kind==='reaction'&&specialCourse.phase==='signal'){specialCourse.phase='wait';specialCourse.timer=rnd(1.3,3.8);}}else if(mode==='paused')mode='play';endFire();syncButtons();}
   for(const b of root.querySelectorAll('[data-sinai109]'))b.addEventListener('click',()=>{stoneAction109(b.dataset.sinai109);c.focus({preventScroll:true});});
   root.querySelector('[data-action="flap"]').addEventListener('pointerdown',e=>{e.preventDefault();c.focus({preventScroll:true});flap();});
   start.addEventListener('click',()=>{if(mode==='intro'){skipIntro89();c.focus({preventScroll:true});return;}if(mode==='quiz')return;if(mode==='lost'){retryNearDeath();c.focus({preventScroll:true});return;}if(mode==='finished'){newCampaign();}else if(mode==='won'){advanceLevel();}else if(mode!=='ready'&&!goliath&&!storyAim)reset(true,true);c.focus({preventScroll:true});flap();});
@@ -4637,7 +4688,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     flap();
   });
   document.addEventListener('keydown',e=>{
-    if(wisdomOpen116||!root.contains(document.activeElement)||mode==='quiz'||tipOpen96)return;
+    if(wisdomOpen116||!root.contains(document.activeElement)||mode==='quiz'||mode==='reading'||tipOpen96)return;
     if(mode==='play'&&sinaiCourse?.phase==='stones'&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code)&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)){
       e.preventDefault();if(!e.repeat||['ArrowLeft','ArrowRight'].includes(e.code))stoneAction109(({ArrowLeft:'left',ArrowRight:'right',ArrowUp:'rotate',ArrowDown:'drop',Space:'drop'})[e.code]);return;
     }
@@ -8441,6 +8492,26 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   const contextLayer96=root.querySelector('[data-context-markers]'),contextModal96=root.querySelector('[data-context-modal]'),contextClose96=root.querySelector('[data-context-close]');
   const contextSeen96=new Set(),contextActive96=new Map();
   let tipOpen96=false,tipFrozenT96=0,tipCurrent96=null,tipDismissClick96=false,contextBoundsKey96="";
+  // Independent, persistent preference for the optional question-mark story hints.
+  let contextEnabled122=true;
+  try{contextEnabled122=localStorage.getItem('flappy-vicar-context-hints-v122')!=='off';}catch(_){}
+  const contextToggles122=[...root.querySelectorAll('[data-context-toggle]')],contextModalToggle122=contextModal96.querySelector('[data-context-toggle]');
+  function syncContext122(){
+    for(const b of contextToggles122)b.setAttribute('aria-checked',String(contextEnabled122));
+    if(!contextEnabled122){
+      contextLayer96.hidden=true;
+      // Unread, currently visible hints may appear again after opting back in.
+      for(const [key,m] of contextActive96){m.button.remove();contextSeen96.delete(key);}
+      contextActive96.clear();
+    }
+  }
+  function toggleContext122(){
+    contextEnabled122=!contextEnabled122;
+    try{localStorage.setItem('flappy-vicar-context-hints-v122',contextEnabled122?'on':'off');}catch(_){}
+    syncContext122();
+  }
+  for(const b of contextToggles122)b.addEventListener('click',toggleContext122);
+  syncContext122();
   function contextBounds96(){
     const box=c.getBoundingClientRect(),parent=c.parentElement.getBoundingClientRect();
     const left=box.left-parent.left,top=box.top-parent.top;
@@ -8455,7 +8526,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     c.focus({preventScroll:true});
   }
   function openContext96(entry){
-    if(mode!=='play'||tipOpen96)return;
+    if(!contextEnabled122||mode!=='play'||tipOpen96)return;
     tipOpen96=true;tipCurrent96=entry.key;tipFrozenT96=performance.now();endFire();
     contextModal96.querySelector('h3').textContent=entry.title;
     contextModal96.querySelector('p').textContent=entry.body;
@@ -8487,7 +8558,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       }
       return;
     }
-    if(mode!=='play'||contextLayer96.hidden)return;
+    if(!contextEnabled122||mode!=='play'||contextLayer96.hidden)return;
     const marker=contextHit97(e);
     if(marker){e.preventDefault();e.stopImmediatePropagation();tipDismissClick96=true;openContext96(marker.entry);}
   }
@@ -8500,10 +8571,20 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(tipDismissClick96){tipDismissClick96=false;e.preventDefault();e.stopImmediatePropagation();return;}
     if(tipOpen96&&!contextModal96.querySelector('.context-card96').contains(e.target)){e.preventDefault();e.stopImmediatePropagation();closeContext96();}
   },true);
-  document.addEventListener('keydown',e=>{tipDismissClick96=false;if(!tipOpen96)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeContext96();}else if(e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();contextClose96.focus();}else if(!['Enter',' '].includes(e.key)||document.activeElement!==contextClose96){e.preventDefault();e.stopImmediatePropagation();}},true);
+  document.addEventListener('keydown',e=>{
+    tipDismissClick96=false;if(!tipOpen96)return;
+    if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeContext96();}
+    else if(e.key==='Tab'){
+      e.preventDefault();e.stopImmediatePropagation();
+      (document.activeElement===contextClose96?contextModalToggle122:contextClose96).focus({preventScroll:true});
+    }else if(!['Enter',' '].includes(e.key)||![contextClose96,contextModalToggle122].includes(document.activeElement)){
+      if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(e.key)&&contextModal96.contains(document.activeElement)){e.stopImmediatePropagation();return;}
+      e.preventDefault();e.stopImmediatePropagation();
+    }
+  },true);
   function updateContext96(){
     if(tipOpen96){contextBounds96();return;}
-    const playing=mode==='play';contextLayer96.hidden=!playing;if(!playing)return;
+    const playing=contextEnabled122&&mode==='play';contextLayer96.hidden=!playing;if(!playing)return;
     const box=contextBounds96();if(!box.width||!box.height)return;
     const candidates=contextCandidates96(),byRef=new Map(candidates.map(a=>[a.ref,a]));
     for(const [key,m] of contextActive96){const a=byRef.get(m.ref);if(!a||a.key!==key){m.button.remove();contextActive96.delete(key);}}
@@ -9253,6 +9334,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     fantasyBadge(p.type==='safeguarder'?'Anger':'Evil',p.x,p.y-48,clr);
   }
   function draw(t){
+    if(mode==='reading'){rect(0,0,W,H,'#203747');return;}
     if(quizKind==='mathInterlude'){rect(0,0,W,H,'#263f52');text('MATHS POWER-UP CHALLENGE',450,55,27,'#ffe8ae','center');return;}
     if(level===FINAL_QUIZ){rect(0,0,W,H,'#203747');text('BIBLE KNOWLEDGE & RESPECT',450,55,26,'#ffe6ad','center');for(let i=0;i<16;i++)starArt((i*137)%W,90+(i*79)%380,8,'#718f97');return;}
     if(mode==='intro'&&adventure98){drawAdventure98(t);return;}
