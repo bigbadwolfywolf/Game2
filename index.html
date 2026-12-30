@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Quest: The Greatest Stories · Flappy Vicar V129</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Quest: The Greatest Stories · Flappy Vicar V130</title><meta name="description" content="The Road to Salvation — a cartoon arcade game."><style>
 html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%} button{touch-action:manipulation;min-height:44px} button:disabled{opacity:.5} [data-action="flap"]{background:#397a59;color:white;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:bold}
 @media(max-width:600px){body{padding:5px!important} #flappy-vicar-v10{margin:6px auto!important} #flappy-vicar-v10 h2{font-size:18px;margin-bottom:6px!important} #flappy-vicar-v10 canvas{border-radius:8px!important} #flappy-vicar-v10 button{padding:9px 12px!important;font-size:13px!important} #flappy-vicar-v10 p{font-size:12px!important;line-height:1.35}}
 #flappy-vicar-v10 .game-screen{position:relative;line-height:0}
@@ -426,11 +426,27 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
 #flappy-vicar-v10 .ability-controls{right:55px}
 #flappy-vicar-v10 .guide-banner124[data-kind="sinai"]{padding-right:54px}
 #flappy-vicar-v10 .game-screen.answer-round117 > .round-panel{padding-bottom:54px}
+
+/* V130: compact two-choice quizzes, no story tooltips, high-contrast stone controls. */
+#flappy-vicar-v10 .vehicle-info-button:disabled{opacity:1;cursor:default;background:transparent!important;border:0!important;box-shadow:none!important;min-height:0}
+#flappy-vicar-v10 [data-context-toggle],#flappy-vicar-v10 [data-context-markers],#flappy-vicar-v10 [data-context-modal],#flappy-vicar-v10 [data-learning-toast],#flappy-vicar-v10 [data-vehicle-info-icon]{display:none!important}
+#flappy-vicar-v10 .game-screen.answer-round117 .question-dialog-toolbar,#flappy-vicar-v10 .game-screen.answer-round117 [data-round-guide117]{display:none!important}
+#flappy-vicar-v10 .game-screen.answer-round117 .round-card{padding:8px!important}
+#flappy-vicar-v10 .game-screen.answer-round117 > .round-panel{padding:6px!important}
+#flappy-vicar-v10 .answer-grid117{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;margin:6px 0}
+#flappy-vicar-v10 .answer-grid117 button{min-height:48px!important;padding:8px 5px!important;font-size:clamp(13px,2vw,18px)!important;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+#flappy-vicar-v10 .game-screen.answer-round117 [data-round-prompt]{font-size:clamp(14px,2vw,20px)!important;line-height:1.25}
+#flappy-vicar-v10 .sinai-controls109 .sinai-buttons109 button{background:#ffad32!important;color:#221600!important;border:2px solid #fff0c3!important;border-bottom:4px solid #aa5900!important;box-shadow:0 2px 5px #0006;font-weight:900}
+#flappy-vicar-v10 .sinai-controls109 .sinai-buttons109 [data-sinai109="drop"]{background:#62e6fa!important;color:#092b3c!important;border-color:#dcfbff!important;border-bottom-color:#16849d!important}
+#flappy-vicar-v10 .sinai-controls109.guide-active124 .sinai-buttons109{animation:none}
+#flappy-vicar-v10 .sinai-controls109.guide-active124 .sinai-buttons109 button{animation:stoneButton130 1s ease-in-out 4}
+@keyframes stoneButton130{0%,100%{filter:none}50%{filter:brightness(1.35);box-shadow:0 0 0 3px #fff5cb}}
+@media(prefers-reduced-motion:reduce){#flappy-vicar-v10 .sinai-controls109.guide-active124 .sinai-buttons109 button{animation:none}}
 </style></head><body style="margin:0;padding:6px;padding:6px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));background:#f0f4f8">
 <div id="flappy-vicar-v10" style="font-family:system-ui,sans-serif;text-align:center;color:#203047">
   <div class="play-frame">
   <div class="game-ui125">
-  <div class="game-title-bar"><h2>Bible Quest: The Greatest Stories</h2><button data-questions-toggle type="button" role="switch" aria-label="Questions" aria-checked="true"><span>Questions</span><span class="questions-track" aria-hidden="true"></span></button><button data-context-toggle type="button" role="switch" aria-label="Show question-mark hints" aria-checked="true"><span>? Hints</span><span class="questions-track" aria-hidden="true"></span></button></div>
+  <div class="game-title-bar"><h2>Bible Quest: The Greatest Stories</h2><button data-questions-toggle type="button" role="switch" aria-label="Questions" aria-checked="true"><span>Questions</span><span class="questions-track" aria-hidden="true"></span></button></div>
   <div class="quest114-settings" aria-label="Game mode">
     <label for="quest114-mode">Play mode <select id="quest114-mode"><option value="arcade">Arcade · full game</option><option value="school">School / church · learning</option></select></label>
     <label data-school-lesson hidden for="quest114-lesson">Lesson <select id="quest114-lesson"><option value="all">First 3 adventures</option><option value="1">Eden</option><option value="2">Noah’s Ark</option><option value="4">Moses · Ten Plagues</option><option value="3">David &amp; Goliath</option></select></label>
@@ -471,13 +487,13 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   <canvas width="900" height="510" tabindex="0" aria-label="Flappy Vicar. Space or tap to fly or fight. Missiles and magic bolts fire automatically." style="width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#bde8ff">Your browser needs canvas support to play Flappy Vicar.</canvas>
   <button type="button" data-fullscreen125 aria-pressed="false" aria-label="Enter fullscreen" title="Full screen"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path class="fs-expand126" d="M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6"/><path class="fs-shrink126" d="M3 9h6V3 M15 3v6h6 M21 15h-6v6 M9 21v-6H3"/></svg><span data-fs-label125 class="fs-sr126">Full screen</span></button>
   <div data-game-status role="status" style="position:absolute;inset:0;display:grid;place-content:center;background:#203747;color:white;padding:16px;box-sizing:border-box;line-height:1.5;text-align:center;border-radius:10px;z-index:10">
-    <strong data-game-status-title>Loading Flappy Vicar V129…</strong>
+    <strong data-game-status-title>Loading Flappy Vicar V130…</strong>
     <p data-game-status-detail style="font-size:14px;margin:6px 0">If this message stays on screen, open the game in a regular browser with JavaScript enabled.</p>
     <button data-game-reload type="button" style="margin:8px auto;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:#203747;font:inherit;font-weight:bold">Reload game</button>
   </div>
   <div class="guide-banner124" data-guide124 role="status" aria-live="polite" hidden><span class="guide-arrow124" aria-hidden="true">↑</span><span data-guide-text124></span><span class="guide-arrow124" aria-hidden="true">↑</span></div>
   <div data-learning-toast role="status" aria-live="polite" hidden><strong></strong><span></span></div>
-  <div data-context-markers aria-label="Second-appearance learning tips"></div>
+  <div data-context-markers hidden aria-hidden="true"></div>
   <div data-context-modal hidden role="dialog" aria-modal="true" aria-labelledby="context-title-v96" aria-describedby="context-body-v96"><div class="context-card96"><h3 id="context-title-v96"></h3><p id="context-body-v96"></p><button data-context-toggle type="button" role="switch" aria-label="Show question-mark hints" aria-checked="true"><span>Show ? hints</span><span class="questions-track" aria-hidden="true"></span></button><button type="button" data-context-close>Back to game ▶</button></div></div>
   <div class="ability-controls">
     <button data-action="fire" type="button" hidden disabled aria-label="Love Bomb"><span data-fire-label>Love Bomb</span><small data-fire-hint>Ready</small><span class="hold-meter" aria-hidden="true"></span></button>
@@ -547,7 +563,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     <p>Top 10 runs on this browser. Scores save automatically; retrying a level does not create another entry.</p>
     <button type="button" data-action="new-run">Start new run from level 1</button>
   </details>
-  <p class="rules" style="font-size:13px;margin:4px 0">Tap the large ? beside selected story obstacles and special power-ups to pause and read. Land on smaller obstacles to squash them with love, or ride across solid roofs. Samson begins with a lion and bare-handed timing challenges, then breaks ropes, uses a donkey’s jawbone, lifts Gaza’s gates and pushes Dagon’s temple pillars (Judges 14–16). Illustrated scenes tell the story; the Radiant Blade and war horn are fictional gameplay. Journey to Bethlehem, Feeding the Five Thousand and Palm Sunday have three-lane road runs: tap left or right of the player, use the mouse buttons, or press the left/right arrow keys. Several repeated boss fights have been replaced with direct story completion. Tap outside or Back to game to resume. Tap to skip an intro. One optional random maths power-up question appears around halfway through each adventure, except the Garden of Eden introductory level. Use Questions: On/Off above the screen to turn quiz questions off or back on. Story summaries and interactive challenges remain. Vehicle upgrades: every £12,500 of earnings; Gunship, Spitfire and Great Eagle last £25,000 each. Jonah’s Great Fish lasts £37,500, three times the standard upgrade window. Two new Bible-inspired mounts: Balaam’s Donkey and Caravan Camel. After the eagle, the custom vehicle rotation repeats with hip-hop, bigger wheels and automatic spears. No cash is spent on upgrades. Levels 1–28 follow the Western Bible, ordered by biblical book and Gospel narrative. Level 29 is a review quiz with 20 Bible and 4 healthy-relationship questions. Levels 30–31 explore 1 Enoch and Jubilees, canonical in the Ethiopian Orthodox tradition but not in most Western Bibles. Optional levels 32–34 are fantasy bonus adventures and are not Bible related. Jonathan’s Secret Signal and the Battle of Jericho feature original maths challenges: set angle and power, observe gravity and wind, and reach distant flags with five different projectiles and symbol-coated falling debris, then practise trumpet signals at Jericho or arrow signals with Jonathan using two timed aiming taps. These target challenges are invented, not events in the Bible. These challenges are fictional arcade games. Two attempts per target; close shots earn money and points, and misses have no penalty. The third vehicle upgrade at £37,500 is a hydraulic lowrider; it lasts £37,500 of earnings (until £75,000 on the first rotation). Water vehicle upgrades are reserved for Noah, Jonah and Paul’s shipwreck; the new calming-the-storm story uses its own fishing boat; all other courses use land or flying vehicles. The vehicle rides, companion love weapons and shields, extra fighting moves and arcade hazards are fictional gameplay, not events described in the Bible. After Eden, each adventure offers one maths power-up question near its halfway point, with a rotating reward: a one-hit halo, three love bazooka shots, or £10,000 plus 2,000 points. Rewards carry to eligible action stages. The Nazareth workshop is a fictional carpentry activity inspired by Mark 6:3; use hand tools to make a stool, door and yoke. The Walking on Water chapter uses a 12-step balance challenge inspired by Matthew 14. The Bethlehem Star Run is an original fast olive-grove course; double tap to queue a downhill roll. High ledges offer optional £10,000 treasure chests. Noah’s Ark starts with a timed animal-and-food gathering challenge, then a storm, optional fishing, and a dove flight with golden rings. The rings, love weapons, slides and fishing are fictional gameplay, not biblical events. The Noah, Jonah and Paul water levels include fictional arcade interludes: automatic high water slides and waterfalls, fishing and speedboat rides. Noah’s Ark launches love hearts, peace symbols, smiling missiles and forgiveness torpedoes. Escape runs and reaction tests are fictional challenges inspired by the stories; the historical narrative does not contain these minigames. David vs Goliath: align the arrow, then tap quickly in the green zone for stronger combos. The Ascension is an eagle-only flight. Another level follows Elijah through a raven, a fiery chariot and a whirlwind. Both flights automatically fire love, peace and joy at symbolic flying foes; dodge red enemy shots and stone gates. Pentecost is a one-way jumping adventure with tunnels, walls, ramps and a skateboard at halfway. Tap in the air to perform tricks and land for bonus points. All regular platform stages feature extra routes. Complete the Western Bible quiz, then explore the Ethiopian stories and choose optional fantasy levels. Older leaderboard scores keep their original level numbers.</p>
+  <p class="rules" style="font-size:13px;margin:4px 0">Land on smaller obstacles to squash them with love, or ride across solid roofs. Samson begins with a lion and bare-handed timing challenges, then breaks ropes, uses a donkey’s jawbone, lifts Gaza’s gates and pushes Dagon’s temple pillars (Judges 14–16). Illustrated scenes tell the story; the Radiant Blade and war horn are fictional gameplay. Journey to Bethlehem, Feeding the Five Thousand and Palm Sunday have three-lane road runs: tap left or right of the player, use the mouse buttons, or press the left/right arrow keys. Several repeated boss fights have been replaced with direct story completion. Tap to skip an intro. Quizzes appear at the end of adventures with two answer choices per question. Use the Questions switch above the screen to turn end-of-level quizzes off or back on. Story summaries and interactive challenges remain. Vehicle upgrades: every £12,500 of earnings; Gunship, Spitfire and Great Eagle last £25,000 each. Jonah’s Great Fish lasts £37,500, three times the standard upgrade window. Two new Bible-inspired mounts: Balaam’s Donkey and Caravan Camel. After the eagle, the custom vehicle rotation repeats with hip-hop, bigger wheels and automatic spears. No cash is spent on upgrades. Levels 1–28 follow the Western Bible, ordered by biblical book and Gospel narrative. Level 29 is a review quiz with 20 Bible and 4 healthy-relationship questions. Levels 30–31 explore 1 Enoch and Jubilees, canonical in the Ethiopian Orthodox tradition but not in most Western Bibles. Optional levels 32–34 are fantasy bonus adventures and are not Bible related. Jonathan’s Secret Signal and the Battle of Jericho feature original maths challenges: set angle and power, observe gravity and wind, and reach distant flags with five different projectiles and symbol-coated falling debris, then practise trumpet signals at Jericho or arrow signals with Jonathan using two timed aiming taps. These target challenges are invented, not events in the Bible. These challenges are fictional arcade games. Two attempts per target; close shots earn money and points, and misses have no penalty. The third vehicle upgrade at £37,500 is a hydraulic lowrider; it lasts £37,500 of earnings (until £75,000 on the first rotation). Water vehicle upgrades are reserved for Noah, Jonah and Paul’s shipwreck; the new calming-the-storm story uses its own fishing boat; all other courses use land or flying vehicles. The vehicle rides, companion love weapons and shields, extra fighting moves and arcade hazards are fictional gameplay, not events described in the Bible. After Eden, each adventure offers one maths power-up question near its halfway point, with a rotating reward: a one-hit halo, three love bazooka shots, or £10,000 plus 2,000 points. Rewards carry to eligible action stages. The Nazareth workshop is a fictional carpentry activity inspired by Mark 6:3; use hand tools to make a stool, door and yoke. The Walking on Water chapter uses a 12-step balance challenge inspired by Matthew 14. The Bethlehem Star Run is an original fast olive-grove course; double tap to queue a downhill roll. High ledges offer optional £10,000 treasure chests. Noah’s Ark starts with a timed animal-and-food gathering challenge, then a storm, optional fishing, and a dove flight with golden rings. The rings, love weapons, slides and fishing are fictional gameplay, not biblical events. The Noah, Jonah and Paul water levels include fictional arcade interludes: automatic high water slides and waterfalls, fishing and speedboat rides. Noah’s Ark launches love hearts, peace symbols, smiling missiles and forgiveness torpedoes. Escape runs and reaction tests are fictional challenges inspired by the stories; the historical narrative does not contain these minigames. David vs Goliath: align the arrow, then tap quickly in the green zone for stronger combos. The Ascension is an eagle-only flight. Another level follows Elijah through a raven, a fiery chariot and a whirlwind. Both flights automatically fire love, peace and joy at symbolic flying foes; dodge red enemy shots and stone gates. Pentecost is a one-way jumping adventure with tunnels, walls, ramps and a skateboard at halfway. Tap in the air to perform tricks and land for bonus points. All regular platform stages feature extra routes. Complete the Western Bible quiz, then explore the Ethiopian stories and choose optional fantasy levels. Older leaderboard scores keep their original level numbers.</p>
   <p class="rules" style="font-size:13px">Platform levels: jump through raised city tunnels, gather growth mushrooms and golden feathers, defeat symbolic Anger and other negative feelings with love, and collect 10-second invincibility stars, ride the skateboard from halfway through Pentecost and perform automatic ramp tricks. Speed runs include full loops and a three-burst jetpack unlocked halfway. Descending Watchers, giants and falling Sinai rocks are symbolic arcade challenges, not literal story events.</p>
   <p style="font-size:12px;margin:6px 0">Chapters 18–19: Ethiopian Orthodox Bible tradition (1 Enoch and Jubilees). These books are not in most Western Bibles. <a href="https://academic.oup.com/book/57955/chapter-abstract/475817665" target="_blank" rel="noopener">About these books (Oxford Academic)</a>.</p>
   <p class="desktop-instructions" style="font-size:14px;margin:12px 0 6px">SPACE / tap to flap or jump • Double tap for vehicle tricks • Auto weapons • F: Love Bomb • P: pause</p>
@@ -580,7 +596,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.gameStartupError=function(err){
     panel.style.display='grid';
     title.textContent='Game paused — loading or rendering error';
-    detail.textContent='V129: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
+    detail.textContent='V130: '+String(err&&err.message||err||'Unknown error')+'. Reload to try again, or send this message to the game developer.';
   };
   root.gameFrameReady=function(){panel.style.display='none';root.dataset.gameReady='true';};
   window.addEventListener('error',function(e){
@@ -597,7 +613,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   root.dataset.initialized='true';
   const c=root.querySelector('canvas'), g=c.getContext('2d'), W=900,H=510,FLOOR=480,TOP=64,PX=138;
   if(!root.gameFrameReady)root.gameFrameReady=function(){const panel=root.querySelector('[data-game-status]');if(panel)panel.style.display='none';root.dataset.gameReady='true';};
-  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V129: '+String(err&&err.message||err);}};
+  if(!root.gameStartupError)root.gameStartupError=function(err){const panel=root.querySelector('[data-game-status]');if(panel){panel.style.display='grid';root.querySelector('[data-game-status-title]').textContent='Game paused — rendering error';root.querySelector('[data-game-status-detail]').textContent='V130: '+String(err&&err.message||err);}};
 
   const start=root.querySelector('[data-action="start"]'),fireBtn=root.querySelector('[data-action="fire"]'),pauseBtn=root.querySelector('[data-action="pause"]');
   const fireLabel=fireBtn.querySelector('[data-fire-label]'),fireHint=fireBtn.querySelector('[data-fire-hint]');
@@ -1230,7 +1246,65 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     {q:'What did Jesus ride into Jerusalem on?',a:['A donkey','A horse','A camel','An ox'],ref:'Matthew 21:1–9'},
     {q:'What sign appeared in the sky after Noah’s flood?',a:['A rainbow','A comet','A pillar of fire','A new moon'],ref:'Genesis 9:13–16'},
     {q:'What was the name of Abraham’s wife?',a:['Sarah','Rachel','Rebecca','Leah'],ref:'Genesis 17:15'},
-    {q:'Who was raised from the dead after four days in a tomb?',a:['Lazarus','Stephen','Timothy','Silas'],ref:'John 11:17–44'}
+    {q:'Who was raised from the dead after four days in a tomb?',a:['Lazarus','Stephen','Timothy','Silas'],ref:'John 11:17–44'},
+    {"q":"What did God ask the human to do in Eden?","a":["Care for the garden","Build a palace"]},
+    {"q":"Which tree's fruit was forbidden?","a":["Tree of knowledge of good and evil","Every tree"]},
+    {"q":"What did Adam name in the garden?","a":["The animals","The planets"]},
+    {"q":"What did the dove bring back to Noah?","a":["An olive leaf","A stone"]},
+    {"q":"How long did rain fall in the flood account?","a":["Forty days and nights","Seven days"]},
+    {"q":"On which mountains did the ark come to rest?","a":["Ararat","Sinai"]},
+    {"q":"Who was David's father?","a":["Jesse","Saul"]},
+    {"q":"What did David use to launch the stone?","a":["A sling","A trumpet"]},
+    {"q":"What did David refuse to wear for the fight?","a":["Saul's armour","A shepherd's robe"]},
+    {"q":"Where did Moses encounter the burning bush?","a":["Horeb","Jericho"]},
+    {"q":"Who spoke alongside Moses before Pharaoh?","a":["Aaron","Daniel"]},
+    {"q":"What marked the doors at Passover?","a":["Blood on the doorposts and lintel","Gold paint"]},
+    {"q":"What did Moses stretch out over the sea?","a":["His hand","A lantern"]},
+    {"q":"What guided the people by night?","a":["A pillar of fire","A rainbow"]},
+    {"q":"Who received the stone tablets?","a":["Moses","Joshua"]},
+    {"q":"Which commandment concerns parents?","a":["Honour your father and mother","Build an ark"]},
+    {"q":"Which king had Daniel put in the lions' den?","a":["Darius","David"]},
+    {"q":"How often did Daniel pray each day?","a":["Three times","Once a week"]},
+    {"q":"What happened to Samson's hair in prison?","a":["It began growing again","It turned into gold"]},
+    {"q":"Who promised silver to Delilah?","a":["Philistine rulers","Israelite shepherds"]},
+    {"q":"Which city was Jonah told to visit?","a":["Nineveh","Bethlehem"]},
+    {"q":"How long was Jonah inside the great fish?","a":["Three days and nights","Forty years"]},
+    {"q":"Which king was troubled by news of Jesus' birth?","a":["Herod","Solomon"]},
+    {"q":"Which gift did the wise men bring?","a":["Frankincense","A fishing net"]},
+    {"q":"Where was Jesus tempted?","a":["The wilderness","A palace"]},
+    {"q":"What did Jesus answer with?","a":["Scripture","A sword"]},
+    {"q":"What does Jesus compare his followers to?","a":["Salt and light","Gold and silver"]},
+    {"q":"Who does Jesus say to love in Matthew 5?","a":["Your enemies","Only your friends"]},
+    {"q":"Who rolled the stone away in Matthew's account?","a":["An angel","A Roman emperor"]},
+    {"q":"What news did the women receive at the tomb?","a":["Jesus had risen","Jesus was born"]},
+    {"q":"What hid Jesus from the disciples' sight in Acts 1?","a":["A cloud","A stone wall"]},
+    {"q":"What did Jesus tell the disciples to wait for?","a":["The Holy Spirit","A new chariot"]},
+    {"q":"What appeared like tongues of fire?","a":["The sign of the Holy Spirit","Torches from Egypt"]},
+    {"q":"What were the disciples able to speak in?","a":["Other languages","Only whispers"]},
+    {"q":"Which island did the shipwreck survivors reach?","a":["Malta","Crete"]},
+    {"q":"Who encouraged those aboard to eat?","a":["Paul","Jonah"]},
+    {"q":"What is the holy city called in Revelation 21?","a":["New Jerusalem","New Nineveh"]},
+    {"q":"What will be no more in the vision?","a":["Death and mourning","Kindness and hope"]},
+    {"q":"What was Jonathan's relationship to David?","a":["A close friend","An enemy soldier"]},
+    {"q":"Who was Jonathan's father?","a":["Saul","Jesse"]},
+    {"q":"What was carried around Jericho?","a":["The Ark of the Covenant","Noah's ark"]},
+    {"q":"What did the people do after the trumpets sounded?","a":["Shouted","Went fishing"]},
+    {"q":"Who challenged the prophets of Baal on Mount Carmel?","a":["Elijah","Jonah"]},
+    {"q":"Who succeeded Elijah as prophet?","a":["Elisha","Samson"]},
+    {"q":"Why did Joseph travel to Bethlehem in Luke 2?","a":["To be registered","To find Goliath"]},
+    {"q":"What was there no room for in the birth account?","a":["A guest room","A temple altar"]},
+    {"q":"What did Jesus rebuke during the storm?","a":["The wind and waves","The fishermen's nets"]},
+    {"q":"What happened after Jesus spoke?","a":["The water became calm","The boat sank"]},
+    {"q":"How many fish were available at first?","a":["Two","Twelve"]},
+    {"q":"How many people were fed in the story's title?","a":["Five thousand","Five hundred"]},
+    {"q":"Who stopped to help the hurt traveller?","a":["A Samaritan","A passing priest"]},
+    {"q":"How did the Samaritan help his injuries?","a":["Bandaged them","Ignored them"]},
+    {"q":"What did people spread on the road?","a":["Cloaks","Gold coins"]},
+    {"q":"What animal did Jesus ride?","a":["A donkey","A warhorse"]},
+    {"q":"What did Jesus share at the meal?","a":["Bread and cup","Honey and fish"]},
+    {"q":"What did Jesus do to the disciples' feet in John?","a":["Washed them","Painted them"]},
+    {"q":"When did the disciples see Jesus on the water?","a":["During the night","At a wedding"]},
+    {"q":"What did Jesus say to the frightened disciples?","a":["Do not be afraid","Find a new boat"]}
   ];
   // Original scenario questions informed by Welsh Government, NSPCC and Childline guidance.
   const safeguardingQuestions=[
@@ -1311,6 +1385,13 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
     return a;
   }
+  function twoChoices130(q){
+    const right=q.a[q.correct??0];
+    const wrongs=[...new Set(q.a.filter(answer=>answer!==right))];
+    if(!wrongs.length)throw new Error('Quiz needs a distinct incorrect answer');
+    const answers=shuffled([right,wrongs[Math.floor(Math.random()*wrongs.length)]]);
+    return {...q,a:answers,correct:answers.indexOf(right)};
+  }
   function takeBonusQuestion(stage){
     let index;
     if(stage.key==='consent'||stage.key==='onlineRespect'){
@@ -1342,7 +1423,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     const stage=choices[rotateQuizIndex('bonus-kind:'+level,choices.length)],stageCount=1;
     hideRound();mode='quiz';quizKind=stage.key;endFire();roundPanel.hidden=false;root.classList.add('round-open');
     roundTitle.textContent='2/2 · '+stage.label+' · '+money(BONUS_PRIZE);
-    const q=stage.key==='maths'?(level===20||level===21?trajectoryQuestion87():warmupQuestion86(3)):takeBonusQuestion(stage);roundPrompt.textContent=school114&&language114==='us'?q.q.replace(/£/g,'$').replace(/maths/gi,'math'):q.q;let answered=false;
+    const q=twoChoices130(stage.key==='maths'?(level===20||level===21?trajectoryQuestion87():warmupQuestion86(3)):takeBonusQuestion(stage));roundPrompt.textContent=school114&&language114==='us'?q.q.replace(/£/g,'$').replace(/maths/gi,'math'):q.q;let answered=false;
     const activeLevel=level;
     q.a.forEach((answer,i)=>{
       const btn=document.createElement('button');btn.type='button';btn.textContent=school114&&language114==='us'?String(answer).replace(/£/g,'$'):answer;
@@ -1498,6 +1579,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       ['Who rules Mordor?','Sauron','Elrond','Gandalf','Bilbo']
     ]
   ];
+  const extraStory130={"1":[["What did God ask the human to do in Eden?","Care for the garden","Build a palace"],["Which tree's fruit was forbidden?","Tree of knowledge of good and evil","Every tree"],["What did Adam name in the garden?","The animals","The planets"]],"2":[["What did the dove bring back to Noah?","An olive leaf","A stone"],["How long did rain fall in the flood account?","Forty days and nights","Seven days"],["On which mountains did the ark come to rest?","Ararat","Sinai"]],"3":[["Who was David's father?","Jesse","Saul"],["What did David use to launch the stone?","A sling","A trumpet"],["What did David refuse to wear for the fight?","Saul's armour","A shepherd's robe"]],"4":[["Where did Moses encounter the burning bush?","Horeb","Jericho"],["Who spoke alongside Moses before Pharaoh?","Aaron","Daniel"],["What marked the doors at Passover?","Blood on the doorposts and lintel","Gold paint"]],"5":[["What did Moses stretch out over the sea?","His hand","A lantern"],["What guided the people by night?","A pillar of fire","A rainbow"]],"6":[["Who received the stone tablets?","Moses","Joshua"],["Which commandment concerns parents?","Honour your father and mother","Build an ark"]],"7":[["Which king had Daniel put in the lions' den?","Darius","David"],["How often did Daniel pray each day?","Three times","Once a week"]],"8":[["What happened to Samson's hair in prison?","It began growing again","It turned into gold"],["Who promised silver to Delilah?","Philistine rulers","Israelite shepherds"]],"9":[["Which city was Jonah told to visit?","Nineveh","Bethlehem"],["How long was Jonah inside the great fish?","Three days and nights","Forty years"]],"10":[["Which king was troubled by news of Jesus' birth?","Herod","Solomon"],["Which gift did the wise men bring?","Frankincense","A fishing net"]],"11":[["Where was Jesus tempted?","The wilderness","A palace"],["What did Jesus answer with?","Scripture","A sword"]],"12":[["What does Jesus compare his followers to?","Salt and light","Gold and silver"],["Who does Jesus say to love in Matthew 5?","Your enemies","Only your friends"]],"13":[["Who rolled the stone away in Matthew's account?","An angel","A Roman emperor"],["What news did the women receive at the tomb?","Jesus had risen","Jesus was born"]],"14":[["What hid Jesus from the disciples' sight in Acts 1?","A cloud","A stone wall"],["What did Jesus tell the disciples to wait for?","The Holy Spirit","A new chariot"]],"15":[["What appeared like tongues of fire?","The sign of the Holy Spirit","Torches from Egypt"],["What were the disciples able to speak in?","Other languages","Only whispers"]],"16":[["Which island did the shipwreck survivors reach?","Malta","Crete"],["Who encouraged those aboard to eat?","Paul","Jonah"]],"17":[["What is the holy city called in Revelation 21?","New Jerusalem","New Nineveh"],["What will be no more in the vision?","Death and mourning","Kindness and hope"]],"18":[["What kind of writings are found in 1 Enoch?","Heavenly visions","Carpentry instructions"],["Is 1 Enoch part of most Western Bibles?","No","Yes"]],"19":[["What does Jubilees retell?","Early biblical history","The journeys of Paul"],["Is Jubilees in the Ethiopian Orthodox canon?","Yes","No"]],"20":[["What was Jonathan's relationship to David?","A close friend","An enemy soldier"],["Who was Jonathan's father?","Saul","Jesse"]],"21":[["What was carried around Jericho?","The Ark of the Covenant","Noah's ark"],["What did the people do after the trumpets sounded?","Shouted","Went fishing"]],"22":[["Who challenged the prophets of Baal on Mount Carmel?","Elijah","Jonah"],["Who succeeded Elijah as prophet?","Elisha","Samson"]],"23":[["Why did Joseph travel to Bethlehem in Luke 2?","To be registered","To find Goliath"],["What was there no room for in the birth account?","A guest room","A temple altar"]],"24":[["What did Jesus rebuke during the storm?","The wind and waves","The fishermen's nets"],["What happened after Jesus spoke?","The water became calm","The boat sank"]],"25":[["How many fish were available at first?","Two","Twelve"],["How many people were fed in the story's title?","Five thousand","Five hundred"]],"26":[["Who stopped to help the hurt traveller?","A Samaritan","A passing priest"],["How did the Samaritan help his injuries?","Bandaged them","Ignored them"]],"27":[["What did people spread on the road?","Cloaks","Gold coins"],["What animal did Jesus ride?","A donkey","A warhorse"]],"28":[["What did Jesus share at the meal?","Bread and cup","Honey and fish"],["What did Jesus do to the disciples' feet in John?","Washed them","Painted them"]],"33":[["Who stepped out of the boat towards Jesus?","Peter","Paul"],["What did Jesus do when Peter began sinking?","Reached out and caught him","Left him behind"],["When did the disciples see Jesus on the water?","During the night","At a wedding"],["What did Jesus say to the frightened disciples?","Do not be afraid","Find a new boat"]],"34":[["Which hand tool cuts a board to length?","Saw","Mallet"],["Does the Bible list particular wooden objects Jesus made?","No","Yes"],["What tool checks a right angle?","A square","A saw"],["What is used to smooth rough wood?","Sandpaper","A measuring tape"],["In Mark 6:3, what trade is Jesus associated with?","Carpentry","Fishing"]]};
   const storyQuizHistoryKey='flappy-vicar-story-quiz-rotation-v76';
   let storyQuizHistory={};
   try{
@@ -1510,20 +1592,19 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     const indices=Array.from({length:count},(_,i)=>i);
     let pool=indices.filter(i=>!used.includes(i));
     if(!pool.length){used.length=0;pool=indices.filter(i=>i!==record.last);}
-    const chosen=pool[Math.floor(Math.random()*pool.length)];
+    const chosen=pool.length?pool[Math.floor(Math.random()*pool.length)]:0;
     used.push(chosen);storyQuizHistory[key]={used,last:chosen};
     try{window.localStorage.setItem(storyQuizHistoryKey,JSON.stringify(storyQuizHistory));}catch(_){}
     return chosen;
   }
   function chooseStoryQuestion(n,original){
-    const bank=[original,...storyQuizVariants[n-1].map(([q,...a])=>({q,a,correct:0}))];
+    const bank=[original,...[...(storyQuizVariants[n-1]||[]),...(extraStory130[n]||[])].map(([q,...a])=>({q,a,correct:0}))].filter(Boolean);
     const q=bank[rotateQuizIndex(n,bank.length)],answers=shuffled(q.a);
     return {...q,a:answers,correct:answers.indexOf(q.a[q.correct])};
   }
   function makeQuiz(){
     const original=bibleChapter()?.quiz||chapter()?.quiz;
-    if(level===34){const bank=[original,{q:'Which hand tool is used to cut a board to length?',a:['Saw','Mallet','Measuring tape','Chisel'],correct:0},{q:'Does the Bible tell us which particular wooden objects Jesus made?',a:['No','Yes, a stool','Yes, a yoke','Yes, a door'],correct:0}];const q=bank[rotateQuizIndex(level,bank.length)],a=shuffled(q.a);return {...q,a,correct:a.indexOf(q.a[q.correct])};}
-    if(level===33){const bank=[original,{q:'Who stepped out of the boat towards Jesus?',a:['Peter','Paul','Moses','John'],correct:0},{q:'What did Jesus do when Peter began sinking?',a:['Reached out and caught him','Left him behind','Called a soldier','Sent him to Jericho'],correct:0}];const q=bank[rotateQuizIndex(level,bank.length)],a=shuffled(q.a);return {...q,a,correct:a.indexOf(q.a[q.correct])};}
+    if(level===33||level===34)return chooseStoryQuestion(level,original);
     if(original&&storyQuizVariants[level-1])return chooseStoryQuestion(level,original);
     const i=level-2;
     if(i<quizBank.length)return quizBank[i];
@@ -1602,28 +1683,11 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(fight)return (fight.round-1+1-fight.enemyHp/Math.max(1,fight.maxEnemyHp))/3;
     return d/Math.max(1,goal);
   }
-  function maybeMathInterlude89(dt){
-    // Eden is an introduction: no interrupting maths pop-up. Later adventures pause once, near halfway.
-    if(level===1)return false;
-    if(quest114||specialCourse?.kind==='noahGather'||specialCourse?.kind==='noahDove')return false;
-    mathPlayTime89+=dt;if(mathSlot89>=1)return false;
-    if(adventure98?.kind==='fort'&&(adventure98.encounter||adventure98.gateTutorial||adventure98.gatePass||adventure98.pillarIntro||adventure98.pillarCollapse))return false;
-    if(sinaiCourse&&(sinaiCourse.jump||['summit','gold'].includes(sinaiCourse.phase)||sinaiCourse.puzzle?.drop))return false;
-    if(mathCourse&&(mathCourse.finale||mathCourse.flight||mathCourse.wait>0||mathCourse.dart&&mathCourse.dart.phase!=='x'))return false;
-    if(waterTrack||level===2&&specialCourse)return false;
-    // Avoid stopping halfway through a tool strike or reaction signal.
-    if(runCourse?.workshop&&['materials','work','strike','result'].includes(runCourse.workshop.phase))return false;
-    if(specialCourse?.kind==='reaction'&&specialCourse.phase==='signal')return false;
-    if(goliath&&['instructions','countdown','mash','strike'].includes(goliath.phase))return false;
-    const progress=mathsProgress89();
-    if(!Number.isFinite(progress)||progress<.5||mathPlayTime89<3||mathPlayTime89-mathLastQuestion89<3)return false;
-    mathSlot89++;if(!questionsEnabled89)return false;
-    beginMathInterlude89(mathReward94());return true;
-  }
+  function maybeMathInterlude89(dt){return false;}
   function showQuiz(){
     if(!questionsEnabled89){skipStoryQuestions89();return;}
     hideRound();mode='quiz';quizKind='regular';endFire();roundPanel.hidden=false;root.classList.add('round-open');roundTitle.textContent='1/2 · '+storyName(level)+' quiz';
-    const q=makeQuiz();roundPrompt.textContent=school114&&language114==='us'?q.q.replace(/£/g,'$').replace(/maths/gi,'math'):q.q;let answered=false;
+    const q=twoChoices130(makeQuiz());roundPrompt.textContent=school114&&language114==='us'?q.q.replace(/£/g,'$').replace(/maths/gi,'math'):q.q;let answered=false;
     q.a.forEach((answer,i)=>{
       const btn=document.createElement('button');btn.type='button';btn.textContent=school114&&language114==='us'?String(answer).replace(/£/g,'$'):answer;
       btn.addEventListener('click',()=>{
@@ -1639,17 +1703,16 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   let finalQuiz=null;
   function startFinalQuiz(){
     const bible=shuffled(bibleQuestions).slice(0,20).map(q=>({...q,section:'Bible knowledge'}));
-    const respect=[onlineRespectQuestions[2],onlineRespectQuestions[1],onlineRespectQuestions[4],onlineRespectQuestions[0]].map(q=>({...q,section:'Respect & online influence'}));
+    const respect=shuffled([...onlineRespectQuestions,...consentQuestions]).slice(0,4).map(q=>({...q,section:'Respect & online influence'}));
     finalQuiz={questions:[...bible,...shuffled(respect)],index:0,bibleCorrect:0,respectCorrect:0};
     if(!questionsEnabled89){finishFinalQuiz(true);return;}showFinalQuestion();
   }
   function showFinalQuestion(){
     if(!questionsEnabled89){finishFinalQuiz(true);return;}
-    if(mathSlot89<1&&finalQuiz.index>=12){mathSlot89++;beginMathInterlude89(mathReward94(),showFinalQuestion);return;}
     hideRound();mode='quiz';quizKind='final';endFire();roundPanel.hidden=false;root.classList.add('round-open');
     const f=finalQuiz,q=f.questions[f.index];
     if(!q){finishFinalQuiz();return;}
-    const answers=shuffled(q.a),correct=answers.indexOf(q.a[0]);let answered=false;
+    const pair=twoChoices130(q),answers=pair.a,correct=pair.correct;let answered=false;
     roundTitle.textContent='Level '+levelNumber()+' · '+q.section+' · '+(f.index+1)+'/24';
     roundPrompt.textContent=q.q;
     answers.forEach((answer,i)=>{
@@ -3740,7 +3803,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       for(let j=0;j<w;j+=35){rect(x+j,y+5,2,14,'#946a40');rect(x+j+4,y+18,Math.min(24,w-j),3,'#caa26d');}
     }
   }
-  // V129: sagittal-plane forward kinematics. Hip drives the thigh, the knee
+  // V130: sagittal-plane forward kinematics. Hip drives the thigh, the knee
   // flexes during swing and extends before contact, and the arm pivots at the
   // shoulder with a nearly fixed elbow bend. All angles are in degrees.
   const plagueGaitKeys128={
@@ -8637,8 +8700,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
   const contextSeen96=new Set(),contextActive96=new Map();
   let tipOpen96=false,tipFrozenT96=0,tipCurrent96=null,tipDismissClick96=false,contextBoundsKey96="";
   // Independent, persistent preference for the optional question-mark story hints.
-  let contextEnabled122=true;
-  try{contextEnabled122=localStorage.getItem('flappy-vicar-context-hints-v122')!=='off';}catch(_){}
+  const contextEnabled122=false;
   const contextToggles122=[...root.querySelectorAll('[data-context-toggle]')],contextModalToggle122=contextModal96.querySelector('[data-context-toggle]');
   function syncContext122(){
     for(const b of contextToggles122)b.setAttribute('aria-checked',String(contextEnabled122));
@@ -8649,12 +8711,6 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
       contextActive96.clear();
     }
   }
-  function toggleContext122(){
-    contextEnabled122=!contextEnabled122;
-    try{localStorage.setItem('flappy-vicar-context-hints-v122',contextEnabled122?'on':'off');}catch(_){}
-    syncContext122();
-  }
-  for(const b of contextToggles122)b.addEventListener('click',toggleContext122);
   syncContext122();
   function contextBounds96(){
     const box=c.getBoundingClientRect(),parent=c.parentElement.getBoundingClientRect();
@@ -8772,25 +8828,10 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     if(card){toast95.dataset.style=card.style;toast95.querySelector('strong').textContent=card.title;toast95.querySelector('span').textContent=card.body;toast95.querySelector('span').hidden=!card.body;}
   }
   function updateLearning95(dt){
-    const info=currentRideFact95();updateRideInfo95(info);
-    if(level!==obstacleLevel95){obstacleLevel95=level;storyToast95=null;storyToastTime95=0;lastPlayingRide95=null;}
-    if(mode!=='play'){paintToast95(null);return;}
-    storyToastTime95=Math.max(0,storyToastTime95-dt);
-    const playingKey=info?info.key+':'+info.name:null;
-    if(playingKey!==lastPlayingRide95){
-      lastPlayingRide95=playingKey;
-      if(info&&!info.foot){
-        const first=!seenRides95.has(info.key);seenRides95.add(info.key);
-        storyToast95={style:first?'first':'repeat',title:info.name,body:first?(info.fact[0]===info.name?info.fact[1]:info.fact.join(' — ')):'Vehicle ready · ⓘ for story'};
-        storyToastTime95=first?6:2.5;
-      }
-    }
-    if(storyToastTime95<=0)storyToast95=null;
-    if(storyToast95){paintToast95(storyToast95);return;}
-    if(weaponNoticeTime>0&&!runCourse&&!mathCourse&&!sinaiCourse&&!eagleCourse&&!specialCourse){
-      const w=chariotActive()&&chariotTier()>0?chariotWeapon():rideWeapon94();
-      paintToast95({style:'weapon',title:'Weapon upgrade',body:w.name+' · '+w.barrels+' barrel'+(w.barrels===1?'':'s')});
-    }else paintToast95(null);
+    // No vehicle fact tooltips or learning popups during play.
+    rideInfoBtn95.disabled=true;rideInfoBtn95.title='';
+    rideInfoBtn95.querySelector('[data-vehicle-info-icon]').hidden=true;
+    rideDetails95.hidden=true;paintToast95(null);
   }
   // Upgrade notifications are now HTML, so text stays readable on mobile.
   function drawUpgradeNotice(){}
@@ -10775,7 +10816,7 @@ html{width:100%;height:100%}body{box-sizing:border-box;min-width:0;max-width:100
     questOptions114.replaceChildren();
     if(cards114[q.type]){
       const [title,prompt,answers,correct,explain]=cards114[q.type][q.index];questPrompt114.textContent=title+' · '+prompt;
-      answers.forEach((a,i)=>questButton114(a,()=>{if(i===correct){q.feedback='Correct! '+explain;questWin114(200);}else{q.feedback='Give it another go. '+explain;soundEffect('pickup');}syncQuestUI114();}));
+      const pair=twoChoices130({a:answers,correct});pair.a.forEach((a,i)=>questButton114(a,()=>{if(i===pair.correct){q.feedback='Correct! '+explain;questWin114(200);}else{q.feedback='Give it another go. '+explain;soundEffect('pickup');}syncQuestUI114();}));
     }else if(q.type==='balance'){
       questPrompt114.textContent='Left: '+q.left+' crates · Right: '+q.right+' crates. Make both sides equal.';
       questButton114('← Move one left',()=>balanceMove114(-1));questButton114('Move one right →',()=>balanceMove114(1));
